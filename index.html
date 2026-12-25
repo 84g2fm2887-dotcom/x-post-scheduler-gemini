@@ -5724,6 +5724,386 @@
       100% { background-position: -200% 0; }
     }
 
+
+    /* =====================================================================
+       V4 DESIGN POLISH: True Liquid Glass Optics, Chronometer Dock & Motion
+       ===================================================================== */
+    html, body {
+      background-color: #d6e9ff;
+      background-image:
+        radial-gradient(1200px 760px at 8% -12%, rgba(120, 186, 255, 0.78) 0%, rgba(120, 186, 255, 0) 60%),
+        radial-gradient(960px 680px at 94% -4%, rgba(164, 198, 255, 0.72) 0%, rgba(164, 198, 255, 0) 58%),
+        radial-gradient(900px 640px at 84% 104%, rgba(146, 214, 255, 0.65) 0%, rgba(146, 214, 255, 0) 60%),
+        radial-gradient(760px 580px at 14% 96%, rgba(188, 212, 255, 0.62) 0%, rgba(188, 212, 255, 0) 62%),
+        linear-gradient(162deg, #e7f2ff 0%, #f7fbff 46%, #ddeeff 100%);
+    }
+
+    html.dark,
+    html.dark body {
+      background-color: #02050d;
+      background-image:
+        radial-gradient(1050px 700px at 8% -10%, rgba(36, 112, 255, 0.44) 0%, rgba(36, 112, 255, 0) 60%),
+        radial-gradient(880px 600px at 96% 0%, rgba(92, 98, 255, 0.28) 0%, rgba(92, 98, 255, 0) 58%),
+        radial-gradient(860px 600px at 82% 102%, rgba(16, 148, 224, 0.28) 0%, rgba(16, 148, 224, 0) 60%),
+        linear-gradient(170deg, #02040a 0%, #050a16 48%, #02040b 100%);
+    }
+
+    /* Choreographed first-paint entrance */
+    .topbar {
+      animation: stageEnter 0.56s var(--ease-out-expo) both;
+      animation-delay: 20ms;
+    }
+    .subnav-bar {
+      animation: stageEnter 0.56s var(--ease-out-expo) both;
+      animation-delay: 85ms;
+    }
+    .workspace-grid > :first-child {
+      animation: stageEnter 0.62s var(--ease-out-expo) both;
+      animation-delay: 140ms;
+    }
+    .workspace-grid > :last-child {
+      animation: stageEnter 0.62s var(--ease-out-expo) both;
+      animation-delay: 195ms;
+    }
+    @keyframes stageEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.992); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    /* Elevated Liquid Glass Surfaces with Specular Rim & Interactive Spotlight */
+    .topbar,
+    .panel,
+    .queue-toolbar,
+    .post-card,
+    .empty-state,
+    .modal,
+    .cal-day {
+      position: relative;
+      background:
+        radial-gradient(460px circle at var(--mx, 50%) var(--my, -40%), rgba(255, 255, 255, 0.52), transparent 58%),
+        linear-gradient(148deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 250, 255, 0.44) 55%, rgba(255, 255, 255, 0.56) 100%);
+      -webkit-backdrop-filter: blur(32px) saturate(195%);
+      backdrop-filter: blur(32px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 14px 40px -8px rgba(20, 74, 160, 0.14),
+        0 2px 8px rgba(20, 74, 160, 0.05),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(160, 200, 248, 0.28),
+        inset 1px 0 0 rgba(255, 255, 255, 0.55);
+    }
+
+    html.dark .topbar,
+    html.dark .panel,
+    html.dark .queue-toolbar,
+    html.dark .post-card,
+    html.dark .empty-state,
+    html.dark .modal,
+    html.dark .cal-day {
+      background:
+        radial-gradient(460px circle at var(--mx, 50%) var(--my, -40%), rgba(105, 165, 255, 0.14), transparent 58%),
+        linear-gradient(150deg, rgba(16, 26, 48, 0.76) 0%, rgba(7, 13, 26, 0.68) 58%, rgba(12, 22, 42, 0.74) 100%);
+      border-color: rgba(130, 180, 255, 0.20);
+      box-shadow:
+        0 18px 46px -8px rgba(0, 0, 0, 0.65),
+        0 2px 10px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(90, 145, 240, 0.08),
+        inset 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Post Card hover lift + optical sheen */
+    .post-card {
+      overflow: hidden;
+      transition:
+        transform 0.32s var(--ease-spring),
+        box-shadow 0.32s var(--ease-smooth),
+        border-color 0.25s ease;
+    }
+
+    .post-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, 0.34) 48%, transparent 66%);
+      transform: translateX(-125%);
+      transition: transform 0.8s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow:
+        0 22px 48px -10px rgba(20, 74, 160, 0.20),
+        0 4px 12px rgba(20, 74, 160, 0.08),
+        inset 0 1.5px 0 #ffffff,
+        inset 0 -1px 0 rgba(160, 200, 248, 0.35);
+    }
+
+    .post-card:hover::after {
+      transform: translateX(125%);
+    }
+
+    html.dark .post-card::after {
+      background: linear-gradient(118deg, transparent 28%, rgba(145, 195, 255, 0.12) 48%, transparent 66%);
+    }
+
+    html.dark .post-card:hover {
+      border-color: rgba(130, 185, 255, 0.40);
+      box-shadow:
+        0 24px 52px -10px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(105, 165, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+
+    /* Cleaner Queue Toolbar without search box */
+    .queue-toolbar {
+      padding: 14px 18px;
+      border-radius: 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .queue-toolbar .subfilter-row {
+      margin-top: 0;
+      padding-top: 8px;
+      border-top: 1px solid rgba(150, 190, 242, 0.24);
+    }
+
+    html.dark .queue-toolbar .subfilter-row {
+      border-top-color: rgba(105, 150, 230, 0.14);
+    }
+
+    /* Elevated Liquid Glass Module Nav */
+    .module-nav {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.34) 100%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 10px 28px -4px rgba(20, 74, 160, 0.12),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    html.dark .module-nav {
+      background: linear-gradient(155deg, rgba(16, 26, 48, 0.72) 0%, rgba(8, 14, 28, 0.62) 100%);
+      border-color: rgba(130, 180, 255, 0.2);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* ===== Unified Liquid Glass Dual-Timezone Chronometer Dock ===== */
+    .chronometer-dock {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: stretch;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 18px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.52) 0%, rgba(226, 241, 255, 0.34) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 6px 20px rgba(20, 74, 160, 0.10);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
+      backdrop-filter: blur(20px) saturate(185%);
+    }
+
+    html.dark .chronometer-dock {
+      background: linear-gradient(150deg, rgba(14, 24, 46, 0.72) 0%, rgba(6, 11, 24, 0.64) 100%);
+      border-color: rgba(120, 175, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (min-width: 560px) {
+      .chronometer-dock {
+        display: inline-flex;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .chronometer-dock .clock-card {
+        min-width: 158px;
+      }
+    }
+
+    .chronometer-dock .clock-card {
+      position: relative;
+      overflow: hidden;
+      padding: 9px 14px 11px;
+      border-radius: 14px;
+      gap: 3px;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+    }
+
+    .chronometer-dock .clock-card.primary {
+      background: linear-gradient(135deg, #1354d6 0%, #2b7bf6 48%, #5aa4ff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow:
+        0 10px 26px -4px rgba(24, 96, 232, 0.42),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        inset 0 -1px 0 rgba(12, 52, 148, 0.25);
+    }
+
+    html.dark .chronometer-dock .clock-card.primary {
+      background: linear-gradient(135deg, #0b399e 0%, #1d64e0 52%, #478fff 100%);
+      border-color: rgba(150, 198, 255, 0.36);
+      box-shadow:
+        0 12px 28px -4px rgba(24, 96, 232, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .chronometer-dock .clock-card.secondary {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(235, 245, 255, 0.56) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 6px 18px rgba(20, 74, 160, 0.08),
+        inset 0 1.5px 0 #ffffff;
+    }
+
+    html.dark .chronometer-dock .clock-card.secondary {
+      background: linear-gradient(155deg, rgba(20, 32, 58, 0.88) 0%, rgba(10, 17, 34, 0.78) 100%);
+      border-color: rgba(125, 175, 255, 0.24);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .clock-delta-badge {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 6px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--brand);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(150, 190, 242, 0.55);
+      box-shadow: 0 2px 8px rgba(20, 74, 160, 0.10), inset 0 1px 0 #ffffff;
+      flex-shrink: 0;
+    }
+
+    html.dark .clock-delta-badge {
+      color: #93c5fd;
+      background: rgba(20, 34, 62, 0.88);
+      border-color: rgba(110, 165, 255, 0.3);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .clock-live.jp {
+      background: var(--jp);
+      box-shadow: 0 0 0 3px rgba(217, 70, 79, 0.20);
+    }
+
+    .clock-daynight {
+      font-size: 11px;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .clock-card.primary .clock-daynight.is-day { color: #fde68a; }
+    .clock-card.primary .clock-daynight.is-night { color: #dbeafe; }
+    .clock-card.secondary .clock-daynight.is-day { color: #d97706; }
+    .clock-card.secondary .clock-daynight.is-night { color: #4f46e5; }
+    html.dark .clock-card.secondary .clock-daynight.is-day { color: #fbbf24; }
+    html.dark .clock-card.secondary .clock-daynight.is-night { color: #a5b4fc; }
+
+    .chronometer-dock .clock-time {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .clock-colon {
+      display: inline-block;
+      margin: 0 1px;
+      animation: colonBreath 2s ease-in-out infinite;
+    }
+
+    @keyframes colonBreath {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.42; }
+    }
+
+    .chronometer-dock .clock-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 4px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(31, 111, 235, 0.10);
+      color: var(--brand);
+    }
+
+    .chronometer-dock .clock-card.primary .clock-sec {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    html.dark .chronometer-dock .clock-card.secondary .clock-sec {
+      background: rgba(110, 165, 255, 0.16);
+      color: #93c5fd;
+    }
+
+    /* 60-second real-time luminous progress bar along bottom edge of each clock */
+    .clock-sec-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: rgba(31, 111, 235, 0.10);
+      overflow: hidden;
+    }
+
+    .clock-card.primary .clock-sec-track {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .clock-sec-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(31, 111, 235, 0.45), #3b82f6);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .clock-card.primary .clock-sec-fill {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), #ffffff);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+    }
+
+    @media (max-width: 640px) {
+      .chronometer-dock {
+        padding: 4px;
+        gap: 4px;
+        border-radius: 16px;
+      }
+      .chronometer-dock .clock-card {
+        padding: 8px 10px 10px;
+        border-radius: 12px;
+      }
+      .chronometer-dock .clock-time { font-size: 21px; }
+      .chronometer-dock .clock-sec { font-size: 10px; padding: 1px 4px; margin-left: 3px; }
+      .clock-delta-badge { font-size: 9px; padding: 2px 4px; }
+    }
+
     /* Accessibility: respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -5752,30 +6132,35 @@
         </div>
       </div>
 
-      <div class="clocks-strip" aria-label="实时双时区时钟">
+      <div class="clocks-strip chronometer-dock" aria-label="实时双时区时钟">
         <div class="clock-card primary">
           <div class="clock-head">
             <span class="clock-live" aria-hidden="true"></span>
             <span class="clock-city">北京</span>
-            <span class="clock-tz">CST · UTC+8</span>
+            <span class="clock-daynight" id="clock-cst-dn" aria-hidden="true"></span>
+            <span class="clock-tz">UTC+8</span>
           </div>
           <div class="clock-time-row">
             <span class="clock-time" id="clock-cst">--:--</span>
             <span class="clock-sec" id="clock-cst-sec">:--</span>
           </div>
           <div class="clock-date" id="clock-cst-date">--月--日</div>
+          <div class="clock-sec-track" aria-hidden="true"><span class="clock-sec-fill" id="clock-cst-bar"></span></div>
         </div>
-        <div class="clock-card">
+        <div class="clock-delta-badge" aria-hidden="true" title="东京比北京快 1 小时">+1h</div>
+        <div class="clock-card secondary">
           <div class="clock-head">
-            <span class="clock-live" aria-hidden="true"></span>
+            <span class="clock-live jp" aria-hidden="true"></span>
             <span class="clock-city">东京</span>
-            <span class="clock-tz">JST · UTC+9</span>
+            <span class="clock-daynight" id="clock-jst-dn" aria-hidden="true"></span>
+            <span class="clock-tz">JST · +9</span>
           </div>
           <div class="clock-time-row">
             <span class="clock-time" id="clock-jst">--:--</span>
             <span class="clock-sec" id="clock-jst-sec">:--</span>
           </div>
           <div class="clock-date" id="clock-jst-date">--月--日</div>
+          <div class="clock-sec-track" aria-hidden="true"><span class="clock-sec-fill" id="clock-jst-bar"></span></div>
         </div>
       </div>
 
@@ -6013,10 +6398,7 @@
             <button type="button" class="rp-btn" id="btn-enable-reminders">开启</button>
             <button type="button" class="rp-close" id="btn-dismiss-reminder" aria-label="不再提示">×</button>
           </div>
-          <div class="search-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="queue-search" class="input search-input" placeholder="搜索标题、正文或备注关键词…" autocomplete="off" aria-label="搜索排期" />
-          </div>
+
           <div class="subfilter-row">
             <span style="font-size:12px;color:var(--text-muted);">按北京时间升序排列 · 到点自动置顶提醒</span>
             <div class="queue-stats">
@@ -6124,10 +6506,7 @@
             <button type="button" class="filter-tab" data-topic-filter="drafted" role="tab">已使用 <span class="tab-count" id="tcount-drafted">0</span></button>
             <button type="button" class="filter-tab" data-topic-filter="discarded" role="tab">已弃用 <span class="tab-count" id="tcount-discarded">0</span></button>
           </div>
-          <div class="search-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="topic-search" class="input search-input" placeholder="搜索选题标题、片段或标签…" autocomplete="off" aria-label="搜索选题" />
-          </div>
+
           <div class="subfilter-row">
             <div class="tag-filter-pills" id="topic-tag-filters"></div>
             <div class="queue-stats">
@@ -8912,7 +9291,7 @@
       });
 
       let queueSearchTimer = null;
-      $('queue-search').addEventListener('input', (e) => {
+      $('queue-search')?.addEventListener('input', (e) => {
         const val = e.target.value;
         clearTimeout(queueSearchTimer);
         queueSearchTimer = setTimeout(() => {
@@ -8922,7 +9301,7 @@
       });
 
       let topicSearchTimer = null;
-      $('topic-search').addEventListener('input', (e) => {
+      $('topic-search')?.addEventListener('input', (e) => {
         const val = e.target.value;
         clearTimeout(topicSearchTimer);
         topicSearchTimer = setTimeout(() => {
@@ -11088,11 +11467,30 @@ send();
         const setClock = (tz, prefix) => {
           const raw = formatInTZ(now, tz, false);
           const parts = raw.split(':');
-          const main = parts.length >= 2 ? `${parts[0]}:${parts[1]}` : raw;
-          const sec = parts.length >= 3 ? `:${parts[2]}` : '';
-          $(`clock-${prefix}`).textContent = main;
-          $(`clock-${prefix}-sec`).textContent = sec;
-          $(`clock-${prefix}-date`).textContent = formatClockDateLabel(now, tz);
+          const hh = parts[0] || '--';
+          const mm = parts[1] || '--';
+          const ss = parts[2] || '00';
+          const elMain = $(`clock-${prefix}`);
+          if (elMain) {
+            elMain.innerHTML = `${hh}<span class="clock-colon">:</span>${mm}`;
+          }
+          const elSec = $(`clock-${prefix}-sec`);
+          if (elSec) elSec.textContent = ss;
+          const elDate = $(`clock-${prefix}-date`);
+          if (elDate) elDate.textContent = formatClockDateLabel(now, tz);
+          const bar = $(`clock-${prefix}-bar`);
+          if (bar) {
+            const pct = ((Number(ss) || 0) / 59) * 100;
+            bar.style.width = pct.toFixed(1) + '%';
+          }
+          const dn = $(`clock-${prefix}-dn`);
+          if (dn) {
+            const hNum = Number(hh);
+            const isDay = hNum >= 6 && hNum < 18;
+            dn.textContent = isDay ? '☀' : '☾';
+            dn.classList.toggle('is-day', isDay);
+            dn.classList.toggle('is-night', !isDay);
+          }
         };
         setClock('Asia/Shanghai', 'cst');
         setClock('Asia/Tokyo', 'jst');
@@ -12456,6 +12854,26 @@ send();
         } catch (e) {}
         return false;
       }
+
+      // ---- Desktop Interactive Liquid Glass Specular Highlight ----
+      (function initLiquidSpecular() {
+        if (window.matchMedia && (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches)) return;
+        let rafId = null;
+        let lastEvt = null;
+        const update = () => {
+          rafId = null;
+          if (!lastEvt) return;
+          const card = lastEvt.target && lastEvt.target.closest && lastEvt.target.closest('.topbar, .panel, .queue-toolbar, .post-card, .cal-day');
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (lastEvt.clientX - rect.left).toFixed(1) + 'px');
+          card.style.setProperty('--my', (lastEvt.clientY - rect.top).toFixed(1) + 'px');
+        };
+        document.addEventListener('pointermove', (e) => {
+          lastEvt = e;
+          if (!rafId) rafId = requestAnimationFrame(update);
+        }, { passive: true });
+      })();
 
       // ---- Boot ----
       loadGeminiConfig();
