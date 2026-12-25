@@ -6104,6 +6104,229 @@
       .clock-delta-badge { font-size: 9px; padding: 2px 4px; }
     }
 
+
+    /* =====================================================================
+       V5 UPGRADE: Mobile Clean Topbar, Bell Pulse, X Weight Bar, Gist Sync
+       ===================================================================== */
+    /* Hide bulky full-width reminder banner; replaced by compact topbar bell badge pulse */
+    #reminder-prompt {
+      display: none !important;
+    }
+
+    .sync-pill-btn {
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), filter 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .sync-pill-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 4px 12px rgba(20, 74, 160, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .sync-pill-btn:active { transform: scale(0.97); }
+
+    /* Compact due count badge & gentle pulse on topbar bell button */
+    #btn-notify-toggle {
+      position: relative;
+    }
+
+    .notify-due-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.42);
+    }
+
+    #btn-notify-toggle.has-due:not(.active) {
+      border-color: rgba(249, 115, 22, 0.55);
+      background: rgba(255, 244, 232, 0.78);
+      color: #c2410c;
+      animation: bellDuePulse 2.1s ease-in-out infinite;
+    }
+
+    html.dark #btn-notify-toggle.has-due:not(.active) {
+      border-color: rgba(251, 146, 60, 0.52);
+      background: rgba(88, 36, 12, 0.62);
+      color: #fdba74;
+    }
+
+    #btn-notify-toggle.has-due:not(.active) svg {
+      animation: bellSwing 2.6s ease-in-out infinite;
+      transform-origin: 50% 15%;
+    }
+
+    @keyframes bellDuePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+      55% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+    }
+
+    @keyframes bellSwing {
+      0%, 72%, 100% { transform: rotate(0deg); }
+      78% { transform: rotate(12deg); }
+      84% { transform: rotate(-10deg); }
+      90% { transform: rotate(6deg); }
+      95% { transform: rotate(-4deg); }
+    }
+
+    /* Mobile: remove Import/Export backup buttons so topbar fits cleanly without cutoff */
+    @media (max-width: 640px) {
+      #btn-import-json,
+      #btn-export-json {
+        display: none !important;
+      }
+      .header-actions {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        overflow-x: visible;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+      }
+      .header-actions .sync-pill-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 5px 7px;
+        font-size: 11px;
+        gap: 4px;
+      }
+      .header-actions .icon-btn {
+        padding: 5px 7px;
+        font-size: 11px;
+        gap: 4px;
+        min-height: 32px;
+      }
+      .header-actions .icon-btn svg {
+        width: 13.5px;
+        height: 13.5px;
+      }
+      .notify-due-badge {
+        min-width: 15px;
+        height: 15px;
+        font-size: 9.5px;
+        padding: 0 4px;
+      }
+    }
+
+    /* X Weighted Character Progress Bar (Cards & Composer) */
+    .x-weight-meter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .post-part .x-weight-meter {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(150, 190, 242, 0.28);
+    }
+
+    html.dark .post-part .x-weight-meter {
+      border-top-color: rgba(105, 150, 230, 0.16);
+    }
+
+    .x-weight-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(31, 111, 235, 0.11);
+      overflow: hidden;
+    }
+
+    html.dark .x-weight-track {
+      background: rgba(120, 170, 255, 0.14);
+    }
+
+    .x-weight-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.28s var(--ease-out-expo), background 0.22s ease;
+    }
+
+    .x-weight-fill.is-ok {
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    }
+
+    .x-weight-fill.is-near {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    .x-weight-fill.is-over {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
+    }
+
+    .x-weight-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .x-weight-label.is-near { color: var(--amber); }
+    .x-weight-label.is-over {
+      color: var(--red);
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--red-soft);
+    }
+
+    /* Gist Cloud Sync Modal Form */
+    .gist-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .gist-form label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .gist-form .input {
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+
+    .gist-status-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .gist-status-box strong { color: var(--text); }
+
+    .gist-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     /* Accessibility: respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -6165,10 +6388,11 @@
       </div>
 
       <div class="header-actions">
-        <span class="sync-pill" id="sync-status" title="云端同步状态"><span class="sync-dot"></span><span id="sync-status-text">连接中…</span></span>
+        <button type="button" class="sync-pill sync-pill-btn" id="sync-status" title="点击配置免费多端云同步（GitHub Gist）"><span class="sync-dot"></span><span id="sync-status-text">连接中…</span></button>
         <button type="button" class="icon-btn" id="btn-notify-toggle" title="到点提醒（站内高亮、轻提示音、可选浏览器通知）">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
           <span id="notify-label">提醒关</span>
+          <span class="notify-due-badge hidden" id="notify-due-badge">0</span>
         </button>
         <button type="button" class="icon-btn" id="btn-trash" title="最近删除：删掉的排期和选题保留 7 天，可随时恢复">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
@@ -6308,6 +6532,10 @@
                 <span class="char-counter" id="part1-count">0 字</span>
               </div>
               <textarea id="input-part1" class="textarea" placeholder="在此粘贴已定稿的日语正文，保留你的空行与换行节奏…"></textarea>
+              <div class="x-weight-meter" id="part1-x-meter">
+                <div class="x-weight-track"><span class="x-weight-fill is-ok" id="part1-x-fill" style="width:0%"></span></div>
+                <span class="x-weight-label" id="part1-x-label">X 权重 0 / 280</span>
+              </div>
               <div class="soft-preview hidden" id="preview-part1-wrap">
                 <div class="soft-preview-meta"><span>移动端换行预览</span><span id="preview-part1-lines">0 行</span></div>
                 <div id="preview-part1"></div>
@@ -6320,6 +6548,10 @@
                 <span class="char-counter" id="part2-count">0 字</span>
               </div>
               <textarea id="input-part2" class="textarea" placeholder="在此粘贴 2/2 续帖内容（到点后可单独一键复制）…"></textarea>
+              <div class="x-weight-meter" id="part2-x-meter">
+                <div class="x-weight-track"><span class="x-weight-fill is-ok" id="part2-x-fill" style="width:0%"></span></div>
+                <span class="x-weight-label" id="part2-x-label">X 权重 0 / 280</span>
+              </div>
               <div class="soft-preview hidden" id="preview-part2-wrap">
                 <div class="soft-preview-meta"><span>移动端换行预览</span><span id="preview-part2-lines">0 行</span></div>
                 <div id="preview-part2"></div>
@@ -7794,7 +8026,7 @@
 
       function scheduleSync() {
         if (sync.standalone) {
-          setSyncStatus('local');
+          scheduleGistPush();
           return;
         }
         sync.dirtyFlag = true;
@@ -8011,7 +8243,15 @@
               writeLocalCache();
               renderAll();
             }
-            setSyncStatus('local');
+            if (isGistSyncConfigured()) {
+              if (gistSync.gistId) {
+                pullFromGist(false, true);
+              } else {
+                pushToGist(true);
+              }
+            } else {
+              setSyncStatus('local');
+            }
             return;
           }
           sync.dirtyFlag = true;
@@ -8719,11 +8959,55 @@
         }
       }
 
+      // ---- X (Twitter) Weighted Character Counter (CJK/Japanese = 2, ASCII = 1, URL = 23, limit = 280) ----
+      function calcXWeight(text) {
+        const raw = String(text || '');
+        if (!raw) return 0;
+        let urlCount = 0;
+        const stripped = raw.replace(/https?:\/\/[^\s]+/gi, () => {
+          urlCount += 1;
+          return '';
+        });
+        let weight = urlCount * 23;
+        for (const ch of stripped) {
+          const cp = ch.codePointAt(0);
+          const isSingle =
+            (cp >= 0x0000 && cp <= 0x10FF) ||
+            (cp >= 0x2000 && cp <= 0x200D) ||
+            (cp >= 0x2010 && cp <= 0x201F) ||
+            (cp >= 0x2032 && cp <= 0x2037);
+          weight += isSingle ? 1 : 2;
+        }
+        return weight;
+      }
+
+      function xWeightMeta(weight) {
+        const pct = Math.min(100, Math.round((weight / 280) * 100));
+        const cls = weight > 280 ? 'is-over' : (weight >= 240 ? 'is-near' : 'is-ok');
+        const label = weight > 280
+          ? `X 权重 ${weight} / 280（超出 +${weight - 280}）`
+          : `X 权重 ${weight} / 280`;
+        return { pct, cls, label };
+      }
+
+      function updateXWeightBar(fillId, labelId, text) {
+        const fill = $(fillId);
+        const label = $(labelId);
+        if (!fill || !label) return;
+        const meta = xWeightMeta(calcXWeight(text));
+        fill.style.width = meta.pct + '%';
+        fill.className = 'x-weight-fill ' + meta.cls;
+        label.textContent = meta.label;
+        label.className = 'x-weight-label ' + meta.cls;
+      }
+
       function updateCharCounters() {
         const p1 = $('input-part1').value;
         const p2 = $('input-part2').value;
         setCounter('part1-count', p1);
         setCounter('part2-count', p2);
+        updateXWeightBar('part1-x-fill', 'part1-x-label', p1);
+        updateXWeightBar('part2-x-fill', 'part2-x-label', p2);
 
         const totalEl = $('total-count');
         if (totalEl) {
@@ -9369,6 +9653,20 @@
         $('nav-queue-count').textContent = cPending;
         if ($('subnav-today-num')) $('subnav-today-num').textContent = cToday;
         if ($('subnav-due-num')) $('subnav-due-num').textContent = cDue;
+        const dueBadge = $('notify-due-badge');
+        const bellBtn = $('btn-notify-toggle');
+        if (dueBadge) {
+          dueBadge.textContent = cDue > 99 ? '99+' : String(cDue);
+          dueBadge.classList.toggle('hidden', cDue <= 0);
+        }
+        if (bellBtn) {
+          bellBtn.classList.toggle('has-due', cDue > 0);
+          if (cDue > 0 && !state.prefs.reminders) {
+            bellBtn.title = `有 ${cDue} 条排期已到点，点击开启到点提醒`;
+          } else {
+            bellBtn.title = '到点提醒（站内高亮、轻提示音、可选浏览器通知）';
+          }
+        }
 
         $('btn-clear-samples').classList.toggle('hidden', !state.posts.some((p) => p.isSample));
 
@@ -9451,6 +9749,7 @@
           const partBlock = (idx, label, text) => {
             const key = `${p.id}:${idx}`;
             const expanded = state.expandedPostParts.has(key);
+            const xw = xWeightMeta(calcXWeight(text));
             return `
               <div class="post-part" data-part-key="${escapeHtml(key)}">
                 <div class="post-part-head"><span>${label}</span><span>${(text || '').length} 字</span></div>
@@ -9459,6 +9758,10 @@
                   <span>${expanded ? '收起' : '展开全文'}</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
+                <div class="x-weight-meter" title="X 官方字数权重：日语/中文/全角每字计 2，半角英文数字计 1，链接计 23，单条上限 280">
+                  <div class="x-weight-track"><span class="x-weight-fill ${xw.cls}" style="width:${xw.pct}%"></span></div>
+                  <span class="x-weight-label ${xw.cls}">${xw.label}</span>
+                </div>
               </div>
             `;
           };
@@ -12875,7 +13178,306 @@ send();
         }, { passive: true });
       })();
 
+      // ---- Free Multi-Device Cloud Sync (Private GitHub Gist) ----
+      const GIST_CFG_KEY = 'x_scheduler_gist_sync_v1';
+      const GIST_LOCAL_TS_KEY = 'x_scheduler_local_updated_at_v1';
+      const GIST_FILENAME = 'x-post-scheduler-sync.json';
+      const gistSync = {
+        token: '',
+        gistId: '',
+        lastSyncAt: 0,
+        busy: false,
+        pushTimer: null
+      };
+
+      function loadGistConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(GIST_CFG_KEY) || 'null');
+          if (saved && typeof saved === 'object') {
+            gistSync.token = typeof saved.token === 'string' ? saved.token.trim() : '';
+            gistSync.gistId = typeof saved.gistId === 'string' ? saved.gistId.trim() : '';
+            gistSync.lastSyncAt = Number(saved.lastSyncAt) || 0;
+          }
+        } catch (e) {}
+      }
+
+      function saveGistConfig() {
+        try {
+          localStorage.setItem(GIST_CFG_KEY, JSON.stringify({
+            token: gistSync.token,
+            gistId: gistSync.gistId,
+            lastSyncAt: gistSync.lastSyncAt
+          }));
+        } catch (e) {}
+      }
+
+      function getLocalUpdatedAt() {
+        try { return Number(localStorage.getItem(GIST_LOCAL_TS_KEY)) || 0; } catch (e) { return 0; }
+      }
+
+      function touchLocalUpdatedAt(ts) {
+        try { localStorage.setItem(GIST_LOCAL_TS_KEY, String(ts || Date.now())); } catch (e) {}
+      }
+
+      function isGistSyncConfigured() {
+        return !!gistSync.token;
+      }
+
+      function buildGistPayload() {
+        const updatedAt = getLocalUpdatedAt() || Date.now();
+        return {
+          version: 3,
+          updatedAt,
+          exportedAt: new Date(updatedAt).toISOString(),
+          posts: state.posts,
+          topics: state.topics,
+          customTimes: state.customTimes,
+          dailyTimes: normalizeDailyTimes(state.dailyTimes),
+          trash: state.trash
+        };
+      }
+
+      async function pushToGist(silent) {
+        if (!gistSync.token || gistSync.busy) return false;
+        gistSync.busy = true;
+        setSyncStatus('syncing');
+        try {
+          const payload = buildGistPayload();
+          const content = JSON.stringify(payload, null, 2);
+          const headers = {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': 'Bearer ' + gistSync.token,
+            'Content-Type': 'application/json'
+          };
+          let res;
+          if (gistSync.gistId) {
+            res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistSync.gistId)}`, {
+              method: 'PATCH',
+              headers,
+              body: JSON.stringify({ files: { [GIST_FILENAME]: { content } } })
+            });
+          } else {
+            res = await fetch('https://api.github.com/gists', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                description: 'X 发帖排期工作台 · 私有云同步数据',
+                public: false,
+                files: { [GIST_FILENAME]: { content } }
+              })
+            });
+          }
+          if (!res.ok) {
+            let msg = 'HTTP ' + res.status;
+            try { const j = await res.json(); if (j && j.message) msg = j.message; } catch (e) {}
+            throw new Error(msg);
+          }
+          const data = await res.json();
+          if (data && data.id) gistSync.gistId = data.id;
+          gistSync.lastSyncAt = Date.now();
+          touchLocalUpdatedAt(payload.updatedAt);
+          saveGistConfig();
+          setSyncStatus('synced');
+          if (!silent) showToast('已推送到私有云端（GitHub Gist）', 'success', 2400);
+          return true;
+        } catch (e) {
+          setSyncStatus('offline');
+          if (!silent) showToast('云同步推送失败：' + (e.message || '网络异常'), 'warn', 3200);
+          return false;
+        } finally {
+          gistSync.busy = false;
+        }
+      }
+
+      async function pullFromGist(forceApply, silent) {
+        if (!gistSync.token || !gistSync.gistId || gistSync.busy) return false;
+        gistSync.busy = true;
+        setSyncStatus('syncing');
+        try {
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistSync.gistId)}`, {
+            headers: {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': 'Bearer ' + gistSync.token
+            },
+            cache: 'no-store'
+          });
+          if (!res.ok) {
+            let msg = 'HTTP ' + res.status;
+            try { const j = await res.json(); if (j && j.message) msg = j.message; } catch (e) {}
+            throw new Error(msg);
+          }
+          const gist = await res.json();
+          const fileObj = gist && gist.files && (gist.files[GIST_FILENAME] || Object.values(gist.files)[0]);
+          if (!fileObj || !fileObj.content) throw new Error('云端备份文件为空');
+          const remote = JSON.parse(fileObj.content);
+          const remoteTs = Number(remote.updatedAt) || Date.parse(remote.exportedAt || '') || 0;
+          const localTs = getLocalUpdatedAt();
+          if (forceApply || remoteTs > localTs) {
+            applyBackupData(remote, 'replace');
+            touchLocalUpdatedAt(remoteTs || Date.now());
+            gistSync.lastSyncAt = Date.now();
+            saveGistConfig();
+            setSyncStatus('synced');
+            if (!silent) showToast(`已从云端同步（${state.posts.length} 条排期 · ${state.topics.length} 条选题）`, 'success', 2600);
+            return true;
+          }
+          gistSync.lastSyncAt = Date.now();
+          saveGistConfig();
+          setSyncStatus('synced');
+          if (!silent) showToast('本地已是最新数据', 'default', 1800);
+          return true;
+        } catch (e) {
+          setSyncStatus('offline');
+          if (!silent) showToast('拉取云端失败：' + (e.message || '网络异常'), 'warn', 3200);
+          return false;
+        } finally {
+          gistSync.busy = false;
+        }
+      }
+
+      function scheduleGistPush() {
+        touchLocalUpdatedAt(Date.now());
+        if (!isGistSyncConfigured()) {
+          setSyncStatus('local');
+          return;
+        }
+        setSyncStatus('syncing');
+        if (gistSync.pushTimer) clearTimeout(gistSync.pushTimer);
+        gistSync.pushTimer = setTimeout(() => {
+          gistSync.pushTimer = null;
+          pushToGist(true);
+        }, 1400);
+      }
+
+      function encodeBase64Url(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeBase64Url(b64) {
+        const norm = String(b64 || '').replace(/-/g, '+').replace(/_/g, '/');
+        const padStr = norm + '='.repeat((4 - (norm.length % 4)) % 4);
+        const bin = atob(padStr);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function consumeGistHashConfig() {
+        try {
+          const hash = String(location.hash || '');
+          if (!hash || hash.indexOf('gsync=') === -1) return false;
+          const params = new URLSearchParams(hash.replace(/^#/, ''));
+          const raw = (params.get('gsync') || '').trim();
+          if (!raw) return false;
+          const parsed = JSON.parse(decodeBase64Url(raw));
+          if (parsed && typeof parsed.token === 'string' && parsed.token.trim()) {
+            gistSync.token = parsed.token.trim();
+            gistSync.gistId = typeof parsed.gistId === 'string' ? parsed.gistId.trim() : '';
+            saveGistConfig();
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+            setTimeout(() => showToast('已自动接入免费云同步，正在拉取最新数据…', 'success', 2600), 400);
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function openGistSyncModal() {
+        const configured = isGistSyncConfigured();
+        const lastText = gistSync.lastSyncAt ? formatCSTLabel(gistSync.lastSyncAt) : '尚未同步';
+        const htmlBody = `
+          <div class="gist-form">
+            <div class="gist-status-box">
+              <strong>免费多端云同步（私有 GitHub Gist）</strong><br>
+              状态：${configured ? (gistSync.gistId ? '已连接私有云端 · 最近同步 ' + escapeHtml(lastText) : '已填 Token，首次保存将自动创建私有 Gist') : '未开启（当前仅本机自动保存）'}
+            </div>
+            <div>
+              <label for="gist-token-input">
+                <span>GitHub Token（仅需 gist 权限）*</span>
+                <a class="gemini-getkey-link" href="https://github.com/settings/tokens/new?scopes=gist&description=X-Post-Scheduler-Sync" target="_blank" rel="noopener noreferrer">一键创建 Token ↗</a>
+              </label>
+              <input type="password" id="gist-token-input" class="input" autocomplete="off" spellcheck="false" placeholder="ghp_... 或 github_pat_..." value="${escapeHtml(gistSync.token)}" />
+            </div>
+            <div>
+              <label for="gist-id-input">
+                <span>Gist ID（首次留空自动创建私有 Gist）</span>
+              </label>
+              <input type="text" id="gist-id-input" class="input" autocomplete="off" spellcheck="false" placeholder="留空自动创建；另一台设备填入同一 ID 即可同步" value="${escapeHtml(gistSync.gistId)}" />
+            </div>
+            ${configured ? `
+              <div class="gist-quick-actions">
+                <button type="button" class="btn-card" id="btn-gist-pull-now">立即拉取云端</button>
+                <button type="button" class="btn-card" id="btn-gist-push-now">立即推送到云端</button>
+                ${gistSync.gistId ? '<button type="button" class="btn-card" id="btn-gist-copy-pair">复制另一设备一键同步链接</button>' : ''}
+                <button type="button" class="btn-card danger" id="btn-gist-disconnect">断开同步</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        openModal({
+          title: '免费多端云同步设置',
+          html: htmlBody,
+          wide: false,
+          actions: [
+            { label: '关闭', className: 'btn-secondary' },
+            {
+              label: '保存并立即同步',
+              className: 'btn-primary',
+              onClick: async () => {
+                const tok = ($('gist-token-input')?.value || '').trim();
+                const gid = ($('gist-id-input')?.value || '').trim();
+                if (!tok) {
+                  showToast('请先填入具有 gist 权限的 GitHub Token', 'warn', 2600);
+                  return;
+                }
+                gistSync.token = tok;
+                gistSync.gistId = gid;
+                saveGistConfig();
+                if (gid) {
+                  await pullFromGist(true, false);
+                } else {
+                  await pushToGist(false);
+                }
+              }
+            }
+          ]
+        });
+
+        setTimeout(() => {
+          $('btn-gist-pull-now')?.addEventListener('click', async () => {
+            closeModal();
+            await pullFromGist(true, false);
+          });
+          $('btn-gist-push-now')?.addEventListener('click', async () => {
+            closeModal();
+            await pushToGist(false);
+          });
+          $('btn-gist-copy-pair')?.addEventListener('click', async () => {
+            const payload = encodeBase64Url(JSON.stringify({ token: gistSync.token, gistId: gistSync.gistId }));
+            const link = `${location.origin}${location.pathname}#gsync=${payload}`;
+            const ok = await copyText(link);
+            showToast(ok ? '已复制一键同步链接（仅限本人设备使用，切勿转发他人）' : '复制失败，请手动复制 Gist ID', ok ? 'success' : 'warn', 3400);
+          });
+          $('btn-gist-disconnect')?.addEventListener('click', () => {
+            gistSync.token = '';
+            gistSync.gistId = '';
+            gistSync.lastSyncAt = 0;
+            saveGistConfig();
+            setSyncStatus('local');
+            closeModal();
+            showToast('已断开云同步，切换回本地自动保存');
+          });
+        }, 0);
+      }
+
+      $('sync-status')?.addEventListener('click', openGistSyncModal);
+
       // ---- Boot ----
+      loadGistConfig();
+      consumeGistHashConfig();
       loadGeminiConfig();
       consumeGeminiHashKey();
       bindGeminiConfigUI();
@@ -12912,7 +13514,13 @@ send();
       // Pull remote changes from other devices every 4 seconds + on focus/visibility/online
       setInterval(() => { syncTick(); }, 4000);
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') syncTick();
+        if (document.visibilityState === 'visible') {
+          if (sync.standalone && isGistSyncConfigured() && gistSync.gistId) {
+            pullFromGist(false, true);
+          } else {
+            syncTick();
+          }
+        }
       });
       window.addEventListener('focus', () => syncTick());
       window.addEventListener('online', () => syncTick());
