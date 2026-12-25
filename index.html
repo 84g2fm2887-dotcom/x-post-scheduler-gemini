@@ -5249,7 +5249,7 @@
       color: var(--green);
     }
 
-    /* Sticky left composer on desktop so long queues stay effortless */
+    /* Sticky & independently scrollable left composer on desktop */
     @media (min-width: 1024px) {
       .workspace-grid {
         grid-template-columns: 448px minmax(0, 1fr);
@@ -5257,7 +5257,50 @@
       }
       .workspace-grid .composer-pane {
         position: sticky;
-        top: 18px;
+        top: 16px;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 22px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(31, 111, 235, 0.28) transparent;
+      }
+      .workspace-grid .composer-pane::-webkit-scrollbar {
+        width: 5px;
+      }
+      .workspace-grid .composer-pane::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .workspace-grid .composer-pane::-webkit-scrollbar-thumb {
+        background: rgba(31, 111, 235, 0.26);
+        border-radius: 999px;
+      }
+      .workspace-grid .composer-pane::-webkit-scrollbar-thumb:hover {
+        background: rgba(31, 111, 235, 0.45);
+      }
+      html.dark .workspace-grid .composer-pane {
+        scrollbar-color: rgba(110, 165, 255, 0.28) transparent;
+      }
+      html.dark .workspace-grid .composer-pane::-webkit-scrollbar-thumb {
+        background: rgba(110, 165, 255, 0.26);
+      }
+      #post-form .form-actions,
+      #topic-form .form-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 4;
+        margin: 14px -20px -20px;
+        padding: 12px 20px 16px;
+        background: linear-gradient(180deg, rgba(240, 248, 255, 0.78) 0%, rgba(242, 249, 255, 0.96) 28%);
+        border-top: 1px solid rgba(150, 190, 242, 0.36);
+        border-radius: 0 0 22px 22px;
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        backdrop-filter: blur(18px) saturate(180%);
+      }
+      html.dark #post-form .form-actions,
+      html.dark #topic-form .form-actions {
+        background: linear-gradient(180deg, rgba(10, 17, 30, 0.78) 0%, rgba(8, 14, 26, 0.96) 28%);
+        border-top-color: rgba(105, 150, 230, 0.2);
       }
     }
 
@@ -6076,8 +6119,8 @@
       <section aria-label="选题列表">
         <div class="queue-toolbar">
           <div class="tabs-row" role="tablist" aria-label="选题状态筛选">
-            <button type="button" class="filter-tab active" data-topic-filter="all" role="tab">全部 <span class="tab-count" id="tcount-all">0</span></button>
-            <button type="button" class="filter-tab" data-topic-filter="todo" role="tab">待写 <span class="tab-count" id="tcount-todo">0</span></button>
+            <button type="button" class="filter-tab" data-topic-filter="all" role="tab">全部 <span class="tab-count" id="tcount-all">0</span></button>
+            <button type="button" class="filter-tab active" data-topic-filter="todo" role="tab">待写 <span class="tab-count" id="tcount-todo">0</span></button>
             <button type="button" class="filter-tab" data-topic-filter="drafted" role="tab">已使用 <span class="tab-count" id="tcount-drafted">0</span></button>
             <button type="button" class="filter-tab" data-topic-filter="discarded" role="tab">已弃用 <span class="tab-count" id="tcount-discarded">0</span></button>
           </div>
@@ -6370,7 +6413,7 @@
           anchorMs: Date.now()
         },
         topicFilters: {
-          status: 'all',
+          status: 'todo',
           tag: 'ALL',
           q: ''
         },
