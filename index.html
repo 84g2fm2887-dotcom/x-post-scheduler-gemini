@@ -6218,74 +6218,6 @@
       }
     }
 
-    /* X Weighted Character Progress Bar (Cards & Composer) */
-    .x-weight-meter {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 7px;
-    }
-
-    .post-part .x-weight-meter {
-      margin-top: 8px;
-      padding-top: 7px;
-      border-top: 1px dashed rgba(150, 190, 242, 0.28);
-    }
-
-    html.dark .post-part .x-weight-meter {
-      border-top-color: rgba(105, 150, 230, 0.16);
-    }
-
-    .x-weight-track {
-      flex: 1;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(31, 111, 235, 0.11);
-      overflow: hidden;
-    }
-
-    html.dark .x-weight-track {
-      background: rgba(120, 170, 255, 0.14);
-    }
-
-    .x-weight-fill {
-      display: block;
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.28s var(--ease-out-expo), background 0.22s ease;
-    }
-
-    .x-weight-fill.is-ok {
-      background: linear-gradient(90deg, #3b82f6, #60a5fa);
-    }
-
-    .x-weight-fill.is-near {
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-    }
-
-    .x-weight-fill.is-over {
-      background: linear-gradient(90deg, #ef4444, #f97316);
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
-    }
-
-    .x-weight-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .x-weight-label.is-near { color: var(--amber); }
-    .x-weight-label.is-over {
-      color: var(--red);
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--red-soft);
-    }
-
     /* Gist Cloud Sync Modal Form */
     .gist-form {
       display: flex;
@@ -6532,10 +6464,6 @@
                 <span class="char-counter" id="part1-count">0 字</span>
               </div>
               <textarea id="input-part1" class="textarea" placeholder="在此粘贴已定稿的日语正文，保留你的空行与换行节奏…"></textarea>
-              <div class="x-weight-meter" id="part1-x-meter">
-                <div class="x-weight-track"><span class="x-weight-fill is-ok" id="part1-x-fill" style="width:0%"></span></div>
-                <span class="x-weight-label" id="part1-x-label">X 权重 0 / 280</span>
-              </div>
               <div class="soft-preview hidden" id="preview-part1-wrap">
                 <div class="soft-preview-meta"><span>移动端换行预览</span><span id="preview-part1-lines">0 行</span></div>
                 <div id="preview-part1"></div>
@@ -6548,10 +6476,6 @@
                 <span class="char-counter" id="part2-count">0 字</span>
               </div>
               <textarea id="input-part2" class="textarea" placeholder="在此粘贴 2/2 续帖内容（到点后可单独一键复制）…"></textarea>
-              <div class="x-weight-meter" id="part2-x-meter">
-                <div class="x-weight-track"><span class="x-weight-fill is-ok" id="part2-x-fill" style="width:0%"></span></div>
-                <span class="x-weight-label" id="part2-x-label">X 权重 0 / 280</span>
-              </div>
               <div class="soft-preview hidden" id="preview-part2-wrap">
                 <div class="soft-preview-meta"><span>移动端换行预览</span><span id="preview-part2-lines">0 行</span></div>
                 <div id="preview-part2"></div>
@@ -8959,55 +8883,11 @@
         }
       }
 
-      // ---- X (Twitter) Weighted Character Counter (CJK/Japanese = 2, ASCII = 1, URL = 23, limit = 280) ----
-      function calcXWeight(text) {
-        const raw = String(text || '');
-        if (!raw) return 0;
-        let urlCount = 0;
-        const stripped = raw.replace(/https?:\/\/[^\s]+/gi, () => {
-          urlCount += 1;
-          return '';
-        });
-        let weight = urlCount * 23;
-        for (const ch of stripped) {
-          const cp = ch.codePointAt(0);
-          const isSingle =
-            (cp >= 0x0000 && cp <= 0x10FF) ||
-            (cp >= 0x2000 && cp <= 0x200D) ||
-            (cp >= 0x2010 && cp <= 0x201F) ||
-            (cp >= 0x2032 && cp <= 0x2037);
-          weight += isSingle ? 1 : 2;
-        }
-        return weight;
-      }
-
-      function xWeightMeta(weight) {
-        const pct = Math.min(100, Math.round((weight / 280) * 100));
-        const cls = weight > 280 ? 'is-over' : (weight >= 240 ? 'is-near' : 'is-ok');
-        const label = weight > 280
-          ? `X 权重 ${weight} / 280（超出 +${weight - 280}）`
-          : `X 权重 ${weight} / 280`;
-        return { pct, cls, label };
-      }
-
-      function updateXWeightBar(fillId, labelId, text) {
-        const fill = $(fillId);
-        const label = $(labelId);
-        if (!fill || !label) return;
-        const meta = xWeightMeta(calcXWeight(text));
-        fill.style.width = meta.pct + '%';
-        fill.className = 'x-weight-fill ' + meta.cls;
-        label.textContent = meta.label;
-        label.className = 'x-weight-label ' + meta.cls;
-      }
-
       function updateCharCounters() {
         const p1 = $('input-part1').value;
         const p2 = $('input-part2').value;
         setCounter('part1-count', p1);
         setCounter('part2-count', p2);
-        updateXWeightBar('part1-x-fill', 'part1-x-label', p1);
-        updateXWeightBar('part2-x-fill', 'part2-x-label', p2);
 
         const totalEl = $('total-count');
         if (totalEl) {
@@ -9749,7 +9629,6 @@
           const partBlock = (idx, label, text) => {
             const key = `${p.id}:${idx}`;
             const expanded = state.expandedPostParts.has(key);
-            const xw = xWeightMeta(calcXWeight(text));
             return `
               <div class="post-part" data-part-key="${escapeHtml(key)}">
                 <div class="post-part-head"><span>${label}</span><span>${(text || '').length} 字</span></div>
@@ -9758,10 +9637,6 @@
                   <span>${expanded ? '收起' : '展开全文'}</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
-                <div class="x-weight-meter" title="X 官方字数权重：日语/中文/全角每字计 2，半角英文数字计 1，链接计 23，单条上限 280">
-                  <div class="x-weight-track"><span class="x-weight-fill ${xw.cls}" style="width:${xw.pct}%"></span></div>
-                  <span class="x-weight-label ${xw.cls}">${xw.label}</span>
-                </div>
               </div>
             `;
           };
