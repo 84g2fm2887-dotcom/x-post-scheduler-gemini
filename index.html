@@ -5321,16 +5321,16 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Staggered card entrance */
-    .queue-list > .post-card,
-    .queue-list > .empty-state {
-      animation: cardReveal 0.38s var(--ease-out-expo) both;
-      animation-delay: calc(var(--stagger, 0) * 38ms);
+    /* Staggered card entrance (only when .is-animating is set; never flickers on silent background ticks) */
+    .queue-list.is-animating > .post-card,
+    .queue-list.is-animating > .empty-state {
+      animation: cardReveal 0.36s var(--ease-out-expo) both;
+      animation-delay: calc(var(--stagger, 0) * 34ms);
     }
 
-    .cal-week-grid > .cal-day {
-      animation: cardReveal 0.38s var(--ease-out-expo) both;
-      animation-delay: calc(var(--stagger, 0) * 34ms);
+    .cal-week-grid.is-animating > .cal-day {
+      animation: cardReveal 0.36s var(--ease-out-expo) both;
+      animation-delay: calc(var(--stagger, 0) * 30ms);
     }
 
     @keyframes cardReveal {
@@ -6457,6 +6457,488 @@
       min-width: 56px;
     }
 
+
+    /* =====================================================================
+       V9 UPGRADE: Auto-Fetch Pill & Liquid Glass Data Analytics Overview
+       ===================================================================== */
+    .auto-fetch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .auto-fetch-pill .af-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .auto-fetch-pill.is-on {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .auto-fetch-pill.is-on .af-dot {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      animation: clockPulse 2.4s ease-in-out infinite;
+    }
+
+    .auto-fetch-pill:hover { filter: brightness(1.04); }
+
+    /* Analytics Dashboard Layout */
+    .analytics-view {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .analytics-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 22px;
+    }
+
+    .analytics-filters,
+    .analytics-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .an-bound-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    /* 5-card KPI Bento Grid */
+    .an-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 1120px) {
+      .an-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .an-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+
+    .an-kpi-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background:
+        radial-gradient(280px circle at 85% 15%, var(--kpi-glow, rgba(59, 130, 246, 0.14)), transparent 65%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.74) 0%, rgba(244, 250, 255, 0.46) 100%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 12px 32px -8px rgba(20, 74, 160, 0.12),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+
+    .an-kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 40px -10px rgba(20, 74, 160, 0.18),
+        inset 0 1.5px 0 #ffffff;
+    }
+
+    html.dark .an-kpi-card {
+      background:
+        radial-gradient(280px circle at 85% 15%, var(--kpi-glow, rgba(59, 130, 246, 0.22)), transparent 65%),
+        linear-gradient(150deg, rgba(16, 26, 48, 0.78) 0%, rgba(8, 14, 28, 0.68) 100%);
+      border-color: rgba(130, 180, 255, 0.20);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .an-kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .an-kpi-val {
+      font-family: var(--mono);
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .an-kpi-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .an-kpi-sub strong {
+      font-family: var(--mono);
+      color: var(--brand);
+    }
+
+    /* Two-column Analytics Grids */
+    .an-charts-grid,
+    .an-insights-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .an-insights-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+
+    @media (max-width: 980px) {
+      .an-charts-grid,
+      .an-insights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .an-panel {
+      padding: 18px 20px;
+      border-radius: 22px;
+    }
+
+    .an-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .an-panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .an-panel-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .an-metric-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .an-sw-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
+    }
+
+    .an-sw-btn.active {
+      background: linear-gradient(135deg, #1f6feb 0%, #4b93ff 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(31, 111, 235, 0.28);
+    }
+
+    /* Trend Bar Chart */
+    .an-trend-wrap {
+      position: relative;
+      min-height: 220px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 24px 8px 6px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .an-avg-line {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      border-top: 1.5px dashed rgba(31, 111, 235, 0.42);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .an-avg-tag {
+      position: absolute;
+      right: 4px;
+      top: -18px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--surface);
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--brand-border);
+    }
+
+    .an-bar-col {
+      flex: 1 0 34px;
+      min-width: 34px;
+      max-width: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    .an-bar-val {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .an-bar-track {
+      width: 100%;
+      height: 152px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .an-bar-fill {
+      width: 72%;
+      min-height: 6px;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #60a5fa 0%, #1f6feb 100%);
+      box-shadow: 0 4px 12px rgba(31, 111, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s var(--ease-spring), filter 0.2s ease, height 0.45s var(--ease-out-expo);
+    }
+
+    .an-bar-col.is-hot .an-bar-fill {
+      background: linear-gradient(180deg, #fbbf24 0%, #f97316 100%);
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .an-bar-col:hover .an-bar-fill,
+    .an-bar-col.is-selected .an-bar-fill {
+      transform: scaleY(1.03) scaleX(1.08);
+      filter: brightness(1.08);
+    }
+
+    .an-bar-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .an-trend-inspector {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--brand-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .an-trend-inspector strong { color: var(--text); }
+
+    /* Best Slots & Mood Breakdown Rows */
+    .an-slots-list,
+    .an-mood-list,
+    .an-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .an-slot-row,
+    .an-mood-row {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .an-slot-row.is-best {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(145deg, rgba(255, 247, 228, 0.72), rgba(255, 255, 255, 0.45));
+    }
+
+    html.dark .an-slot-row.is-best {
+      background: linear-gradient(145deg, rgba(72, 46, 12, 0.52), rgba(16, 26, 48, 0.65));
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .an-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .an-row-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-family: var(--mono);
+    }
+
+    .an-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(31, 111, 235, 0.10);
+      overflow: hidden;
+    }
+
+    html.dark .an-progress-track {
+      background: rgba(120, 170, 255, 0.14);
+    }
+
+    .an-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      transition: width 0.45s var(--ease-out-expo);
+    }
+
+    .an-slot-row.is-best .an-progress-fill {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    /* Top Posts Leaderboard */
+    .an-rank-item {
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .an-rank-item:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+
+    .an-rank-no {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .an-rank-no.top-1 { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #ffffff; border-color: transparent; box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35); }
+    .an-rank-no.top-2 { background: linear-gradient(135deg, #3b82f6, #60a5fa); color: #ffffff; border-color: transparent; }
+    .an-rank-no.top-3 { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #ffffff; border-color: transparent; }
+
+    .an-rank-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .an-rank-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .an-rank-title { font-size: 13.5px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .an-rank-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-secondary); font-family: var(--mono); }
+    .an-er-pill {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+    }
+
+    .an-empty-box {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .an-kpi-val { font-size: 22px; }
+      .an-panel { padding: 14px; border-radius: 18px; }
+      .analytics-toolbar { padding: 12px; border-radius: 18px; }
+    }
+
     /* Accessibility: respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -6567,6 +7049,10 @@
         <button type="button" class="module-tab" data-view="replies" id="tab-view-replies">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
           <span>回帖助手</span>
+        </button>
+        <button type="button" class="module-tab" data-view="analytics" id="tab-view-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+          <span>数据总览</span>
         </button>
       </nav>
 
@@ -6749,6 +7235,10 @@
             <button type="button" class="batch-fetch-btn" id="btn-batch-fetch-stats" title="自动拉取所有已绑定推文链接的实时曝光、点赞、转发、收藏与回复数据">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
               <span id="batch-fetch-label">批量刷新数据</span>
+            </button>
+            <button type="button" class="auto-fetch-pill is-on" id="btn-auto-fetch-toggle" title="已绑定推文每分钟后台静默更新一次，点击可暂停/开启">
+              <span class="af-dot" aria-hidden="true"></span>
+              <span id="auto-fetch-label">每分钟自动刷新：开</span>
             </button>
           </div>
           <div class="reminder-prompt hidden" id="reminder-prompt">
@@ -7006,6 +7496,86 @@
 
         <div class="queue-list" id="reply-list"></div>
       </section>
+    </main>
+
+    <!-- VIEW 4: DATA ANALYTICS OVERVIEW (数据总览) -->
+    <main class="analytics-view hidden" id="view-analytics" aria-label="数据总览分析">
+      <div class="analytics-toolbar panel">
+        <div class="analytics-filters" role="tablist" aria-label="统计范围">
+          <button type="button" class="filter-tab active" data-an-range="all">全部已发</button>
+          <button type="button" class="filter-tab" data-an-range="7d">近 7 天</button>
+          <button type="button" class="filter-tab" data-an-range="30d">近 30 天</button>
+          <button type="button" class="filter-tab" data-an-range="hot">⭐ 仅看爆款</button>
+        </div>
+        <div class="analytics-actions">
+          <span class="an-bound-chip" id="an-bound-chip">已绑推文 0 / 0</span>
+          <button type="button" class="auto-fetch-pill is-on" id="btn-an-auto-toggle" title="已绑定推文每分钟后台静默更新">
+            <span class="af-dot" aria-hidden="true"></span>
+            <span id="an-auto-label">每分钟自动更新</span>
+          </button>
+          <button type="button" class="batch-fetch-btn" id="btn-an-refresh-all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span id="an-refresh-label">刷新全部推文</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="an-kpi-grid" id="an-kpi-grid"></div>
+
+      <div class="an-charts-grid">
+        <section class="panel an-panel" aria-label="发布数据趋势">
+          <div class="an-panel-head">
+            <div>
+              <h3 class="an-panel-title">发布表现趋势</h3>
+              <p class="an-panel-sub" id="an-trend-sub">最近已发推文的表现走势（悬停或点击柱体查看详情）</p>
+            </div>
+            <div class="an-metric-switch" role="group" aria-label="趋势指标">
+              <button type="button" class="an-sw-btn active" data-an-metric="views">曝光</button>
+              <button type="button" class="an-sw-btn" data-an-metric="eng">互动</button>
+              <button type="button" class="an-sw-btn" data-an-metric="bookmarks">收藏</button>
+            </div>
+          </div>
+          <div class="an-trend-wrap" id="an-trend-chart"></div>
+          <div class="an-trend-inspector hidden" id="an-trend-inspector"></div>
+        </section>
+
+        <section class="panel an-panel" aria-label="最佳发帖时段">
+          <div class="an-panel-head">
+            <div>
+              <h3 class="an-panel-title">最佳发帖时段（北京时间）</h3>
+              <p class="an-panel-sub">按计划发布时段统计篇均曝光与综合互动表现</p>
+            </div>
+          </div>
+          <div class="an-slots-list" id="an-slots-list"></div>
+        </section>
+      </div>
+
+      <div class="an-insights-grid">
+        <section class="panel an-panel" aria-label="题材色标对比">
+          <div class="an-panel-head">
+            <div>
+              <h3 class="an-panel-title">题材 / 情绪色标表现对比</h3>
+              <p class="an-panel-sub">对比不同情绪赛道的篇均曝光、收藏率与互动率</p>
+            </div>
+          </div>
+          <div class="an-mood-list" id="an-mood-list"></div>
+        </section>
+
+        <section class="panel an-panel" aria-label="高表现内容排行榜">
+          <div class="an-panel-head">
+            <div>
+              <h3 class="an-panel-title">高表现内容排行榜</h3>
+              <p class="an-panel-sub">快速复盘爆款标题与互动结构</p>
+            </div>
+            <div class="an-metric-switch" role="group" aria-label="排行排序">
+              <button type="button" class="an-sw-btn active" data-an-sort="views">按曝光</button>
+              <button type="button" class="an-sw-btn" data-an-sort="er">按互动率</button>
+              <button type="button" class="an-sw-btn" data-an-sort="bookmarks">按收藏</button>
+            </div>
+          </div>
+          <div class="an-rank-list" id="an-rank-list"></div>
+        </section>
+      </div>
     </main>
   </div>
 
@@ -8115,6 +8685,8 @@
         renderDailyTimeSuggestions();
         renderQueue();
         renderTopics();
+        if (typeof syncAutoFetchUI === 'function') syncAutoFetchUI();
+        if (state.view === 'analytics' && typeof renderAnalytics === 'function') renderAnalytics();
         renderCalendar();
         updateTrashBadge();
         updateImportRollbackUI();
@@ -8675,6 +9247,15 @@
         el.classList.add('view-entering');
       }
 
+      function pulseListEntrance(el) {
+        if (!el) return;
+        el.classList.remove('is-animating');
+        void el.offsetWidth;
+        el.classList.add('is-animating');
+        clearTimeout(el._animTimer);
+        el._animTimer = setTimeout(() => el.classList.remove('is-animating'), 680);
+      }
+
       function switchView(view) {
         const changed = state.view !== view;
         state.view = view;
@@ -8682,19 +9263,30 @@
         $('tab-view-calendar').classList.toggle('active', view === 'calendar');
         $('tab-view-topics').classList.toggle('active', view === 'topics');
         $('tab-view-replies').classList.toggle('active', view === 'replies');
+        $('tab-view-analytics')?.classList.toggle('active', view === 'analytics');
         $('view-queue').classList.toggle('hidden', view !== 'queue');
         $('view-calendar').classList.toggle('hidden', view !== 'calendar');
         $('view-topics').classList.toggle('hidden', view !== 'topics');
         $('view-replies').classList.toggle('hidden', view !== 'replies');
+        $('view-analytics')?.classList.toggle('hidden', view !== 'analytics');
         updateModuleNavIndicator(false);
         if (changed) {
           const activeMain = $('view-' + view);
           triggerViewEnter(activeMain);
         }
         // 视图从隐藏变为可见后重新测量正文是否需要折叠按钮
-        if (view === 'topics') initTopicContentExpand();
-        else if (view === 'queue') initPostContentExpand();
-        else if (view === 'calendar') renderCalendar();
+        if (view === 'topics') {
+          initTopicContentExpand();
+          if (changed) pulseListEntrance($('topics-list'));
+        } else if (view === 'queue') {
+          initPostContentExpand();
+          if (changed) pulseListEntrance($('queue-list'));
+        } else if (view === 'calendar') {
+          renderCalendar();
+          if (changed) pulseListEntrance($('cal-week-grid'));
+        } else if (view === 'analytics') {
+          if (typeof renderAnalytics === 'function') renderAnalytics();
+        }
       }
 
       document.querySelectorAll('[data-view]').forEach((btn) => {
@@ -9729,6 +10321,7 @@
       function setQueueStatusFilter(status) {
         state.filters.status = status;
         document.querySelectorAll('.filter-tab[data-status]').forEach((t) => t.classList.toggle('active', t.dataset.status === status));
+        pulseListEntrance($('queue-list'));
       }
 
       // The queue defaults to「今日待发」: if the post being saved lives on another day,
@@ -12025,7 +12618,11 @@ send();
           const ss = parts[2] || '00';
           const elMain = $(`clock-${prefix}`);
           if (elMain) {
-            elMain.innerHTML = `${hh}<span class="clock-colon">:</span>${mm}`;
+            const key = `${hh}:${mm}`;
+            if (elMain.dataset.hm !== key) {
+              elMain.dataset.hm = key;
+              elMain.innerHTML = `${hh}<span class="clock-colon">:</span>${mm}`;
+            }
           }
           const elSec = $(`clock-${prefix}-sec`);
           if (elSec) elSec.textContent = ss;
@@ -13919,45 +14516,91 @@ send();
         throw lastErr || new Error('无法读取该推文数据');
       }
 
+      function patchCardStatsInPlace(post) {
+        if (!post || !post.stats) return false;
+        const card = document.querySelector(`#queue-list .post-card[data-card-id="${CSS.escape(post.id)}"]`);
+        if (!card) return false;
+        const statsEl = card.querySelector('.card-stats');
+        if (!statsEl) return false;
+        const nums = statsEl.querySelectorAll('.card-stat');
+        const vals = [post.stats.views, post.stats.likes, post.stats.retweets, post.stats.bookmarks, post.stats.replies];
+        const labels = ['曝光', '赞', '转', '藏', '回'];
+        if (nums.length >= 5) {
+          for (let i = 0; i < 5; i++) {
+            nums[i].innerHTML = `<em>${labels[i]}</em>${formatStatNum(vals[i])}`;
+          }
+        }
+        const tm = statsEl.querySelector('.card-stats-time');
+        if (tm && post.stats.fetchedAt) tm.textContent = formatRelativeSyncTime(post.stats.fetchedAt);
+        return true;
+      }
+
       async function fetchAndSavePostMetrics(post, rawUrl, opts) {
+        const silent = !!(opts && opts.silent);
+        const quietUI = !!(opts && opts.quietUI);
         if (!post || fetchingPostIds.has(post.id)) return { ok: false, skipped: true };
         const parsed = parseXStatusUrl(rawUrl);
         if (!parsed) {
-          if (!opts || !opts.silent) showToast('推文链接格式不正确，请粘贴含 /status/数字 的链接', 'warn', 2600);
+          if (!silent) showToast('推文链接格式不正确，请粘贴含 /status/数字 的链接', 'warn', 2600);
           return { ok: false, error: '无效链接' };
         }
         fetchingPostIds.add(post.id);
-        renderQueue();
+        if (!quietUI) renderQueue();
         try {
           const metrics = await fetchTweetMetricsFromUrl(rawUrl);
           const prev = post.stats || {};
+          const nextViews = metrics.views !== undefined ? metrics.views : (Number(prev.views) || 0);
+          const nextLikes = metrics.likes !== undefined ? metrics.likes : (Number(prev.likes) || 0);
+          const nextRetweets = metrics.retweets !== undefined ? metrics.retweets : (Number(prev.retweets) || 0);
+          const nextReplies = metrics.replies !== undefined ? metrics.replies : (Number(prev.replies) || 0);
+          const nextBookmarks = metrics.bookmarks !== undefined ? metrics.bookmarks : (Number(prev.bookmarks) || 0);
+          const changed =
+            nextViews !== (Number(prev.views) || 0) ||
+            nextLikes !== (Number(prev.likes) || 0) ||
+            nextRetweets !== (Number(prev.retweets) || 0) ||
+            nextReplies !== (Number(prev.replies) || 0) ||
+            nextBookmarks !== (Number(prev.bookmarks) || 0) ||
+            metrics.canonicalUrl !== (prev.url || '');
+
           post.stats = {
-            views: metrics.views !== undefined ? metrics.views : (Number(prev.views) || 0),
-            likes: metrics.likes !== undefined ? metrics.likes : (Number(prev.likes) || 0),
-            retweets: metrics.retweets !== undefined ? metrics.retweets : (Number(prev.retweets) || 0),
-            replies: metrics.replies !== undefined ? metrics.replies : (Number(prev.replies) || 0),
-            bookmarks: metrics.bookmarks !== undefined ? metrics.bookmarks : (Number(prev.bookmarks) || 0),
+            views: nextViews,
+            likes: nextLikes,
+            retweets: nextRetweets,
+            replies: nextReplies,
+            bookmarks: nextBookmarks,
             url: metrics.canonicalUrl,
             tweetId: metrics.tweetId,
             hot: !!prev.hot,
             rating: Math.max(0, Math.min(3, Math.floor(Number(prev.rating) || 0))),
             fetchedAt: Date.now(),
-            updatedAt: Date.now()
+            updatedAt: changed ? Date.now() : (prev.updatedAt || Date.now())
           };
-          savePosts();
-          renderDailyTimeSuggestions();
-          if (!opts || !opts.silent) {
+
+          if (changed || !quietUI) {
+            savePosts();
+            renderDailyTimeSuggestions();
+          } else {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.posts)); } catch (e) {}
+          }
+
+          if (quietUI) {
+            patchCardStatsInPlace(post);
+          }
+          if (state.view === 'analytics' && typeof renderAnalytics === 'function') {
+            renderAnalytics();
+          }
+          if (!silent) {
             showToast(`已更新数据：曝光 ${formatStatNum(post.stats.views)} · 赞 ${formatStatNum(post.stats.likes)} · 转 ${formatStatNum(post.stats.retweets)}`, 'success', 2800);
           }
-          return { ok: true };
+          return { ok: true, changed };
         } catch (err) {
-          if (!opts || !opts.silent) {
+          if (!silent) {
             showToast('抓取失败：' + (err.message || '请确认该推文为公开状态'), 'warn', 3200);
           }
           return { ok: false, error: err.message || '抓取失败' };
         } finally {
           fetchingPostIds.delete(post.id);
-          renderQueue();
+          if (!quietUI) renderQueue();
         }
       }
 
@@ -14144,6 +14787,398 @@ send();
         inp.select();
       }
 
+      // ---- 1-Minute Silent Auto-Refresh for Bound X Tweets ----
+      let autoFetchBusy = false;
+
+      function isAutoFetchEnabled() {
+        return state.prefs.autoFetchX !== false;
+      }
+
+      function syncAutoFetchUI() {
+        const on = isAutoFetchEnabled();
+        const b1 = $('btn-auto-fetch-toggle');
+        const l1 = $('auto-fetch-label');
+        if (b1) b1.classList.toggle('is-on', on);
+        if (l1) l1.textContent = on ? '每分钟自动刷新：开' : '每分钟自动刷新：关';
+        const b2 = $('btn-an-auto-toggle');
+        const l2 = $('an-auto-label');
+        if (b2) b2.classList.toggle('is-on', on);
+        if (l2) l2.textContent = on ? '每分钟自动更新' : '自动更新已暂停';
+      }
+
+      function toggleAutoFetchX() {
+        state.prefs.autoFetchX = !isAutoFetchEnabled();
+        savePrefs();
+        syncAutoFetchUI();
+        showToast(state.prefs.autoFetchX ? '已开启：已绑推文每分钟后台静默更新' : '已暂停每分钟自动抓取推文数据', 'default', 2200);
+      }
+
+      $('btn-auto-fetch-toggle')?.addEventListener('click', toggleAutoFetchX);
+      $('btn-an-auto-toggle')?.addEventListener('click', toggleAutoFetchX);
+
+      async function autoRefreshBoundTweets() {
+        if (!isAutoFetchEnabled() || batchFetchBusy || autoFetchBusy) return;
+        if (document.visibilityState !== 'visible') return;
+        const bound = getBoundPublishedPosts();
+        if (!bound.length) return;
+        autoFetchBusy = true;
+        try {
+          // Refresh oldest-updated first (up to 12 per minute to respect free API limits)
+          const queue = bound.slice().sort((a, b) => (Number(a.stats?.fetchedAt) || 0) - (Number(b.stats?.fetchedAt) || 0)).slice(0, 12);
+          for (let i = 0; i < queue.length; i++) {
+            if (!isAutoFetchEnabled() || batchFetchBusy || document.visibilityState !== 'visible') break;
+            await fetchAndSavePostMetrics(queue[i], queue[i].stats.url, { silent: true, quietUI: true });
+            if (i + 1 < queue.length) {
+              await new Promise((r) => setTimeout(r, 400));
+            }
+          }
+        } finally {
+          autoFetchBusy = false;
+        }
+      }
+
+      // ---- Data Analytics Overview ('数据总览') ----
+      const analyticsState = {
+        range: 'all',     // 'all' | '7d' | '30d' | 'hot'
+        metric: 'views',  // 'views' | 'eng' | 'bookmarks'
+        sort: 'views',    // 'views' | 'er' | 'bookmarks'
+        selectedId: ''
+      };
+
+      function postEngTotal(s) {
+        if (!s) return 0;
+        return (Number(s.likes) || 0) + (Number(s.retweets) || 0) + (Number(s.bookmarks) || 0) + (Number(s.replies) || 0);
+      }
+
+      function postEngRate(s) {
+        const v = Number(s && s.views) || 0;
+        if (v <= 0) return 0;
+        return (postEngTotal(s) / v) * 100;
+      }
+
+      function getFilteredAnalyticsPosts() {
+        const now = Date.now();
+        let list = state.posts.filter((p) => p.status === 'published');
+        if (analyticsState.range === '7d') {
+          list = list.filter((p) => (now - (Number(p.scheduledAt) || 0)) <= 7 * 86400000);
+        } else if (analyticsState.range === '30d') {
+          list = list.filter((p) => (now - (Number(p.scheduledAt) || 0)) <= 30 * 86400000);
+        } else if (analyticsState.range === 'hot') {
+          list = list.filter((p) => p.stats && p.stats.hot);
+        }
+        return list;
+      }
+
+      function renderAnalytics() {
+        if (!$('view-analytics')) return;
+        syncAutoFetchUI();
+
+        const pubPosts = getFilteredAnalyticsPosts();
+        const withMetrics = pubPosts.filter((p) => p.stats && (Number(p.stats.views) || Number(p.stats.likes) || Number(p.stats.retweets) || Number(p.stats.bookmarks) || Number(p.stats.replies)));
+        const boundCount = pubPosts.filter((p) => p.stats && p.stats.url && parseXStatusUrl(p.stats.url)).length;
+
+        const boundChip = $('an-bound-chip');
+        if (boundChip) boundChip.textContent = `已绑推文 ${boundCount} / ${pubPosts.length}`;
+
+        const refBtn = $('btn-an-refresh-all');
+        const refLabel = $('an-refresh-label');
+        if (refBtn && refLabel && !batchFetchBusy) {
+          const allBound = getBoundPublishedPosts().length;
+          refBtn.classList.toggle('is-empty', allBound === 0);
+          refLabel.textContent = allBound > 0 ? `刷新全部推文 (${allBound})` : '暂无已绑推文';
+        }
+
+        // Totals
+        let sumViews = 0, sumLikes = 0, sumRt = 0, sumBm = 0, sumRep = 0, hotCount = 0;
+        pubPosts.forEach((p) => {
+          const s = p.stats || {};
+          sumViews += Number(s.views) || 0;
+          sumLikes += Number(s.likes) || 0;
+          sumRt += Number(s.retweets) || 0;
+          sumBm += Number(s.bookmarks) || 0;
+          sumRep += Number(s.replies) || 0;
+          if (s.hot) hotCount += 1;
+        });
+        const sumEng = sumLikes + sumRt + sumBm + sumRep;
+        const denom = withMetrics.length || 1;
+        const avgViews = withMetrics.length ? Math.round(sumViews / denom) : 0;
+        const erPct = sumViews > 0 ? ((sumEng / sumViews) * 100).toFixed(2) : '0.00';
+        const bmPct = sumViews > 0 ? ((sumBm / sumViews) * 100).toFixed(2) : '0.00';
+        const hotPct = pubPosts.length ? Math.round((hotCount / pubPosts.length) * 100) : 0;
+
+        // 1) KPI Bento Grid
+        const kpiGrid = $('an-kpi-grid');
+        if (kpiGrid) {
+          kpiGrid.innerHTML = `
+            <div class="an-kpi-card" style="--kpi-glow:rgba(37,99,235,0.16)">
+              <div class="an-kpi-label"><span>总曝光量</span><span>👁</span></div>
+              <div class="an-kpi-val">${formatStatNum(sumViews)}</div>
+              <div class="an-kpi-sub">篇均 <strong>${formatStatNum(avgViews)}</strong>（${withMetrics.length} 条有数据）</div>
+            </div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(16,185,129,0.16)">
+              <div class="an-kpi-label"><span>总互动量</span><span>⚡</span></div>
+              <div class="an-kpi-val">${formatStatNum(sumEng)}</div>
+              <div class="an-kpi-sub">综合互动率 <strong>${erPct}%</strong></div>
+            </div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(239,68,68,0.14)">
+              <div class="an-kpi-label"><span>点赞 · 转发</span><span>❤</span></div>
+              <div class="an-kpi-val">${formatStatNum(sumLikes)}</div>
+              <div class="an-kpi-sub">转发 <strong>${formatStatNum(sumRt)}</strong> · 篇均赞 <strong>${formatStatNum(withMetrics.length ? Math.round(sumLikes / denom) : 0)}</strong></div>
+            </div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(168,85,247,0.16)">
+              <div class="an-kpi-label"><span>收藏 · 回复</span><span>🔖</span></div>
+              <div class="an-kpi-val">${formatStatNum(sumBm)}</div>
+              <div class="an-kpi-sub">收藏率 <strong>${bmPct}%</strong> · 回复 <strong>${formatStatNum(sumRep)}</strong></div>
+            </div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(245,158,11,0.18)">
+              <div class="an-kpi-label"><span>已发 · 爆款</span><span>⭐</span></div>
+              <div class="an-kpi-val">${pubPosts.length} 篇</div>
+              <div class="an-kpi-sub">爆款 <strong>${hotCount}</strong> 篇（占比 <strong>${hotPct}%</strong>）</div>
+            </div>
+          `;
+        }
+
+        // 2) Trend Chart (latest 14 posts with metrics, sorted chronologically)
+        const trendEl = $('an-trend-chart');
+        const inspEl = $('an-trend-inspector');
+        if (trendEl) {
+          const series = withMetrics.slice().sort((a, b) => (a.scheduledAt || 0) - (b.scheduledAt || 0)).slice(-14);
+          if (!series.length) {
+            trendEl.innerHTML = `
+              <div class="an-empty-box" style="width:100%;">
+                <div>当前筛选下暂无推文指标数据</div>
+                <button type="button" class="btn-card publish" data-an-goto="published">去「已发」列表绑定推文并抓取数据 →</button>
+              </div>
+            `;
+            if (inspEl) inspEl.classList.add('hidden');
+          } else {
+            const getVal = (p) => {
+              const s = p.stats || {};
+              if (analyticsState.metric === 'eng') return postEngTotal(s);
+              if (analyticsState.metric === 'bookmarks') return Number(s.bookmarks) || 0;
+              return Number(s.views) || 0;
+            };
+            const vals = series.map(getVal);
+            const maxVal = Math.max(1, ...vals);
+            const avgVal = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+            const avgBottomPct = Math.min(96, Math.max(4, Math.round((avgVal / maxVal) * 100)));
+            const avgPx = Math.round((avgBottomPct / 100) * 152) + 26;
+
+            trendEl.innerHTML = `
+              <div class="an-avg-line" style="bottom:${avgPx}px;"><span class="an-avg-tag">均值 ${formatStatNum(avgVal)}</span></div>
+              ${series.map((p, i) => {
+                const v = vals[i];
+                const hPct = Math.max(4, Math.round((v / maxVal) * 100));
+                const c = getCSTParts(new Date(p.scheduledAt || Date.now()));
+                const lbl = `${c.m}/${c.d}`;
+                const title = p.tag || String(p.part1 || '').slice(0, 18) || '无标题';
+                const sel = analyticsState.selectedId === p.id;
+                return `
+                  <div class="an-bar-col${p.stats && p.stats.hot ? ' is-hot' : ''}${sel ? ' is-selected' : ''}" data-an-bar-id="${escapeHtml(p.id)}" title="${escapeHtml(title)} · ${formatStatNum(v)}">
+                    <span class="an-bar-val">${formatStatNum(v)}</span>
+                    <div class="an-bar-track"><div class="an-bar-fill" style="height:${hPct}%"></div></div>
+                    <span class="an-bar-label">${lbl}</span>
+                  </div>
+                `;
+              }).join('')}
+            `;
+
+            const activePost = series.find((p) => p.id === analyticsState.selectedId) || series[series.length - 1];
+            if (inspEl && activePost) {
+              const s = activePost.stats || {};
+              const title = activePost.tag || String(activePost.part1 || '').slice(0, 28) || '（无标题）';
+              const er = postEngRate(s).toFixed(2);
+              inspEl.classList.remove('hidden');
+              inspEl.innerHTML = `
+                <div><strong>${escapeHtml(title)}</strong> · ${formatCSTDateLabel(activePost.scheduledAt)}</div>
+                <div class="an-row-meta">
+                  <span>曝光 ${formatStatNum(s.views)}</span>
+                  <span>赞 ${formatStatNum(s.likes)}</span>
+                  <span>转 ${formatStatNum(s.retweets)}</span>
+                  <span>藏 ${formatStatNum(s.bookmarks)}</span>
+                  <span class="an-er-pill">互动率 ${er}%</span>
+                </div>
+              `;
+            }
+          }
+        }
+
+        // 3) Best Posting Time Slots (CST)
+        const slotsEl = $('an-slots-list');
+        if (slotsEl) {
+          const slotMap = new Map();
+          withMetrics.forEach((p) => {
+            const c = getCSTParts(new Date(p.scheduledAt || Date.now()));
+            const hhmm = `${pad(c.hh)}:${pad(c.mm)}`;
+            const cur = slotMap.get(hhmm) || { hhmm, count: 0, views: 0, eng: 0, score: 0 };
+            cur.count += 1;
+            cur.views += Number(p.stats.views) || 0;
+            cur.eng += postEngTotal(p.stats);
+            cur.score += postPerfScore(p.stats) || 0;
+            slotMap.set(hhmm, cur);
+          });
+          const slots = Array.from(slotMap.values())
+            .map((x) => ({
+              ...x,
+              avgViews: Math.round(x.views / x.count),
+              avgEng: Math.round(x.eng / x.count),
+              avgScore: x.score / x.count
+            }))
+            .sort((a, b) => b.avgScore - a.avgScore)
+            .slice(0, 6);
+
+          if (!slots.length) {
+            slotsEl.innerHTML = `<div class="an-empty-box">抓取或录入推文数据后，这里会自动算出你的黄金发帖时间点。</div>`;
+          } else {
+            const maxScore = Math.max(1, ...slots.map((x) => x.avgScore));
+            slotsEl.innerHTML = slots.map((s, idx) => {
+              const pct = Math.max(8, Math.round((s.avgScore / maxScore) * 100));
+              const jst = tokyoHHMM(s.hhmm);
+              return `
+                <div class="an-slot-row${idx === 0 ? ' is-best' : ''}">
+                  <div class="an-row-top">
+                    <span>${s.hhmm} 北京 <span style="font-weight:500;color:var(--text-muted);font-size:11.5px;">(东京 ${jst})</span></span>
+                    <span>${idx === 0 ? '<span class="card-hot-badge">★ 黄金时段</span>' : `${s.count} 篇`}</span>
+                  </div>
+                  <div class="an-progress-track"><div class="an-progress-fill" style="width:${pct}%"></div></div>
+                  <div class="an-row-meta">
+                    <span>篇均曝光 ${formatStatNum(s.avgViews)}</span>
+                    <span>篇均互动 ${formatStatNum(s.avgEng)}</span>
+                    <span>样本 ${s.count} 篇</span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+
+        // 4) Mood / Genre Color Breakdown
+        const moodEl = $('an-mood-list');
+        if (moodEl) {
+          syncCustomTagLabels();
+          const moodStats = POST_COLORS.map((c) => {
+            const posts = pubPosts.filter((p) => (p.color || 'blue') === c.key);
+            const scored = posts.filter((p) => p.stats && (Number(p.stats.views) || postEngTotal(p.stats)));
+            const v = scored.reduce((acc, p) => acc + (Number(p.stats.views) || 0), 0);
+            const e = scored.reduce((acc, p) => acc + postEngTotal(p.stats), 0);
+            const bm = scored.reduce((acc, p) => acc + (Number(p.stats.bookmarks) || 0), 0);
+            return {
+              ...c,
+              totalCount: posts.length,
+              dataCount: scored.length,
+              avgViews: scored.length ? Math.round(v / scored.length) : 0,
+              er: v > 0 ? (e / v) * 100 : 0,
+              bmRate: v > 0 ? (bm / v) * 100 : 0
+            };
+          });
+          const maxAvg = Math.max(1, ...moodStats.map((m) => m.avgViews));
+          moodEl.innerHTML = moodStats.map((m) => {
+            const pct = m.dataCount ? Math.max(6, Math.round((m.avgViews / maxAvg) * 100)) : 0;
+            return `
+              <div class="an-mood-row">
+                <div class="an-row-top">
+                  <span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:9px;height:9px;border-radius:50%;background:${m.hex};display:inline-block;"></i>${escapeHtml(m.label)}</span>
+                  <span style="font-family:var(--mono);font-size:11.5px;color:var(--text-muted);">${m.totalCount} 篇已发 · ${m.dataCount} 篇有数</span>
+                </div>
+                <div class="an-progress-track"><div class="an-progress-fill" style="width:${pct}%;background:${m.hex};"></div></div>
+                <div class="an-row-meta">
+                  <span>篇均曝光 ${formatStatNum(m.avgViews)}</span>
+                  <span>互动率 ${m.er.toFixed(2)}%</span>
+                  <span>收藏率 ${m.bmRate.toFixed(2)}%</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // 5) Top Posts Leaderboard
+        const rankEl = $('an-rank-list');
+        if (rankEl) {
+          const sorted = withMetrics.slice().sort((a, b) => {
+            if (analyticsState.sort === 'er') return postEngRate(b.stats) - postEngRate(a.stats);
+            if (analyticsState.sort === 'bookmarks') return (Number(b.stats.bookmarks) || 0) - (Number(a.stats.bookmarks) || 0);
+            return (Number(b.stats.views) || 0) - (Number(a.stats.views) || 0);
+          }).slice(0, 6);
+
+          if (!sorted.length) {
+            rankEl.innerHTML = `<div class="an-empty-box">绑定推文链接并拉取数据后，将自动生成 Top 爆款内容榜。</div>`;
+          } else {
+            rankEl.innerHTML = sorted.map((p, idx) => {
+              const s = p.stats || {};
+              const mood = getMoodColor(p.color);
+              const title = p.tag || String(p.part1 || '').split('\n').find((l) => l.trim()) || '（无标题）';
+              const er = postEngRate(s).toFixed(2);
+              const rankCls = idx < 3 ? `top-${idx + 1}` : '';
+              return `
+                <div class="an-rank-item">
+                  <span class="an-rank-no ${rankCls}">${idx + 1}</span>
+                  <div class="an-rank-body">
+                    <div class="an-rank-title-row">
+                      <span class="an-rank-title">${escapeHtml(title)}</span>
+                      <span class="mood-tag" style="--mood-color:${mood.hex}"><i></i>${escapeHtml(mood.label)}</span>
+                      ${s.hot ? '<span class="card-hot-badge">⭐ 爆款</span>' : ''}
+                    </div>
+                    <div class="an-rank-stats">
+                      <span>曝光 ${formatStatNum(s.views)}</span>
+                      <span>赞 ${formatStatNum(s.likes)}</span>
+                      <span>转 ${formatStatNum(s.retweets)}</span>
+                      <span>藏 ${formatStatNum(s.bookmarks)}</span>
+                      <span class="an-er-pill">ER ${er}%</span>
+                      ${s.url ? `<a class="review-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">原帖 ↗</a>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+      }
+
+      // Bind Analytics view controls
+      document.querySelectorAll('[data-an-range]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          analyticsState.range = btn.dataset.anRange;
+          document.querySelectorAll('[data-an-range]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderAnalytics();
+        });
+      });
+
+      document.querySelectorAll('[data-an-metric]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          analyticsState.metric = btn.dataset.anMetric;
+          document.querySelectorAll('[data-an-metric]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderAnalytics();
+        });
+      });
+
+      document.querySelectorAll('[data-an-sort]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          analyticsState.sort = btn.dataset.anSort;
+          document.querySelectorAll('[data-an-sort]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderAnalytics();
+        });
+      });
+
+      $('an-trend-chart')?.addEventListener('click', (e) => {
+        const gotoBtn = e.target.closest('[data-an-goto="published"]');
+        if (gotoBtn) {
+          switchView('queue');
+          setQueueStatusFilter('published');
+          return;
+        }
+        const bar = e.target.closest('[data-an-bar-id]');
+        if (!bar) return;
+        analyticsState.selectedId = bar.dataset.anBarId;
+        renderAnalytics();
+      });
+
+      $('btn-an-refresh-all')?.addEventListener('click', () => {
+        $('btn-batch-fetch-stats')?.click();
+      });
+
+      // Kick off one quiet auto-refresh 8 seconds after initial boot (if bound tweets exist)
+      setTimeout(() => { autoRefreshBoundTweets(); }, 8000);
+
       // ---- Boot ----
       loadGeminiConfig();
       loadGistConfig();
@@ -14167,6 +15202,57 @@ send();
       if (restoredReplyDraft) setTimeout(() => showToast('已恢复上次粘贴的回帖内容', 'default', 2600), 700);
 
       let tickCount = 0;
+      let lastDueIdsSignature = '';
+
+      function silentBackgroundTick() {
+        const now = Date.now();
+        const todayKey = getCSTDateKey(now);
+        const cAll = state.posts.length;
+        const cPending = state.posts.filter((p) => p.status === 'pending').length;
+        const duePosts = state.posts.filter((p) => p.status === 'pending' && p.scheduledAt <= now);
+        const cDue = duePosts.length;
+        const cToday = state.posts.filter((p) => p.status === 'pending' && getCSTDateKey(p.scheduledAt) === todayKey).length;
+        const cPub = state.posts.filter((p) => p.status === 'published').length;
+
+        if ($('count-all')) $('count-all').textContent = cAll;
+        if ($('count-pending')) $('count-pending').textContent = cPending;
+        if ($('count-due')) $('count-due').textContent = cDue;
+        if ($('count-today')) $('count-today').textContent = cToday;
+        if ($('count-published')) $('count-published').textContent = cPub;
+        if ($('nav-queue-count')) $('nav-queue-count').textContent = cPending;
+        if ($('subnav-today-num')) $('subnav-today-num').textContent = cToday;
+        if ($('subnav-due-num')) $('subnav-due-num').textContent = cDue;
+
+        const dueBadge = $('notify-due-badge');
+        const bellBtn = $('btn-notify-toggle');
+        if (dueBadge) {
+          dueBadge.textContent = cDue > 99 ? '99+' : String(cDue);
+          dueBadge.classList.toggle('hidden', cDue <= 0);
+        }
+        if (bellBtn) bellBtn.classList.toggle('has-due', cDue > 0);
+
+        // Update countdown badges & relative sync timestamps IN PLACE (zero DOM teardown, zero flicker)
+        document.querySelectorAll('#queue-list .post-card[data-card-id]').forEach((card) => {
+          const p = state.posts.find((x) => x.id === card.dataset.cardId);
+          if (!p) return;
+          if (p.status === 'pending') {
+            const cd = card.querySelector('.badge-countdown');
+            if (cd) cd.textContent = formatCountdown(p.scheduledAt - now);
+          } else if (p.stats && p.stats.fetchedAt) {
+            const tm = card.querySelector('.card-stats-time');
+            if (tm) tm.textContent = formatRelativeSyncTime(p.stats.fetchedAt);
+          }
+        });
+
+        // Only re-render queue silently if the set of due posts actually changed (e.g. a post just became due)
+        const sig = duePosts.map((p) => p.id).sort().join(',');
+        if (lastDueIdsSignature && sig !== lastDueIdsSignature) {
+          const editingInQueue = document.activeElement && document.activeElement.closest && document.activeElement.closest('#queue-list');
+          if (!editingInQueue) renderQueue();
+        }
+        lastDueIdsSignature = sig;
+      }
+
       setInterval(() => {
         updateClocks();
         tickCount++;
@@ -14174,9 +15260,10 @@ send();
         if (tickCount % 15 === 0) {
           if (purgeTrash()) saveTrash();
           updateTrashBadge();
-          renderQueue();
-          renderDailyTimeSuggestions();
-          if (state.view === 'calendar') renderCalendar();
+          silentBackgroundTick();
+        }
+        if (tickCount % 60 === 0) {
+          if (typeof autoRefreshBoundTweets === 'function') autoRefreshBoundTweets();
         }
       }, 1000);
 
