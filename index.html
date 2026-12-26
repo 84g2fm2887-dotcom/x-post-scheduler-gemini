@@ -9176,22 +9176,6 @@
   position: relative;
 }
 
-#btn-settings-hub.has-gemini-key::after {
-  content: '';
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #10b981;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
-}
-
-html.dark #btn-settings-hub.has-gemini-key::after {
-  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.85);
-}
-
 /* ---------- Settings Center Modal ---------- */
 .v19-tabs {
   display: flex;
@@ -10113,6 +10097,465 @@ html.perf-lite .atmo-orb {
   opacity: 0.35 !important;
 }
 
+/* =====================================================================
+   V20 ANALYTICS TREND VISUALIZATION
+   Adaptive log scale · Y-axis rail · smooth spline · bar-hugging labels
+   ===================================================================== */
+.an-trend-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.an-scale-switch {
+  background: rgba(255, 255, 255, 0.30);
+  border-color: rgba(148, 178, 224, 0.35);
+}
+
+html.dark .an-scale-switch {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.an-trend-wrap.is-v19-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 14px 12px 10px 8px;
+  min-height: 256px;
+  background: rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+html.dark .an-trend-wrap.is-v19-chart {
+  background: rgba(15, 23, 42, 0.38);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.v19-chart-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  padding: 0 2px 4px 40px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.v19-legend-items {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.v19-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.v19-legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.v19-legend-swatch.is-hot { background: linear-gradient(180deg, #fcd34d, #f97316); }
+.v19-legend-swatch.is-good { background: linear-gradient(180deg, #38bdf8, #2563eb); }
+.v19-legend-swatch.is-base { background: linear-gradient(180deg, rgba(96, 165, 250, 0.78), rgba(59, 130, 246, 0.50)); }
+
+.v19-legend-dash {
+  width: 12px;
+  height: 0;
+  border-top: 2px dashed rgba(31, 111, 235, 0.65);
+  display: inline-block;
+}
+
+.v19-legend-dash.is-median {
+  border-top-color: rgba(16, 185, 129, 0.78);
+}
+
+.v19-ref-stat {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.v19-ref-stat.is-median {
+  color: #059669;
+}
+
+html.dark .v19-ref-stat { color: #93c5fd; }
+html.dark .v19-ref-stat.is-median { color: #6ee7b7; }
+
+.v19-scale-note {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: var(--brand);
+  background: rgba(59, 130, 246, 0.10);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  white-space: nowrap;
+}
+
+html.dark .v19-scale-note {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(147, 197, 253, 0.28);
+}
+
+.v19-chart-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  margin-top: 4px;
+}
+
+.v19-y-axis {
+  position: relative;
+  width: 36px;
+  height: 192px;
+  flex-shrink: 0;
+}
+
+.v19-y-tick {
+  position: absolute;
+  right: 4px;
+  transform: translateY(50%);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.v19-plot-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.v19-plot-inner {
+  position: relative;
+  width: 100%;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.v19-plot-stage {
+  position: relative;
+  height: 192px;
+  width: 100%;
+}
+
+.v19-grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(148, 178, 224, 0.22);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html.dark .v19-grid-line {
+  border-top-color: rgba(148, 163, 184, 0.16);
+}
+
+.v19-trend-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.v19-ref-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed rgba(31, 111, 235, 0.45);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.v19-ref-line.is-median {
+  border-top-color: rgba(16, 185, 129, 0.56);
+}
+
+.v19-bars-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  z-index: 3;
+}
+
+.v19-bar-col {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 2px;
+  cursor: pointer;
+  border-radius: 9px 9px 5px 5px;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.v19-bar-col.is-day-start::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 4px;
+  bottom: -38px;
+  border-left: 1px dashed rgba(100, 116, 139, 0.34);
+  pointer-events: none;
+}
+
+.v19-bar-col:hover,
+.v19-bar-col.is-selected {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0) 14%, rgba(59, 130, 246, 0.10) 100%);
+  border-color: transparent;
+  box-shadow: inset 0 -2px 0 rgba(59, 130, 246, 0.55);
+}
+
+html.dark .v19-bar-col:hover,
+html.dark .v19-bar-col.is-selected {
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0) 14%, rgba(96, 165, 250, 0.14) 100%);
+  border-color: transparent;
+  box-shadow: inset 0 -2px 0 rgba(147, 197, 253, 0.65);
+}
+
+.v19-bar-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  padding-top: 18px;
+}
+
+.v19-bar-val {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: color 0.15s ease, transform 0.15s ease;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.90);
+}
+
+html.dark .v19-bar-val {
+  text-shadow: 0 1px 4px rgba(15, 23, 42, 0.92);
+}
+
+.v19-bar-col.is-hot .v19-bar-val {
+  color: #c2410c;
+  font-weight: 800;
+}
+
+html.dark .v19-bar-col.is-hot .v19-bar-val {
+  color: #fdba74;
+}
+
+.v19-bar-col.is-selected .v19-bar-val,
+.v19-bar-col:hover .v19-bar-val {
+  color: var(--brand);
+  transform: translateY(-1px) scale(1.06);
+}
+
+.v19-bar-col.is-hot.is-selected .v19-bar-val {
+  color: #ea580c;
+}
+
+html.dark .v19-bar-col.is-selected .v19-bar-val {
+  color: #93c5fd;
+}
+
+.v19-bar-fill {
+  width: min(24px, 72%);
+  min-height: 5px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.82) 0%, rgba(59, 130, 246, 0.56) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-bottom: none;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  transition: filter 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.v19-bar-col.is-good .v19-bar-fill {
+  background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.v19-bar-col.is-hot .v19-bar-fill {
+  background: linear-gradient(180deg, #fcd34d 0%, #fb923c 55%, #ea580c 100%);
+  box-shadow: 0 5px 16px rgba(249, 115, 22, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.v19-bar-col.is-selected .v19-bar-fill,
+.v19-bar-col:hover .v19-bar-fill {
+  filter: brightness(1.08) saturate(1.12);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.v19-bar-col.is-hot.is-selected .v19-bar-fill,
+.v19-bar-col.is-hot:hover .v19-bar-fill {
+  box-shadow: 0 6px 22px rgba(249, 115, 22, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+.v19-x-axis {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-top: 1px solid rgba(148, 178, 224, 0.32);
+  padding-top: 5px;
+  min-height: 38px;
+  width: 100%;
+}
+
+.v19-x-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--mono);
+  cursor: pointer;
+}
+
+.v19-x-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+}
+
+html.dark .v19-x-dot {
+  box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.8);
+}
+
+.v19-x-time {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.v19-x-cell.is-selected .v19-x-time {
+  color: var(--brand);
+  font-weight: 800;
+}
+
+.v19-x-date {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(148, 178, 224, 0.32);
+  padding: 0 4px;
+  border-radius: 999px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+html.dark .v19-x-date {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.v19-insp-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.v19-insp-time {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.v19-insp-ext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.48);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.v19-insp-ext:hover {
+  color: var(--brand);
+  border-color: var(--brand-border);
+}
+
+html.dark .v19-insp-ext {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .v19-chart-legend {
+    padding-left: 34px;
+    font-size: 10px;
+  }
+  .v19-y-axis {
+    width: 32px;
+  }
+  .v19-plot-inner {
+    min-width: 500px;
+  }
+  .v19-bar-fill {
+    width: min(22px, 72%);
+  }
+}
+
   </style>
 </head>
 <body>
@@ -10818,10 +11261,16 @@ https://x.com/yyy/status/..."></textarea>
               <h3 class="an-panel-title">发布表现趋势</h3>
               <p class="an-panel-sub" id="an-trend-sub">最近已发推文的表现走势（悬停或点击柱体查看详情）</p>
             </div>
-            <div class="an-metric-switch" role="group" aria-label="趋势指标">
-              <button type="button" class="an-sw-btn active" data-an-metric="views">曝光</button>
-              <button type="button" class="an-sw-btn" data-an-metric="eng">互动</button>
-              <button type="button" class="an-sw-btn" data-an-metric="bookmarks">收藏</button>
+            <div class="an-trend-controls">
+              <div class="an-metric-switch an-scale-switch" role="group" aria-label="纵轴缩放">
+                <button type="button" class="an-sw-btn active" data-an-scale="smart" title="智能对数缩放：有大爆款时仍能看清日常帖子差异">智能缩放</button>
+                <button type="button" class="an-sw-btn" data-an-scale="linear" title="真实线性比例">线性</button>
+              </div>
+              <div class="an-metric-switch" role="group" aria-label="趋势指标">
+                <button type="button" class="an-sw-btn active" data-an-metric="views">曝光</button>
+                <button type="button" class="an-sw-btn" data-an-metric="eng">互动</button>
+                <button type="button" class="an-sw-btn" data-an-metric="bookmarks">收藏</button>
+              </div>
             </div>
           </div>
           <div class="an-trend-wrap" id="an-trend-chart"></div>
@@ -18408,6 +18857,9 @@ send();
               if (analyticsState.metric === 'bookmarks') return Number(s.bookmarks) || 0;
               return Number(s.views) || 0;
             };
+            if (typeof v19RenderTrendChart === 'function') {
+              v19RenderTrendChart(trendEl, inspEl, series, getVal);
+            } else {
             const vals = series.map(getVal);
             const maxVal = Math.max(1, ...vals);
             const avgVal = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
@@ -18454,6 +18906,7 @@ send();
                   <button type="button" class="btn-mini" data-an-curve-id="${escapeHtml(activePost.id)}">📈 曲线</button>
                 </div>
               `;
+            }
             }
           }
         }
@@ -21019,7 +21472,7 @@ function withCors(res) {
 
       function v19SyncSettingsBadge() {
         const btn = $('btn-settings-hub');
-        if (btn) btn.classList.toggle('has-gemini-key', !!(typeof geminiConfig !== 'undefined' && geminiConfig.apiKey));
+        if (btn) btn.classList.remove('has-gemini-key');
       }
 
       // ---------- Rolling Auto-Snapshots (max 5) ----------
@@ -22587,7 +23040,7 @@ function withCors(res) {
             const views = Number(s.views) || 0;
             const bm = Number(s.bookmarks) || 0;
             const eng = postEngTotal(s);
-            const hour = getCSTParts(new Date(p.scheduledAt || p.createdAt || Date.now())).h;
+            const hour = getCSTParts(new Date(p.scheduledAt || p.createdAt || Date.now())).hh;
             return {
               title: p.tag || '(no title)',
               mood: getMoodColor(p.color).label,
@@ -22672,6 +23125,284 @@ function withCors(res) {
         const cached = v19LoadAiReportCache()[rk];
         if (cached && !$('an-ai-report-panel')?.innerHTML.trim()) v19RenderAiReportPanel(cached);
       }, 260);
+
+      // =====================================================================
+      // V20 TREND CHART: Adaptive Log Scale, Y-Axis, Spline, Day Grouping
+      // =====================================================================
+      var V19_TREND_SCALE_KEY = 'x_scheduler_trend_scale_v1';
+      var v19TrendScale = 'smart';
+      try {
+        var _savedScale = localStorage.getItem(V19_TREND_SCALE_KEY);
+        if (_savedScale === 'linear' || _savedScale === 'smart') v19TrendScale = _savedScale;
+      } catch (e) {}
+
+      function v19SyncScaleSwitchUI() {
+        document.querySelectorAll('[data-an-scale]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.anScale === v19TrendScale);
+        });
+      }
+
+      function v19NiceCeil(val) {
+        if (val <= 10) return Math.max(5, Math.ceil(val / 2) * 2);
+        var exp = Math.pow(10, Math.floor(Math.log10(val)));
+        var frac = val / exp;
+        var nice = frac <= 1 ? 1 : (frac <= 1.5 ? 1.5 : (frac <= 2 ? 2 : (frac <= 3 ? 3 : (frac <= 5 ? 5 : (frac <= 7.5 ? 7.5 : 10)))));
+        return nice * exp;
+      }
+
+      function v19Median(arr) {
+        if (!arr.length) return 0;
+        var s = arr.slice().sort((a, b) => a - b);
+        var mid = Math.floor(s.length / 2);
+        return s.length % 2 ? s[mid] : Math.round((s[mid - 1] + s[mid]) / 2);
+      }
+
+      function v19BuildSmoothPath(pts, maxY) {
+        if (!pts.length) return '';
+        if (pts.length === 1) return '';
+        var clampY = (y) => Math.max(2, Math.min(maxY, y));
+        var d = 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
+        for (var i = 0; i < pts.length - 1; i++) {
+          var p0 = pts[Math.max(0, i - 1)];
+          var p1 = pts[i];
+          var p2 = pts[i + 1];
+          var p3 = pts[Math.min(pts.length - 1, i + 2)];
+          var cp1x = p1.x + (p2.x - p0.x) / 6;
+          var cp1y = clampY(p1.y + (p2.y - p0.y) / 6);
+          var cp2x = p2.x - (p3.x - p1.x) / 6;
+          var cp2y = clampY(p2.y - (p3.y - p1.y) / 6);
+          d += ' C' + cp1x.toFixed(1) + ',' + cp1y.toFixed(1) + ' ' + cp2x.toFixed(1) + ',' + cp2y.toFixed(1) + ' ' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1);
+        }
+        return d;
+      }
+
+      function v19RenderTrendInspector(inspEl, post) {
+        if (!inspEl || !post) return;
+        var s = post.stats || {};
+        var mood = getMoodColor(post.color);
+        var title = post.tag || String(post.part1 || '').slice(0, 26) || '（无标题）';
+        var er = postEngRate(s).toFixed(2);
+        var ar = getPostAutoRating(s);
+        var c = getCSTParts(new Date(post.scheduledAt || post.createdAt || Date.now()));
+        var timeStr = c.m + '/' + c.d + ' ' + String(c.hh).padStart(2, '0') + ':' + String(c.mm).padStart(2, '0');
+        inspEl.classList.remove('hidden');
+        inspEl.innerHTML = `
+          <div class="v19-insp-left">
+            <span class="v19-x-dot" style="background:${mood.hex}" title="${escapeHtml(mood.label)}"></span>
+            <span class="an-inspector-title" title="${escapeHtml(title)}">${escapeHtml(title)}</span>
+            ${ar ? `<span class="auto-rating-pill r-${ar}">${autoRatingText(ar)}</span>` : ''}
+            <span class="v19-insp-time">${escapeHtml(timeStr)}</span>
+          </div>
+          <div class="an-row-meta">
+            <span>曝光 ${formatStatNum(s.views)}</span>
+            <span>赞 ${formatStatNum(s.likes)}</span>
+            <span>转 ${formatStatNum(s.retweets)}</span>
+            <span>藏 ${formatStatNum(s.bookmarks)}</span>
+            <span class="an-er-pill">ER ${er}%</span>
+            <button type="button" class="btn-mini" data-an-curve-id="${escapeHtml(post.id)}">📈 曲线</button>
+            ${s.url ? `<a class="v19-insp-ext" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="打开原帖" aria-label="打开原帖"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>` : ''}
+          </div>
+        `;
+      }
+
+      function v19RenderTrendChart(trendEl, inspEl, series, getVal) {
+        if (!trendEl || !Array.isArray(series) || !series.length) return;
+        v19SyncScaleSwitchUI();
+        trendEl.classList.add('is-v19-chart');
+
+        var vals = series.map(getVal);
+        var maxVal = Math.max(1, ...vals);
+        var sumVal = vals.reduce((a, b) => a + b, 0);
+        var avgVal = Math.round(sumVal / vals.length);
+        var medVal = v19Median(vals);
+        var metricKey = (typeof analyticsState !== 'undefined' && analyticsState.metric) || 'views';
+        var niceMax = v19NiceCeil(maxVal * 1.12);
+        var useLog = (v19TrendScale === 'smart') && (maxVal / Math.max(1, medVal) >= 4);
+        var logK = Math.max(8, Math.round(medVal / 10));
+
+        var valToPct = (v) => {
+          var nv = Math.max(0, Number(v) || 0);
+          if (nv === 0) return 0;
+          if (useLog) {
+            return Math.min(100, (Math.log1p(nv / logK) / Math.log1p(niceMax / logK)) * 100);
+          }
+          return Math.min(100, (nv / niceMax) * 100);
+        };
+
+        // Pick clean non-overlapping Y-axis ticks
+        var candidateTicks;
+        if (useLog) {
+          candidateTicks = [0, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000]
+            .filter((t) => t <= niceMax);
+          if (candidateTicks[candidateTicks.length - 1] !== niceMax) candidateTicks.push(niceMax);
+        } else {
+          candidateTicks = [0, 0.25, 0.5, 0.75, 1].map((r) => Math.round(niceMax * r));
+        }
+        var ticks = [];
+        candidateTicks.forEach((t) => {
+          var pct = valToPct(t);
+          if (!ticks.length || pct - ticks[ticks.length - 1].pct >= 18) {
+            ticks.push({ val: t, pct });
+          } else if (t === niceMax) {
+            if (ticks.length > 1) ticks[ticks.length - 1] = { val: t, pct };
+            else ticks.push({ val: t, pct });
+          }
+        });
+
+        var subEl = $('an-trend-sub');
+        if (subEl) {
+          subEl.textContent = useLog
+            ? '检测到爆款拉大差距，已自动启用对数缩放（点击或悬停查看详情）'
+            : '最近已发推文的表现走势（悬停或点击柱体查看详情）';
+        }
+
+        // Reference line positions (labels live cleanly inside top legend bar -> zero collisions!)
+        var medPct = valToPct(medVal);
+        var avgPct = valToPct(avgVal);
+        var plotH = 192;
+        var maxBarAreaPx = plotH - 32; // clean headroom for top value labels
+        var pctToBottomPx = (pct) => Math.round((pct / 100) * maxBarAreaPx);
+
+        var medBottomPx = pctToBottomPx(medPct);
+        var avgBottomPx = pctToBottomPx(avgPct);
+
+        // Build spline SVG coordinates clamped cleanly inside [0, plotH]
+        var svgW = series.length * 100;
+        var splinePts = series.map((p, i) => {
+          var v = vals[i];
+          var barH = v > 0 ? Math.max(5, Math.round((valToPct(v) / 100) * maxBarAreaPx)) : 0;
+          return { x: i * 100 + 50, y: plotH - barH };
+        });
+        var curvePath = v19BuildSmoothPath(splinePts, plotH);
+        var areaPath = curvePath
+          ? curvePath + ' L' + splinePts[splinePts.length - 1].x.toFixed(1) + ',' + plotH + ' L' + splinePts[0].x.toFixed(1) + ',' + plotH + ' Z'
+          : '';
+
+        var activePost = series.find((p) => p.id === analyticsState.selectedId) || series[series.length - 1];
+        var lastDateKey = '';
+
+        var barsHtml = series.map((p, i) => {
+          var v = vals[i];
+          var rawPct = valToPct(v);
+          var barH = v > 0 ? Math.max(5, Math.round((rawPct / 100) * maxBarAreaPx)) : 2;
+          var hot = (metricKey === 'views') ? (isPostAutoHot(p.stats) || v >= 10000) : (v > 0 && v >= medVal * 3 && v >= 50);
+          var good = !hot && ((metricKey === 'views') ? v >= 1000 : (v > 0 && v >= medVal * 1.4));
+          var tierCls = hot ? ' is-hot' : (good ? ' is-good' : ' is-base');
+          var selCls = activePost && activePost.id === p.id ? ' is-selected' : '';
+          var c = getCSTParts(new Date(p.scheduledAt || p.createdAt || Date.now()));
+          var dayKey = c.m + '/' + c.d;
+          var isDayStart = i > 0 && dayKey !== lastDateKey;
+          lastDateKey = dayKey;
+          var title = p.tag || String(p.part1 || '').slice(0, 18) || '无标题';
+          return `
+            <div class="v19-bar-col${tierCls}${selCls}${isDayStart ? ' is-day-start' : ''}" data-v19-bar-id="${escapeHtml(p.id)}" title="${escapeHtml(title)} · ${formatStatNum(v)}">
+              <div class="v19-bar-track">
+                <span class="v19-bar-val">${formatStatNum(v)}</span>
+                <div class="v19-bar-fill" style="height:${barH}px"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        lastDateKey = '';
+        var xAxisHtml = series.map((p, i) => {
+          var c = getCSTParts(new Date(p.scheduledAt || p.createdAt || Date.now()));
+          var dayKey = c.m + '/' + c.d;
+          var showDate = (i === 0) || (dayKey !== lastDateKey);
+          lastDateKey = dayKey;
+          var timeLbl = String(c.hh).padStart(2, '0') + ':' + String(c.mm).padStart(2, '0');
+          var mood = getMoodColor(p.color);
+          var selCls = activePost && activePost.id === p.id ? ' is-selected' : '';
+          return `
+            <div class="v19-x-cell${selCls}" data-v19-bar-id="${escapeHtml(p.id)}">
+              <span class="v19-x-dot" style="background:${mood.hex}" title="${escapeHtml(mood.label)}"></span>
+              <span class="v19-x-time">${timeLbl}</span>
+              ${showDate ? `<span class="v19-x-date">${dayKey}</span>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        var yTicksHtml = ticks.map((t) => {
+          var bPx = pctToBottomPx(t.pct);
+          return `<span class="v19-y-tick" style="bottom:${bPx}px;">${formatStatNum(t.val)}</span>`;
+        }).join('');
+
+        var gridHtml = ticks.map((t) => {
+          var bPx = pctToBottomPx(t.pct);
+          return `<div class="v19-grid-line" style="bottom:${bPx}px;"></div>`;
+        }).join('');
+
+        trendEl.innerHTML = `
+          <div class="v19-chart-legend">
+            <div class="v19-legend-items">
+              <span class="v19-legend-chip"><i class="v19-legend-swatch is-hot"></i>爆款</span>
+              <span class="v19-legend-chip"><i class="v19-legend-swatch is-good"></i>不错</span>
+              <span class="v19-legend-chip"><i class="v19-legend-swatch is-base"></i>常规</span>
+              <span class="v19-legend-chip"><i class="v19-legend-dash is-median"></i><span class="v19-ref-stat is-median">中位 ${formatStatNum(medVal)}</span></span>
+              <span class="v19-legend-chip"><i class="v19-legend-dash"></i><span class="v19-ref-stat">均值 ${formatStatNum(avgVal)}</span></span>
+            </div>
+            <span class="v19-scale-note">${useLog ? '对数缩放' : '线性比例'}</span>
+          </div>
+          <div class="v19-chart-body">
+            <div class="v19-y-axis" aria-hidden="true">${yTicksHtml}</div>
+            <div class="v19-plot-scroll">
+              <div class="v19-plot-inner">
+                <div class="v19-plot-stage">
+                  ${gridHtml}
+                  ${curvePath ? `
+                    <svg class="v19-trend-svg" viewBox="0 0 ${svgW} ${plotH}" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="v19TrendAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.14"/>
+                          <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.01"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="${areaPath}" fill="url(#v19TrendAreaGrad)" />
+                      <path d="${curvePath}" fill="none" stroke="rgba(59,130,246,0.34)" stroke-width="1.8" vector-effect="non-scaling-stroke" />
+                    </svg>
+                  ` : ''}
+                  <div class="v19-ref-line is-median" style="bottom:${medBottomPx}px;"></div>
+                  <div class="v19-ref-line is-avg" style="bottom:${avgBottomPx}px;"></div>
+                  <div class="v19-bars-row">${barsHtml}</div>
+                </div>
+                <div class="v19-x-axis">${xAxisHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        v19RenderTrendInspector(inspEl, activePost);
+
+        // Bind hover & click in-place (zero full re-render flicker)
+        var byId = new Map(series.map((p) => [p.id, p]));
+        var setActiveBar = (id, lock) => {
+          var post = byId.get(id);
+          if (!post) return;
+          if (lock) analyticsState.selectedId = id;
+          trendEl.querySelectorAll('[data-v19-bar-id]').forEach((el) => {
+            el.classList.toggle('is-selected', el.dataset.v19BarId === id);
+          });
+          v19RenderTrendInspector(inspEl, post);
+        };
+        trendEl.querySelectorAll('[data-v19-bar-id]').forEach((el) => {
+          el.addEventListener('click', () => setActiveBar(el.dataset.v19BarId, true));
+          el.addEventListener('pointerenter', (ev) => {
+            if (ev.pointerType === 'mouse') setActiveBar(el.dataset.v19BarId, false);
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-an-scale]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          var next = btn.dataset.anScale;
+          if (next !== 'smart' && next !== 'linear') return;
+          v19TrendScale = next;
+          try { localStorage.setItem(V19_TREND_SCALE_KEY, next); } catch (e) {}
+          v19SyncScaleSwitchUI();
+          if (typeof renderAnalytics === 'function') renderAnalytics();
+        });
+      });
+      v19SyncScaleSwitchUI();
 
 
       // =====================================================================
@@ -23224,7 +23955,7 @@ function withCors(res) {
           return null;
         }
         const d = getCSTParts(new Date(hit.repliedAt));
-        const timeStr = `${d.m}/${d.d} ${String(d.h).padStart(2, '0')}:${String(d.min).padStart(2, '0')}`;
+        const timeStr = `${d.m}/${d.d} ${String(d.hh).padStart(2, '0')}:${String(d.mm).padStart(2, '0')}`;
         alertEl.classList.remove('hidden');
         alertEl.innerHTML = `
           <span>⚠ 你曾在 ${timeStr} 回过这条推文（${escapeHtml(hit.personaName || '默认')}）</span>
