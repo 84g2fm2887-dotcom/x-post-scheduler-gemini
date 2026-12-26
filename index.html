@@ -5934,7 +5934,18 @@
         gap: 6px;
       }
       .chronometer-dock .clock-card {
-        min-width: 158px;
+        width: 164px;
+        min-width: 164px;
+        flex: 0 0 164px;
+      }
+    }
+
+    @media (min-width: 960px) and (max-width: 1140px) {
+      .chronometer-dock .clock-card {
+        width: 134px;
+        min-width: 134px;
+        flex: 0 0 134px;
+        padding: 8px 11px 10px;
       }
     }
 
@@ -5944,6 +5955,7 @@
       padding: 9px 14px 11px;
       border-radius: 14px;
       gap: 3px;
+      contain: layout style;
       transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
     }
 
@@ -6011,6 +6023,12 @@
     }
 
     .clock-daynight {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
       font-size: 11px;
       line-height: 1;
       opacity: 0.9;
@@ -6023,16 +6041,27 @@
     html.dark .clock-card.secondary .clock-daynight.is-day { color: #fbbf24; }
     html.dark .clock-card.secondary .clock-daynight.is-night { color: #a5b4fc; }
 
+    .chronometer-dock .clock-time-row {
+      height: 28px;
+      align-items: center;
+    }
+
     .chronometer-dock .clock-time {
+      display: inline-flex;
+      align-items: baseline;
       font-size: 25px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: 0;
       line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
     }
 
     .clock-colon {
       display: inline-block;
-      margin: 0 1px;
+      width: 0.42em;
+      text-align: center;
+      margin: 0;
       animation: colonBreath 2s ease-in-out infinite;
     }
 
@@ -6046,12 +6075,23 @@
       align-items: center;
       justify-content: center;
       margin-left: 4px;
-      padding: 1px 5px;
+      width: 26px;
+      min-width: 26px;
+      padding: 1px 0;
       border-radius: 6px;
       font-size: 11px;
       font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
       background: rgba(31, 111, 235, 0.10);
       color: var(--brand);
+    }
+
+    .chronometer-dock .clock-date {
+      min-height: 15px;
+      line-height: 15px;
     }
 
     .chronometer-dock .clock-card.primary .clock-sec {
@@ -6082,10 +6122,13 @@
     .clock-sec-fill {
       display: block;
       height: 100%;
-      width: 0%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
       border-radius: 999px;
       background: linear-gradient(90deg, rgba(31, 111, 235, 0.45), #3b82f6);
-      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
     .clock-card.primary .clock-sec-fill {
@@ -6103,8 +6146,9 @@
         padding: 8px 10px 10px;
         border-radius: 12px;
       }
+      .chronometer-dock .clock-time-row { height: 24px; }
       .chronometer-dock .clock-time { font-size: 21px; }
-      .chronometer-dock .clock-sec { font-size: 10px; padding: 1px 4px; margin-left: 3px; }
+      .chronometer-dock .clock-sec { font-size: 10px; width: 22px; min-width: 22px; padding: 1px 0; margin-left: 3px; }
       .clock-delta-badge { font-size: 9px; padding: 2px 4px; }
     }
 
@@ -6129,6 +6173,13 @@
     }
 
     .sync-pill-btn:active { transform: scale(0.97); }
+
+    @media (min-width: 641px) {
+      .header-actions .sync-pill-btn {
+        min-width: 120px;
+        justify-content: center;
+      }
+    }
 
     /* Compact due count badge & gentle pulse on topbar bell button */
     #btn-notify-toggle {
@@ -10592,7 +10643,7 @@ html.dark .v19-insp-ext {
           </div>
           <div class="clock-time-row">
             <span class="clock-time" id="clock-cst">--:--</span>
-            <span class="clock-sec" id="clock-cst-sec">:--</span>
+            <span class="clock-sec" id="clock-cst-sec">--</span>
           </div>
           <div class="clock-date" id="clock-cst-date">--月--日</div>
           <div class="clock-sec-track" aria-hidden="true"><span class="clock-sec-fill" id="clock-cst-bar"></span></div>
@@ -10607,7 +10658,7 @@ html.dark .v19-insp-ext {
           </div>
           <div class="clock-time-row">
             <span class="clock-time" id="clock-jst">--:--</span>
-            <span class="clock-sec" id="clock-jst-sec">:--</span>
+            <span class="clock-sec" id="clock-jst-sec">--</span>
           </div>
           <div class="clock-date" id="clock-jst-date">--月--日</div>
           <div class="clock-sec-track" aria-hidden="true"><span class="clock-sec-fill" id="clock-jst-bar"></span></div>
@@ -10857,6 +10908,7 @@ html.dark .v19-insp-ext {
           <div class="tabs-row" role="tablist" aria-label="状态筛选">
             <button type="button" class="filter-tab" data-status="all" role="tab">全部 <span class="tab-count" id="count-all">0</span></button>
             <button type="button" class="filter-tab active" data-status="today" role="tab">今日待发 <span class="tab-count" id="count-today">0</span></button>
+            <button type="button" class="filter-tab" data-status="today-published" role="tab">今日已发 <span class="tab-count" id="count-today-published">0</span></button>
             <button type="button" class="filter-tab" data-status="due" role="tab">已到点 <span class="tab-count" id="count-due">0</span></button>
             <button type="button" class="filter-tab" data-status="pending" role="tab">待发 <span class="tab-count" id="count-pending">0</span></button>
             <button type="button" class="filter-tab" data-status="published" role="tab">已发 <span class="tab-count" id="count-published">0</span></button>
@@ -14158,12 +14210,14 @@ https://x.com/yyy/status/..."></textarea>
         const cPending = state.posts.filter((p) => p.status === 'pending').length;
         const cDue = state.posts.filter((p) => p.status === 'pending' && p.scheduledAt <= now).length;
         const cToday = state.posts.filter((p) => p.status === 'pending' && getCSTDateKey(p.scheduledAt) === todayKey).length;
+        const cTodayPub = state.posts.filter((p) => p.status === 'published' && getCSTDateKey(p.scheduledAt) === todayKey).length;
         const cPub = state.posts.filter((p) => p.status === 'published').length;
 
         $('count-all').textContent = cAll;
         $('count-pending').textContent = cPending;
         $('count-due').textContent = cDue;
         $('count-today').textContent = cToday;
+        if ($('count-today-published')) $('count-today-published').textContent = cTodayPub;
         $('count-published').textContent = cPub;
         $('nav-queue-count').textContent = cPending;
         if ($('subnav-today-num')) $('subnav-today-num').textContent = cToday;
@@ -14188,6 +14242,8 @@ https://x.com/yyy/status/..."></textarea>
         let list = state.posts.slice();
         if (state.filters.status === 'today') {
           list = list.filter((p) => p.status === 'pending' && getCSTDateKey(p.scheduledAt) === todayKey);
+        } else if (state.filters.status === 'today-published') {
+          list = list.filter((p) => p.status === 'published' && getCSTDateKey(p.scheduledAt) === todayKey);
         } else if (state.filters.status === 'due') {
           list = list.filter((p) => p.status === 'pending' && p.scheduledAt <= now);
         } else if (state.filters.status === 'pending') {
@@ -14196,9 +14252,10 @@ https://x.com/yyy/status/..."></textarea>
           list = list.filter((p) => p.status === 'published');
         }
 
+        const isPublishedView = state.filters.status === 'published' || state.filters.status === 'today-published';
         const pubTools = $('published-tools');
         if (pubTools) {
-          const showTools = state.filters.status === 'published';
+          const showTools = isPublishedView;
           pubTools.classList.toggle('hidden', !showTools);
           const hotBtn = $('btn-hot-only');
           if (hotBtn) {
@@ -14208,7 +14265,7 @@ https://x.com/yyy/status/..."></textarea>
           }
           if (typeof updateBatchFetchButton === 'function') updateBatchFetchButton();
         }
-        if (state.filters.status === 'published' && state.filters.hotOnly) {
+        if (isPublishedView && state.filters.hotOnly) {
           list = list.filter((p) => isPostAutoHot(p.stats));
         }
 
@@ -14222,7 +14279,7 @@ https://x.com/yyy/status/..."></textarea>
         }
 
         list.sort((a, b) => {
-          if (state.filters.status === 'published') return b.scheduledAt - a.scheduledAt;
+          if (isPublishedView) return b.scheduledAt - a.scheduledAt;
           if (a.status !== b.status) return a.status === 'pending' ? -1 : 1;
           return a.status === 'pending' ? a.scheduledAt - b.scheduledAt : b.scheduledAt - a.scheduledAt;
         });
@@ -14230,12 +14287,15 @@ https://x.com/yyy/status/..."></textarea>
         const container = $('queue-list');
         if (list.length === 0) {
           const isTodayFilter = state.filters.status === 'today';
-          const emptyTitle = q ? '没有找到匹配的排期' : (isTodayFilter ? '今天暂无待发排期' : '当前筛选下暂无排期');
+          const isTodayPubFilter = state.filters.status === 'today-published';
+          const emptyTitle = q ? '没有找到匹配的排期' : (isTodayFilter ? '今天暂无待发排期' : (isTodayPubFilter ? '今天还没有已发排期' : '当前筛选下暂无排期'));
           const emptyDesc = q
             ? '换个关键词试试。'
             : (isTodayFilter
               ? '可以点上方「全部」查看其他日期的排期，或在左侧新增今天的排期。'
-              : '可以在左侧粘贴定稿内容并选择发送时间，或者从「选题库」复制选题内容后粘贴。');
+              : (isTodayPubFilter
+                ? '在「今日待发」中完成发布并标记已发后，帖子会自动出现在这里。'
+                : '可以在左侧粘贴定稿内容并选择发送时间，或者从「选题库」复制选题内容后粘贴。'));
           container.innerHTML = `
             <div class="empty-state">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto;opacity:0.55;"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -16410,14 +16470,49 @@ send();
       $('btn-import-rollback').addEventListener('click', rollbackImport);
 
       // ---- Live Clocks & Due Reminders ----
+      const CLOCK_FORMATTERS = {};
+      let clockTickTimer = null;
+
+      function getClockParts(ms, timeZone) {
+        try {
+          if (!CLOCK_FORMATTERS[timeZone]) {
+            CLOCK_FORMATTERS[timeZone] = new Intl.DateTimeFormat('zh-CN', {
+              timeZone,
+              month: 'numeric',
+              day: 'numeric',
+              weekday: 'short',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hourCycle: 'h23'
+            });
+          }
+          const parts = CLOCK_FORMATTERS[timeZone].formatToParts(new Date(ms));
+          const pick = (type) => (parts.find((p) => p.type === type) || {}).value || '';
+          const hh = pick('hour').padStart(2, '0');
+          const mm = pick('minute').padStart(2, '0');
+          const ss = pick('second').padStart(2, '0');
+          return {
+            hh,
+            mm,
+            ss,
+            dateLabel: `${pick('month')}月${pick('day')}日 · ${pick('weekday')}`
+          };
+        } catch (e) {
+          const d = new Date(ms);
+          return {
+            hh: pad(d.getHours()),
+            mm: pad(d.getMinutes()),
+            ss: pad(d.getSeconds()),
+            dateLabel: ''
+          };
+        }
+      }
+
       function updateClocks() {
         const now = Date.now();
         const setClock = (tz, prefix) => {
-          const raw = formatInTZ(now, tz, false);
-          const parts = raw.split(':');
-          const hh = parts[0] || '--';
-          const mm = parts[1] || '--';
-          const ss = parts[2] || '00';
+          const { hh, mm, ss, dateLabel } = getClockParts(now, tz);
           const elMain = $(`clock-${prefix}`);
           if (elMain) {
             const key = `${hh}:${mm}`;
@@ -16427,25 +16522,52 @@ send();
             }
           }
           const elSec = $(`clock-${prefix}-sec`);
-          if (elSec) elSec.textContent = ss;
+          if (elSec && elSec.dataset.sec !== ss) {
+            elSec.dataset.sec = ss;
+            elSec.textContent = ss;
+          }
           const elDate = $(`clock-${prefix}-date`);
-          if (elDate) elDate.textContent = formatClockDateLabel(now, tz);
+          if (elDate && dateLabel && elDate.dataset.date !== dateLabel) {
+            elDate.dataset.date = dateLabel;
+            elDate.textContent = dateLabel;
+          }
           const bar = $(`clock-${prefix}-bar`);
           if (bar) {
-            const pct = ((Number(ss) || 0) / 59) * 100;
-            bar.style.width = pct.toFixed(1) + '%';
+            const secNum = Number(ss) || 0;
+            const scale = (secNum / 59).toFixed(4);
+            if (bar.dataset.sec !== ss) {
+              bar.dataset.sec = ss;
+              bar.style.transition = secNum === 0 ? 'none' : '';
+              bar.style.transform = `scaleX(${scale})`;
+            }
           }
           const dn = $(`clock-${prefix}-dn`);
           if (dn) {
             const hNum = Number(hh);
             const isDay = hNum >= 6 && hNum < 18;
-            dn.textContent = isDay ? '☀' : '☾';
-            dn.classList.toggle('is-day', isDay);
-            dn.classList.toggle('is-night', !isDay);
+            const dnKey = isDay ? 'day' : 'night';
+            if (dn.dataset.dn !== dnKey) {
+              dn.dataset.dn = dnKey;
+              dn.textContent = isDay ? '☀' : '☾';
+              dn.classList.toggle('is-day', isDay);
+              dn.classList.toggle('is-night', !isDay);
+            }
           }
         };
         setClock('Asia/Shanghai', 'cst');
         setClock('Asia/Tokyo', 'jst');
+      }
+
+      function scheduleClockTick() {
+        if (clockTickTimer) {
+          clearTimeout(clockTickTimer);
+          clockTickTimer = null;
+        }
+        if (document.visibilityState === 'visible') {
+          updateClocks();
+        }
+        const delay = 1000 - (Date.now() % 1000) + 20;
+        clockTickTimer = setTimeout(scheduleClockTick, delay);
       }
 
       function formatClockDateLabel(ms, timeZone) {
@@ -18059,7 +18181,7 @@ send();
       async function pullFromGist(forceApply, silent) {
         if (!gistSync.token || !gistSync.gistId || gistSync.busy) return false;
         gistSync.busy = true;
-        setSyncStatus('syncing');
+        if (!silent) setSyncStatus('syncing');
         try {
           const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistSync.gistId)}`, {
             headers: {
@@ -19221,7 +19343,7 @@ send();
       // ---- Persist Active View & Sub-Filters Across Page Refresh ----
       const NAV_STATE_KEY = 'x_scheduler_nav_state_v1';
       const VALID_VIEWS = ['queue', 'calendar', 'topics', 'replies', 'analytics'];
-      const VALID_Q_STATUS = ['all', 'today', 'due', 'pending', 'published'];
+      const VALID_Q_STATUS = ['all', 'today', 'today-published', 'due', 'pending', 'published'];
       const VALID_T_STATUS = ['all', 'todo', 'drafted', 'discarded'];
 
       function saveNavState() {
@@ -19293,7 +19415,7 @@ send();
       requestAnimationFrame(() => updateModuleNavIndicator(true));
       updateTrashBadge();
       updateImportRollbackUI();
-      updateClocks();
+      scheduleClockTick();
       setSyncStatus('syncing');
       initData();
       if (restoredReplyDraft) setTimeout(() => showToast('已恢复上次粘贴的回帖内容', 'default', 2600), 700);
@@ -19352,7 +19474,6 @@ send();
 
       setInterval(() => {
         if (document.visibilityState !== 'visible') return;
-        updateClocks();
         tickCount++;
         checkDueReminders(false);
         if (tickCount % 15 === 0) {
@@ -19374,7 +19495,7 @@ send();
       }, 15000);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
-          updateClocks();
+          scheduleClockTick();
           checkDueReminders(false);
           if (sync.standalone && isGistSyncConfigured() && gistSync.gistId) {
             pullFromGist(false, true);
