@@ -9777,30 +9777,9 @@ html.dark .v19-curve-svg-wrap {
 
 /* ---------- Queue Batch Mode & Floating Action Bar ---------- */
 .v19-batch-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.42);
-  color: var(--text);
-  font-size: 11.5px;
-  font-weight: 700;
+  margin-left: auto;
+  flex-shrink: 0;
   cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s ease;
-}
-
-.v19-batch-toggle.active {
-  border-color: var(--brand);
-  background: var(--brand);
-  color: #fff;
-}
-
-html.dark .v19-batch-toggle {
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .post-card {
@@ -10912,9 +10891,7 @@ html.dark .v19-insp-ext {
             <button type="button" class="filter-tab" data-status="due" role="tab">已到点 <span class="tab-count" id="count-due">0</span></button>
             <button type="button" class="filter-tab" data-status="pending" role="tab">待发 <span class="tab-count" id="count-pending">0</span></button>
             <button type="button" class="filter-tab" data-status="published" role="tab">已发 <span class="tab-count" id="count-published">0</span></button>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="v19-batch-toggle" id="btn-queue-batch-toggle">☑ 批量管理</button>
+            <button type="button" class="filter-tab v19-batch-toggle" id="btn-queue-batch-toggle" aria-pressed="false">☑ 批量管理</button>
           </div>
           <div class="published-tools hidden" id="published-tools">
             <button type="button" class="hot-filter-btn" id="btn-hot-only" aria-pressed="false">⭐ 仅看爆款</button>
@@ -11287,6 +11264,7 @@ https://x.com/yyy/status/..."></textarea>
       <div class="analytics-toolbar panel">
         <div class="analytics-filters" role="tablist" aria-label="统计范围">
           <button type="button" class="filter-tab active" data-an-range="all">全部已发</button>
+          <button type="button" class="filter-tab" data-an-range="today">今日数据</button>
           <button type="button" class="filter-tab" data-an-range="7d">近 7 天</button>
           <button type="button" class="filter-tab" data-an-range="30d">近 30 天</button>
           <button type="button" class="filter-tab" data-an-range="hot">⭐ 仅看爆款</button>
@@ -18936,7 +18914,7 @@ send();
 
       // ---- Data Analytics Overview ('数据总览') ----
       const analyticsState = {
-        range: 'all',     // 'all' | '7d' | '30d' | 'hot'
+        range: 'all',     // 'all' | 'today' | '7d' | '30d' | 'hot'
         metric: 'views',  // 'views' | 'eng' | 'bookmarks'
         sort: 'views',    // 'views' | 'er' | 'bookmarks'
         selectedId: ''
@@ -18956,7 +18934,10 @@ send();
       function getFilteredAnalyticsPosts() {
         const now = Date.now();
         let list = state.posts.filter((p) => p.status === 'published');
-        if (analyticsState.range === '7d') {
+        if (analyticsState.range === 'today') {
+          const todayKey = getCSTDateKey(now);
+          list = list.filter((p) => getCSTDateKey(Number(p.scheduledAt) || 0) === todayKey);
+        } else if (analyticsState.range === '7d') {
           list = list.filter((p) => (now - (Number(p.scheduledAt) || 0)) <= 7 * 86400000);
         } else if (analyticsState.range === '30d') {
           list = list.filter((p) => (now - (Number(p.scheduledAt) || 0)) <= 30 * 86400000);
@@ -19378,7 +19359,7 @@ send();
             });
           }
           if (typeof analyticsState !== 'undefined') {
-            if (['all', '7d', '30d', 'hot'].includes(saved.anRange)) {
+            if (['all', 'today', '7d', '30d', 'hot'].includes(saved.anRange)) {
               analyticsState.range = saved.anRange;
               document.querySelectorAll('[data-an-range]').forEach((b) => b.classList.toggle('active', b.dataset.anRange === saved.anRange));
             }
@@ -23241,7 +23222,7 @@ function withCors(res) {
         }
         const btn = $('btn-an-ai-report');
         if (btn) { btn.disabled = true; btn.textContent = '✦ 诊断分析中…'; }
-        const rangeLabels = { all: '全部已发', '7d': '近 7 天', '30d': '近 30 天', hot: '仅看爆款' };
+        const rangeLabels = { all: '全部已发', today: '今日数据', '7d': '近 7 天', '30d': '近 30 天', hot: '仅看爆款' };
         const rangeKey = (typeof analyticsState !== 'undefined' && analyticsState.range) || 'all';
         const rangeLabel = rangeLabels[rangeKey] || rangeKey;
 
@@ -23873,7 +23854,11 @@ function withCors(res) {
           v19Batch.active = false;
           v19Batch.selectedIds.clear();
           hideMoodPop();
-          $('btn-queue-batch-toggle')?.classList.remove('active');
+          const tb = $('btn-queue-batch-toggle');
+          if (tb) {
+            tb.classList.remove('active');
+            tb.setAttribute('aria-pressed', 'false');
+          }
           v19DecorateQueueCardsForBatch();
         });
         return bar;
@@ -23883,7 +23868,10 @@ function withCors(res) {
         if (!v19Batch) return;
         const bar = v19EnsureBatchBar();
         const toggleBtn = $('btn-queue-batch-toggle');
-        if (toggleBtn) toggleBtn.classList.toggle('active', v19Batch.active);
+        if (toggleBtn) {
+          toggleBtn.classList.toggle('active', v19Batch.active);
+          toggleBtn.setAttribute('aria-pressed', v19Batch.active ? 'true' : 'false');
+        }
         bar.classList.toggle('hidden', !v19Batch.active || state.view !== 'queue');
         if ($('v19-batch-count')) $('v19-batch-count').textContent = `已选 ${v19Batch.selectedIds.size} 条`;
 
