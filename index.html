@@ -11093,53 +11093,6 @@
                 </div>
               </div>
 
-              ${isPub ? (() => {
-                const s = p.stats || {};
-                const revOpen = state.expandedReviews.has(p.id);
-                const val = (v) => (Number(v) ? String(Number(v)) : '');
-                return `
-                  <div class="review-wrap">
-                    <button type="button" class="review-toggle${revOpen ? ' is-open' : ''}" data-action="review-toggle" data-id="${escapeHtml(p.id)}" aria-expanded="${revOpen ? 'true' : 'false'}">
-                      <span>复盘记录${hasPostStats(s) ? ' · 已记录' : ''}${s.hot ? ' · <span class="rev-star">⭐ 爆款</span>' : ''}</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                    ${revOpen ? `
-                      <div class="review-panel" data-review-id="${escapeHtml(p.id)}">
-                        <div class="review-field review-field-full">
-                          <span>绑定推文链接（支持 x.com / twitter.com）</span>
-                          <div class="url-fetch-row">
-                            <input type="url" class="input" data-review="url" placeholder="粘贴已发推文链接，如 https://x.com/xxx/status/..." value="${escapeHtml(s.url || '')}" />
-                            <button type="button" class="url-fetch-btn${fetchingPostIds.has(p.id) ? ' is-loading' : ''}" data-action="review-fetch" data-id="${escapeHtml(p.id)}" ${fetchingPostIds.has(p.id) ? 'disabled' : ''}>
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-                              <span>${fetchingPostIds.has(p.id) ? '抓取中…' : '抓取数据'}</span>
-                            </button>
-                          </div>
-                        </div>
-                        <label class="review-field"><span>曝光量</span>
-                          <input type="number" class="input" data-review="views" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.views)}" />
-                        </label>
-                        <label class="review-field"><span>点赞数</span>
-                          <input type="number" class="input" data-review="likes" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.likes)}" />
-                        </label>
-                        <label class="review-field"><span>转发数</span>
-                          <input type="number" class="input" data-review="retweets" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.retweets)}" />
-                        </label>
-                        <label class="review-field"><span>收藏数</span>
-                          <input type="number" class="input" data-review="bookmarks" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.bookmarks)}" />
-                        </label>
-                        <label class="review-field"><span>回复数</span>
-                          <input type="number" class="input" data-review="replies" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.replies)}" />
-                        </label>
-                        <div class="review-foot">
-                          <button type="button" class="review-hot-btn${s.hot ? ' is-hot' : ''}" data-action="review-hot" data-id="${escapeHtml(p.id)}" aria-pressed="${s.hot ? 'true' : 'false'}">${s.hot ? '⭐ 爆款（已标记）' : '☆ 标记爆款'}</button>
-                          ${s.url ? `<a class="review-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">打开推文 ↗</a>` : ''}
-                          <button type="button" class="btn-card publish" data-action="review-save" data-id="${escapeHtml(p.id)}">保存复盘</button>
-                        </div>
-                      </div>
-                    ` : ''}
-                  </div>
-                `;
-              })() : ''}
             </article>
           `;
         }).join('');
