@@ -8245,6 +8245,567 @@
       border-color: rgba(252, 165, 165, 0.36);
       color: #fecaca;
     }
+
+    /* =====================================================================
+       V15: TOPIC POOL PEER BLOGGER VIRAL RADAR & GEMINI TOPIC WRITER
+       ===================================================================== */
+    .topic-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    html.dark .topic-mode-bar {
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .topic-mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      gap: 4px;
+    }
+
+    html.dark .topic-mode-switch {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .topic-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .topic-mode-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .topic-mode-btn .tm-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      background: rgba(15, 23, 42, 0.10);
+      font-family: var(--mono);
+    }
+
+    .topic-mode-btn.active .tm-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Peer Viral Radar Panel */
+    .radar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .radar-card {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.15);
+      -webkit-backdrop-filter: blur(12px) saturate(165%);
+      backdrop-filter: blur(12px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.46);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim-top);
+    }
+
+    html.dark .radar-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .radar-add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .radar-add-row .input {
+      flex: 1 1 200px;
+      min-width: 0;
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+
+    .radar-creators-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .radar-creator-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.54);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    html.dark .radar-creator-chip {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.20);
+      color: #e2e8f0;
+    }
+
+    .radar-creator-chip.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(99, 102, 241, 0.22));
+      border-color: rgba(59, 130, 246, 0.72);
+      color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.16);
+    }
+
+    html.dark .radar-creator-chip.active {
+      color: #93c5fd;
+    }
+
+    .radar-creator-chip .rc-cnt {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      opacity: 0.75;
+    }
+
+    .radar-creator-del {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .radar-creator-del:hover {
+      color: #ef4444;
+    }
+
+    .radar-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.30);
+    }
+
+    html.dark .radar-controls-row {
+      border-top-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .radar-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .radar-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.20);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    html.dark .radar-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+    }
+
+    .radar-pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .radar-status-bar {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 12px;
+      line-height: 1.45;
+      background: rgba(59, 130, 246, 0.10);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: var(--text);
+    }
+
+    .radar-status-bar.is-err {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.32);
+      color: #991b1b;
+    }
+
+    html.dark .radar-status-bar.is-err {
+      color: #fecaca;
+    }
+
+    .radar-manual-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.20);
+      border: 1px dashed rgba(59, 130, 246, 0.42);
+    }
+
+    html.dark .radar-manual-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(147, 197, 253, 0.34);
+    }
+
+    .radar-post-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 6px 0 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+
+    .radar-metric-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.46);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    html.dark .radar-metric-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+    }
+
+    .radar-metric-chip.is-hot {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #b45309;
+    }
+
+    html.dark .radar-metric-chip.is-hot {
+      color: #fde68a;
+    }
+
+    /* AI Write Button on Topic Cards & Radar Cards */
+    .btn-ai-write {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(99, 102, 241, 0.48);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(139, 92, 246, 0.20));
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-ai-write:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.52);
+    }
+
+    html.dark .btn-ai-write {
+      color: #c7d2fe;
+      border-color: rgba(129, 140, 248, 0.45);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(139, 92, 246, 0.26));
+    }
+
+    html.dark .btn-ai-write:hover {
+      color: #ffffff;
+    }
+
+    /* Topic AI Writer Modal */
+    .aiw-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .aiw-ref {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      font-size: 12px;
+      line-height: 1.5;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    html.dark .aiw-ref {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .aiw-ref-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .aiw-ref-snippet {
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .aiw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .aiw-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .aiw-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .aiw-mood-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .aiw-mood-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.24);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    html.dark .aiw-mood-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .aiw-mood-btn.active {
+      border-color: var(--mood-color, #2563eb);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--mood-color, #2563eb) 28%, transparent);
+      background: color-mix(in srgb, var(--mood-color, #2563eb) 18%, rgba(255, 255, 255, 0.45));
+    }
+
+    .aiw-mood-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mood-color, #2563eb);
+    }
+
+    .aiw-result {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+    }
+
+    html.dark .aiw-result {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .aiw-part-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .aiw-zh-box {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .aiw-actions-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    html.dark .aiw-actions-bar {
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .modal.modal-wide {
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    #aiw-out-part1 { min-height: 72px !important; }
+    #aiw-out-part2 { min-height: 84px !important; }
+
+    /* Global Glassmorphism mini buttons for Radar, Reply URL & AI Writer */
+    .radar-card .btn-mini-primary,
+    .reply-url-actions .btn-mini-primary,
+    .aiw-actions-bar .btn-mini-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .radar-card .btn-mini-primary:hover:not(:disabled),
+    .reply-url-actions .btn-mini-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .radar-card .btn-mini,
+    .reply-url-actions .btn-mini,
+    .aiw-actions-bar .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.30);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: all 0.16s ease;
+    }
+
+    .radar-card .btn-mini:hover:not(:disabled),
+    .reply-url-actions .btn-mini:hover:not(:disabled),
+    .aiw-actions-bar .btn-mini:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.50);
+      border-color: rgba(59, 130, 246, 0.55);
+      color: var(--brand);
+    }
+
+    html.dark .radar-card .btn-mini,
+    html.dark .reply-url-actions .btn-mini,
+    html.dark .aiw-actions-bar .btn-mini {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.20);
+      color: #e2e8f0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    html.dark .radar-card .btn-mini:hover:not(:disabled),
+    html.dark .reply-url-actions .btn-mini:hover:not(:disabled),
+    html.dark .aiw-actions-bar .btn-mini:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(147, 197, 253, 0.45);
+      color: #ffffff;
+    }
+
+    .radar-card .btn-mini-primary:disabled,
+    .radar-card .btn-mini:disabled,
+    .aiw-actions-bar .btn-mini:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 640px) {
+      .aiw-grid {
+        grid-template-columns: 1fr;
+      }
+      .topic-mode-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .topic-mode-switch {
+        width: 100%;
+      }
+      .topic-mode-btn {
+        flex: 1 1 0;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -8651,25 +9212,91 @@
       </section>
       </div>
 
-      <!-- Right: Topic List -->
-      <section aria-label="选题列表">
+      <!-- Right: Topic List & Peer Viral Radar -->
+      <section aria-label="选题列表与同行追踪">
         <div class="queue-toolbar">
-          <div class="tabs-row" role="tablist" aria-label="选题状态筛选">
-            <button type="button" class="filter-tab" data-topic-filter="all" role="tab">全部 <span class="tab-count" id="tcount-all">0</span></button>
-            <button type="button" class="filter-tab active" data-topic-filter="todo" role="tab">待写 <span class="tab-count" id="tcount-todo">0</span></button>
-            <button type="button" class="filter-tab" data-topic-filter="drafted" role="tab">已使用 <span class="tab-count" id="tcount-drafted">0</span></button>
-            <button type="button" class="filter-tab" data-topic-filter="discarded" role="tab">已弃用 <span class="tab-count" id="tcount-discarded">0</span></button>
+          <div class="topic-mode-bar">
+            <div class="topic-mode-switch" role="tablist" aria-label="选题库模式切换">
+              <button type="button" class="topic-mode-btn active" id="btn-topic-mode-list" data-topic-mode="list" role="tab" aria-selected="true">
+                <span>选题清单</span>
+                <span class="tm-badge" id="tm-list-count">0</span>
+              </button>
+              <button type="button" class="topic-mode-btn" id="btn-topic-mode-radar" data-topic-mode="radar" role="tab" aria-selected="false">
+                <span>✦ 同行爆款追踪</span>
+                <span class="tm-badge" id="tm-radar-count">0</span>
+              </button>
+            </div>
+            <span style="font-size:11.5px;color:var(--text-muted);" id="topic-mode-tip">每条选题支持 Gemini 直接生成 1/2+2/2 日语故事</span>
           </div>
 
-          <div class="subfilter-row">
-            <div class="tag-filter-pills" id="topic-tag-filters"></div>
-            <div class="queue-stats">
-              <button type="button" class="text-link-btn hidden" id="btn-clear-sample-topics">一键清空示例选题</button>
+          <div id="topics-list-filters-wrap">
+            <div class="tabs-row" role="tablist" aria-label="选题状态筛选">
+              <button type="button" class="filter-tab" data-topic-filter="all" role="tab">全部 <span class="tab-count" id="tcount-all">0</span></button>
+              <button type="button" class="filter-tab active" data-topic-filter="todo" role="tab">待写 <span class="tab-count" id="tcount-todo">0</span></button>
+              <button type="button" class="filter-tab" data-topic-filter="drafted" role="tab">已使用 <span class="tab-count" id="tcount-drafted">0</span></button>
+              <button type="button" class="filter-tab" data-topic-filter="discarded" role="tab">已弃用 <span class="tab-count" id="tcount-discarded">0</span></button>
+            </div>
+
+            <div class="subfilter-row">
+              <div class="tag-filter-pills" id="topic-tag-filters"></div>
+              <div class="queue-stats">
+                <button type="button" class="text-link-btn hidden" id="btn-clear-sample-topics">一键清空示例选题</button>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="queue-list" id="topics-list"></div>
+
+        <!-- Peer Story Blogger 30-Day Viral Radar -->
+        <div class="radar-panel hidden" id="topics-radar-panel">
+          <div class="radar-card">
+            <div class="radar-add-row">
+              <input type="text" id="radar-handle-input" class="input" autocomplete="off" spellcheck="false" placeholder="输入同行故事博主 @账号 或主页链接（如 @story_jp）" />
+              <input type="text" id="radar-tag-input" class="input" style="max-width:130px;" maxlength="16" placeholder="默认标签(可选)" />
+              <button type="button" class="btn-mini-primary" id="btn-radar-add">+ 添加追踪</button>
+            </div>
+
+            <div class="radar-creators-list" id="radar-creators-list"></div>
+
+            <div class="radar-controls-row">
+              <div class="radar-filter-group">
+                <button type="button" class="btn-mini-primary" id="btn-radar-scan-one">扫描当前博主近30天</button>
+                <button type="button" class="btn-mini" id="btn-radar-scan-all">扫描全部博主</button>
+                <button type="button" class="btn-mini" id="btn-radar-toggle-manual">批量贴链接导入</button>
+              </div>
+              <button type="button" class="btn-mini-primary hidden" id="btn-radar-export-all">一键导出到选题库 (0)</button>
+            </div>
+
+            <div class="radar-controls-row" style="padding-top:8px;margin-top:8px;">
+              <div class="radar-filter-group" id="radar-tier-filters">
+                <button type="button" class="radar-pill" data-radar-tier="all">全部近30天</button>
+                <button type="button" class="radar-pill active" data-radar-tier="1k">🔥 1k+ 不错</button>
+                <button type="button" class="radar-pill" data-radar-tier="10k">⭐ 10k+ 爆款</button>
+                <button type="button" class="radar-pill" data-radar-tier="100k">👑 100k+ 大爆款</button>
+              </div>
+              <div class="radar-filter-group" id="radar-sort-filters">
+                <button type="button" class="radar-pill active" data-radar-sort="views">按曝光</button>
+                <button type="button" class="radar-pill" data-radar-sort="likes">按点赞</button>
+                <button type="button" class="radar-pill" data-radar-sort="latest">按最新</button>
+              </div>
+            </div>
+
+            <div class="radar-manual-box hidden" id="radar-manual-box">
+              <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text);">粘贴同行爆款链接（每行一条，支持自动读取主帖 1/2 + 评论区 2/2 与数据）</div>
+              <textarea id="radar-manual-urls" class="textarea compact" style="min-height:74px;" placeholder="https://x.com/xxx/status/...
+https://x.com/yyy/status/..."></textarea>
+              <div style="display:flex;gap:8px;margin-top:7px;">
+                <button type="button" class="btn-mini-primary" id="btn-radar-fetch-urls">批量抓取并加入列表</button>
+                <button type="button" class="btn-mini" id="btn-radar-close-manual">收起</button>
+              </div>
+            </div>
+
+            <div class="radar-status-bar hidden" id="radar-status-bar" role="status"></div>
+          </div>
+
+          <div class="queue-list" id="radar-posts-list"></div>
+        </div>
       </section>
     </main>
 
@@ -12621,6 +13248,7 @@
         $('tcount-drafted').textContent = cDrafted;
         $('tcount-discarded').textContent = cDiscarded;
         $('nav-topics-count').textContent = cTodo;
+        if ($('tm-list-count')) $('tm-list-count').textContent = cTodo;
 
         $('btn-clear-sample-topics').classList.toggle('hidden', !state.topics.some((t) => t.isSample));
 
@@ -12697,6 +13325,7 @@
 
               <div class="card-actions">
                 <div class="copy-group">
+                  <button type="button" class="btn-ai-write" data-topic-action="ai-write" data-id="${escapeHtml(t.id)}" title="用 Gemini 根据这条选题直接写出原创 1/2 + 2/2 日语文章并填入排期">✦ AI 写文章</button>
                   ${t.status === 'drafted'
                     ? `<button type="button" class="btn-copy is-used" data-topic-action="mark-used" data-id="${escapeHtml(t.id)}" title="再点一次可恢复为待写">已使用 ✓</button>`
                     : `<button type="button" class="btn-copy" data-topic-action="mark-used" data-id="${escapeHtml(t.id)}" title="标记为已使用">已使用</button>`}
@@ -12798,6 +13427,8 @@
             }, 1600);
             showToast('已复制选题内容', 'success', 1800);
           });
+        } else if (action === 'ai-write') {
+          openTopicAiWriterModal(topic);
         } else if (action === 'to-draft') {
           convertTopicToDraft(topic);
         } else if (action === 'discard') {
@@ -13781,6 +14412,9 @@ send();
         const incomingCustomTimes = Array.isArray(data.customTimes) ? data.customTimes : null;
         const incomingDailyTimes = Array.isArray(data.dailyTimes) ? data.dailyTimes : null;
         const incomingTrash = Array.isArray(data.trash) ? data.trash : [];
+        if (Array.isArray(data.trackedCreators) && typeof applyIncomingTrackedCreators === 'function') {
+          applyIncomingTrackedCreators(data.trackedCreators, mode);
+        }
 
         if (mode === 'merge') {
           const postMap = new Map(state.posts.filter((p) => !p.isSample).map((p) => [p.id, p]));
@@ -15475,7 +16109,8 @@ send();
           customLabels: {
             moodLabels: state.prefs.moodLabels || null,
             topicQuickTags: state.prefs.topicQuickTags || null
-          }
+          },
+          trackedCreators: typeof radarState !== 'undefined' ? radarState.creators : []
         };
       }
 
@@ -17471,6 +18106,985 @@ send();
           runReplyUrlFetch('', true);
         }
       });
+
+      // ---- V15: Peer Story Blogger 30-Day Viral Radar & Gemini Topic Writer ----
+      const TRACKED_CREATORS_KEY = 'x_post_studio_tracked_creators_v1';
+      const RADAR_CACHE_KEY = 'x_post_studio_radar_cache_v1';
+      const THIRTY_DAYS_MS = 30 * 24 * 3600 * 1000;
+
+      const radarState = {
+        mode: 'list', // 'list' | 'radar'
+        creators: [], // [{ handle, label, tag, addedAt, lastScannedAt, postCount }]
+        selectedHandle: 'ALL',
+        tier: '1k', // 'all' | '1k' | '10k' | '100k'
+        sort: 'views', // 'views' | 'likes' | 'latest'
+        posts: [], // cached 30-day posts
+        scanning: false
+      };
+
+      function loadRadarStorage() {
+        try {
+          const rawC = JSON.parse(localStorage.getItem(TRACKED_CREATORS_KEY) || '[]');
+          if (Array.isArray(rawC)) {
+            radarState.creators = rawC
+              .filter((c) => c && typeof c.handle === 'string' && c.handle.trim())
+              .map((c) => ({
+                handle: c.handle.replace(/^@/, '').trim(),
+                label: String(c.label || '').trim(),
+                tag: String(c.tag || '').trim(),
+                addedAt: Number(c.addedAt) || Date.now(),
+                lastScannedAt: Number(c.lastScannedAt) || 0,
+                postCount: Number(c.postCount) || 0
+              }));
+          }
+        } catch (e) {}
+        try {
+          const rawP = JSON.parse(localStorage.getItem(RADAR_CACHE_KEY) || '[]');
+          if (Array.isArray(rawP)) {
+            const cutoff = Date.now() - THIRTY_DAYS_MS;
+            radarState.posts = rawP.filter((p) => p && p.id && p.text && (!p.createdAt || p.createdAt >= cutoff));
+          }
+        } catch (e) {}
+      }
+
+      function saveRadarCreators(pushCloud = true) {
+        try { localStorage.setItem(TRACKED_CREATORS_KEY, JSON.stringify(radarState.creators)); } catch (e) {}
+        if (pushCloud) scheduleSync();
+      }
+
+      function saveRadarCache() {
+        try { localStorage.setItem(RADAR_CACHE_KEY, JSON.stringify(radarState.posts.slice(0, 300))); } catch (e) {}
+      }
+
+      function applyIncomingTrackedCreators(incoming, mode) {
+        const cleaned = incoming
+          .filter((c) => c && typeof c.handle === 'string' && c.handle.trim())
+          .map((c) => ({
+            handle: c.handle.replace(/^@/, '').trim(),
+            label: String(c.label || '').trim(),
+            tag: String(c.tag || '').trim(),
+            addedAt: Number(c.addedAt) || Date.now(),
+            lastScannedAt: Number(c.lastScannedAt) || 0,
+            postCount: Number(c.postCount) || 0
+          }));
+        if (mode === 'merge') {
+          const map = new Map(radarState.creators.map((c) => [c.handle.toLowerCase(), c]));
+          cleaned.forEach((c) => { if (!map.has(c.handle.toLowerCase())) map.set(c.handle.toLowerCase(), c); });
+          radarState.creators = Array.from(map.values());
+        } else {
+          radarState.creators = cleaned;
+        }
+        saveRadarCreators(false);
+        renderRadarUI();
+      }
+
+      function parseXHandleInput(input) {
+        const raw = String(input || '').trim();
+        if (!raw) return '';
+        const urlMatch = raw.match(/(?:https?:\/\/)?(?:(?:www|mobile|m)\.)?(?:x\.com|twitter\.com|fxtwitter\.com|vxtwitter\.com)\/([A-Za-z0-9_]{1,20})(?:[\/?#]|$)/i);
+        if (urlMatch && !['i', 'home', 'explore', 'search', 'notifications', 'messages'].includes(urlMatch[1].toLowerCase())) {
+          return urlMatch[1];
+        }
+        const cleaned = raw.replace(/^@+/, '').trim();
+        if (/^[A-Za-z0-9_]{1,20}$/.test(cleaned)) return cleaned;
+        return '';
+      }
+
+      function setRadarStatus(msg, isErr) {
+        const el = $('radar-status-bar');
+        if (!el) return;
+        if (!msg) {
+          el.textContent = '';
+          el.className = 'radar-status-bar hidden';
+          return;
+        }
+        el.textContent = msg;
+        el.className = 'radar-status-bar' + (isErr ? ' is-err' : '');
+      }
+
+      function setTopicMode(mode) {
+        radarState.mode = mode === 'radar' ? 'radar' : 'list';
+        const isRadar = radarState.mode === 'radar';
+        $('btn-topic-mode-list')?.classList.toggle('active', !isRadar);
+        $('btn-topic-mode-radar')?.classList.toggle('active', isRadar);
+        $('btn-topic-mode-list')?.setAttribute('aria-selected', String(!isRadar));
+        $('btn-topic-mode-radar')?.setAttribute('aria-selected', String(isRadar));
+        $('topics-list-filters-wrap')?.classList.toggle('hidden', isRadar);
+        $('topics-list')?.classList.toggle('hidden', isRadar);
+        $('topics-radar-panel')?.classList.toggle('hidden', !isRadar);
+        if ($('topic-mode-tip')) {
+          $('topic-mode-tip').textContent = isRadar
+            ? '追踪同行故事博主，筛选近 30 天爆款一键入库或直接 AI 改写'
+            : '每条选题支持 Gemini 直接生成 1/2+2/2 日语故事';
+        }
+        if (isRadar) renderRadarUI();
+      }
+
+      function parseTweetDateMs(raw) {
+        if (!raw) return 0;
+        if (typeof raw === 'number') return raw > 1e12 ? raw : raw * 1000;
+        const ts = Date.parse(String(raw));
+        return Number.isFinite(ts) ? ts : 0;
+      }
+
+      function snowflakeToMs(idStr) {
+        const s = String(idStr || '').replace(/\D/g, '');
+        if (s.length < 15) return 0;
+        try {
+          const val = (BigInt(s) >> 22n) + 1288834974657n;
+          return Number(val);
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function normalizeTimelineStatus(rawItem, expectedHandle) {
+        if (!rawItem || typeof rawItem !== 'object' || rawItem.type === 'tombstone') return null;
+        // Skip reposts / retweets
+        if (rawItem.reposted_by || rawItem.retweeted_status || rawItem.is_retweet) return null;
+        const inner = (rawItem.status && typeof rawItem.status === 'object')
+          ? rawItem.status
+          : ((rawItem.tweet && typeof rawItem.tweet === 'object') ? rawItem.tweet : rawItem);
+        if (!inner || inner.type === 'tombstone' || inner.reposted_by) return null;
+
+        const id = String(inner.id || inner.tweetID || inner.id_str || '').trim();
+        let text = '';
+        if (typeof inner.text === 'string' && inner.text.trim()) text = inner.text.trim();
+        else if (inner.raw_text && typeof inner.raw_text.text === 'string' && inner.raw_text.text.trim()) text = inner.raw_text.text.trim();
+        if (!id || !text || /^RT\s+@/i.test(text)) return null;
+
+        const authorObj = inner.author || inner.user || {};
+        const handle = String(authorObj.screen_name || authorObj.username || inner.user_screen_name || expectedHandle || '').replace(/^@/, '').trim();
+        const name = String(authorObj.name || inner.user_name || handle || '').trim();
+        if (expectedHandle && handle && handle.toLowerCase() !== expectedHandle.toLowerCase()) return null;
+
+        // Skip replies to OTHER users (keep original posts & self-threads)
+        const replyingTo = String(inner.replying_to || inner.in_reply_to_screen_name || '').replace(/^@/, '').trim();
+        if (replyingTo && handle && replyingTo.toLowerCase() !== handle.toLowerCase()) return null;
+
+        const createdAt = parseTweetDateMs(inner.created_at || inner.created_timestamp || inner.date) || snowflakeToMs(id) || Date.now();
+        const views = safeMetricInt(inner.views !== undefined ? inner.views : (inner.view_count !== undefined ? inner.view_count : inner.impressions)) || 0;
+        const likes = safeMetricInt(inner.likes !== undefined ? inner.likes : inner.favorite_count) || 0;
+        const retweets = safeMetricInt(inner.retweets !== undefined ? inner.retweets : (inner.reposts !== undefined ? inner.reposts : inner.retweet_count)) || 0;
+        const bookmarks = safeMetricInt(inner.bookmarks !== undefined ? inner.bookmarks : inner.bookmark_count) || 0;
+        const replies = safeMetricInt(inner.replies !== undefined ? inner.replies : inner.reply_count) || 0;
+
+        // If timeline grouped thread items inside rawItem.thread, attach 2/2 continuation automatically!
+        let part2Text = '';
+        if (Array.isArray(rawItem.thread) && rawItem.thread.length > 1) {
+          const extra = rawItem.thread
+            .slice(1)
+            .map((x) => unwrapTweetNode(x))
+            .filter((x) => x && x.text && (!handle || !x.authorHandle || x.authorHandle.toLowerCase() === handle.toLowerCase()))
+            .map((x) => x.text);
+          if (extra.length) part2Text = extra.join('\n\n');
+        }
+
+        const canonicalUrl = `https://x.com/${handle || 'i'}/status/${id}`;
+        return {
+          id,
+          handle: handle || expectedHandle,
+          authorName: name || handle || expectedHandle,
+          text,
+          part2Text,
+          createdAt,
+          views,
+          likes,
+          retweets,
+          bookmarks,
+          replies,
+          url: canonicalUrl
+        };
+      }
+
+      async function fetchCreatorViralPosts(handle) {
+        const clean = String(handle || '').replace(/^@/, '').trim();
+        if (!clean) throw new Error('无效博主账号');
+
+        const cutoff = Date.now() - THIRTY_DAYS_MS;
+        const collected = new Map();
+        let cursor = '';
+        let pages = 0;
+        let lastErr = null;
+        let useWithReplies = false;
+
+        while (pages < 4) {
+          pages += 1;
+          const qs = new URLSearchParams({ count: '40' });
+          if (useWithReplies) qs.set('with_replies', '1');
+          if (cursor) qs.set('cursor', cursor);
+
+          const url = `https://api.fxtwitter.com/2/profile/${encodeURIComponent(clean)}/statuses?${qs.toString()}`;
+          let r = await fetchJsonWithTimeout(url, 15000);
+
+          // FxEmbed known workaround: retry with ?with_replies=1 on 5xx
+          if (!r.ok && pages === 1 && !useWithReplies) {
+            useWithReplies = true;
+            const qs2 = new URLSearchParams({ count: '40', with_replies: '1' });
+            r = await fetchJsonWithTimeout(`https://api.fxtwitter.com/2/profile/${encodeURIComponent(clean)}/statuses?${qs2.toString()}`, 15000);
+          }
+
+          if (!r.ok || !r.data) {
+            if (pages === 1) {
+              if (r.status === 404 || r.status === 401) throw new Error(`@${clean} 不存在或为私密账号`);
+              lastErr = new Error(`公开时间线接口暂时繁忙（HTTP ${r.status || '超时'}），可稍后重试或点「批量贴链接导入」`);
+            }
+            break;
+          }
+
+          const rows = Array.isArray(r.data.results)
+            ? r.data.results
+            : (Array.isArray(r.data.statuses) ? r.data.statuses : (Array.isArray(r.data.tweets) ? r.data.tweets : []));
+          if (!rows.length) break;
+
+          let reachedOlderThan30d = false;
+          let addedThisPage = 0;
+          for (const row of rows) {
+            const norm = normalizeTimelineStatus(row, clean);
+            if (!norm) continue;
+            if (norm.createdAt && norm.createdAt < cutoff) {
+              reachedOlderThan30d = true;
+              continue;
+            }
+            if (!collected.has(norm.id)) {
+              collected.set(norm.id, norm);
+              addedThisPage += 1;
+            }
+          }
+
+          const nextCursor = (r.data.cursor && r.data.cursor.bottom) || r.data.next_cursor || '';
+          if (reachedOlderThan30d || !nextCursor || nextCursor === cursor || addedThisPage === 0) break;
+          cursor = nextCursor;
+        }
+
+        if (collected.size === 0 && lastErr) throw lastErr;
+        return Array.from(collected.values());
+      }
+
+      function isRadarPostImported(post) {
+        if (!post) return false;
+        const pid = String(post.id || '');
+        const purl = String(post.url || '').toLowerCase();
+        return state.topics.some((t) => {
+          const tu = String(t.url || '').toLowerCase();
+          if (purl && tu === purl) return true;
+          if (pid && tu.includes('/status/' + pid)) return true;
+          return false;
+        });
+      }
+
+      function matchesRadarTier(post, tier) {
+        const v = Number(post.views) || 0;
+        const l = Number(post.likes) || 0;
+        if (tier === 'all') return true;
+        if (tier === '1k') return v >= 1000 || l >= 50;
+        if (tier === '10k') return v >= 10000 || l >= 300;
+        if (tier === '100k') return v >= 100000 || l >= 2000;
+        return true;
+      }
+
+      function getFilteredRadarPosts() {
+        const cutoff = Date.now() - THIRTY_DAYS_MS;
+        let list = radarState.posts.filter((p) => !p.createdAt || p.createdAt >= cutoff);
+        if (radarState.selectedHandle !== 'ALL') {
+          const h = radarState.selectedHandle.toLowerCase();
+          list = list.filter((p) => (p.handle || '').toLowerCase() === h);
+        }
+        list = list.filter((p) => matchesRadarTier(p, radarState.tier));
+        if (radarState.sort === 'likes') {
+          list.sort((a, b) => (b.likes - a.likes) || (b.views - a.views));
+        } else if (radarState.sort === 'latest') {
+          list.sort((a, b) => (b.createdAt - a.createdAt));
+        } else {
+          list.sort((a, b) => (b.views - a.views) || (b.likes - a.likes));
+        }
+        return list;
+      }
+
+      function buildTopicFromRadarPost(post) {
+        const creator = radarState.creators.find((c) => c.handle.toLowerCase() === (post.handle || '').toLowerCase());
+        const firstLine = String(post.text || '').split(/\r?\n/).map((s) => s.trim()).find(Boolean) || '同行爆款故事';
+        const title = firstLine.length > 56 ? firstLine.slice(0, 56) + '…' : firstLine;
+        const metricParts = [`@${post.handle}`];
+        if (post.views) metricParts.push(`曝光 ${formatStatNum(post.views)}`);
+        if (post.likes) metricParts.push(`赞 ${formatStatNum(post.likes)}`);
+        if (post.retweets) metricParts.push(`转 ${formatStatNum(post.retweets)}`);
+        if (post.bookmarks) metricParts.push(`藏 ${formatStatNum(post.bookmarks)}`);
+        const header = `[${metricParts.join(' · ')}]`;
+        const body = post.part2Text
+          ? `【主帖 1/2】\n${post.text}\n\n【评论区 2/2】\n${post.part2Text}`
+          : post.text;
+        return {
+          id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          title,
+          snippet: `${header}\n${body}`,
+          url: post.url,
+          tag: (creator && creator.tag) || '同行爆款',
+          status: 'todo',
+          isSample: false,
+          createdAt: Date.now()
+        };
+      }
+
+      async function exportRadarPostToTopic(post, fetchPart2IfMissing) {
+        if (!post) return null;
+        if (isRadarPostImported(post)) {
+          showToast('这条爆款已经在选题库里了', 'default', 1800);
+          return null;
+        }
+        if (fetchPart2IfMissing && !post.part2Text) {
+          try {
+            const full = await fetchXThreadForReply(post.url);
+            if (full && full.parts && full.parts.length >= 2) {
+              post.text = full.parts[0].text;
+              post.part2Text = full.parts.slice(1).map((x) => x.text).join('\n\n');
+              saveRadarCache();
+            }
+          } catch (e) {}
+        }
+        const topic = buildTopicFromRadarPost(post);
+        state.topics.unshift(topic);
+        saveTopics();
+        renderTopics();
+        renderRadarUI();
+        return topic;
+      }
+
+      function renderRadarUI() {
+        if ($('tm-radar-count')) $('tm-radar-count').textContent = radarState.creators.length;
+
+        const cWrap = $('radar-creators-list');
+        if (cWrap) {
+          if (!radarState.creators.length) {
+            cWrap.innerHTML = '<span style="font-size:12px;color:var(--text-muted);">还没有追踪的同行故事博主，输入 @账号（如 @story_jp）点击「+ 添加追踪」即可开始。</span>';
+          } else {
+            const allCount = radarState.posts.length;
+            const chips = [
+              `<span class="radar-creator-chip${radarState.selectedHandle === 'ALL' ? ' active' : ''}" data-radar-select="ALL"><span>全部博主</span><span class="rc-cnt">${allCount}</span></span>`
+            ];
+            radarState.creators.forEach((c) => {
+              const cnt = radarState.posts.filter((p) => (p.handle || '').toLowerCase() === c.handle.toLowerCase()).length;
+              const active = radarState.selectedHandle.toLowerCase() === c.handle.toLowerCase();
+              chips.push(`
+                <span class="radar-creator-chip${active ? ' active' : ''}" data-radar-select="${escapeHtml(c.handle)}" title="点击筛选 @${escapeHtml(c.handle)} 的近30天帖子">
+                  <span>@${escapeHtml(c.handle)}${c.tag ? ` · ${escapeHtml(c.tag)}` : ''}</span>
+                  <span class="rc-cnt">${cnt}</span>
+                  <button type="button" class="radar-creator-del" data-radar-remove="${escapeHtml(c.handle)}" aria-label="移除追踪" title="移除追踪">×</button>
+                </span>
+              `);
+            });
+            cWrap.innerHTML = chips.join('');
+          }
+        }
+
+        document.querySelectorAll('[data-radar-tier]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.radarTier === radarState.tier);
+        });
+        document.querySelectorAll('[data-radar-sort]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.radarSort === radarState.sort);
+        });
+
+        const filtered = getFilteredRadarPosts();
+        const notImported = filtered.filter((p) => !isRadarPostImported(p));
+        const expAllBtn = $('btn-radar-export-all');
+        if (expAllBtn) {
+          expAllBtn.classList.toggle('hidden', notImported.length === 0);
+          expAllBtn.textContent = `一键导出到选题库 (${notImported.length})`;
+        }
+
+        const listEl = $('radar-posts-list');
+        if (!listEl) return;
+        if (!filtered.length) {
+          const msg = radarState.posts.length
+            ? '当前爆款门槛下没有符合条件的帖子，可切换到「全部近30天」查看。'
+            : '添加同行故事博主并点击「扫描当前博主近30天」，或点击「批量贴链接导入」直接抓爆款故事。';
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <h3>暂无近 30 天同行帖子</h3>
+              <p>${msg}</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((p, idx) => {
+          const imported = isRadarPostImported(p);
+          const rating = computeAutoRating(p.views);
+          const dateStr = formatCSTLabel(p.createdAt || Date.now());
+          const bodyPreview = p.part2Text ? `${p.text}\n\n—— 评论区 2/2 ——\n${p.part2Text}` : p.text;
+          return `
+            <article class="post-card" data-radar-post-id="${escapeHtml(p.id)}" style="--stagger:${Math.min(idx, 8)}">
+              <div class="card-top">
+                <div class="card-badges">
+                  <span class="badge badge-jp">@${escapeHtml(p.handle)}</span>
+                  ${rating ? `<span class="auto-rating-pill r-${rating}">${autoRatingText(rating)}</span>` : ''}
+                  ${p.part2Text ? '<span class="badge badge-status-todo">含 2/2 续帖</span>' : ''}
+                </div>
+                <span class="card-time-sub" style="font-family:var(--mono);">${dateStr}</span>
+              </div>
+
+              <div class="radar-post-metrics">
+                <span class="radar-metric-chip${p.views >= 10000 ? ' is-hot' : ''}">👁 曝光 ${formatStatNum(p.views)}</span>
+                <span class="radar-metric-chip">♥ 赞 ${formatStatNum(p.likes)}</span>
+                <span class="radar-metric-chip">↻ 转 ${formatStatNum(p.retweets)}</span>
+                ${p.bookmarks ? `<span class="radar-metric-chip">🔖 藏 ${formatStatNum(p.bookmarks)}</span>` : ''}
+                <span class="radar-metric-chip">💬 回 ${formatStatNum(p.replies)}</span>
+              </div>
+
+              <div class="post-part">
+                <div class="post-content" style="-webkit-line-clamp:5;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(bodyPreview)}</div>
+              </div>
+
+              <div class="card-actions">
+                <div class="copy-group">
+                  <button type="button" class="btn-copy${imported ? ' is-used' : ''}" data-radar-action="export" data-id="${escapeHtml(p.id)}" ${imported ? 'disabled' : ''}>${imported ? '✓ 已在选题库' : '+ 导出到选题库'}</button>
+                  <button type="button" class="btn-ai-write" data-radar-action="ai-write" data-id="${escapeHtml(p.id)}">✦ 直接 AI 改写</button>
+                </div>
+                <div class="meta-group">
+                  <a class="btn-card" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">原帖 ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      async function scanCreators(handles) {
+        if (radarState.scanning) return;
+        const list = handles.filter(Boolean);
+        if (!list.length) {
+          showToast('请先添加至少一位同行博主账号', 'warn', 2400);
+          $('radar-handle-input')?.focus();
+          return;
+        }
+        radarState.scanning = true;
+        const btnOne = $('btn-radar-scan-one');
+        const btnAll = $('btn-radar-scan-all');
+        if (btnOne) btnOne.disabled = true;
+        if (btnAll) btnAll.disabled = true;
+        setRadarStatus(`正在扫描 ${list.map((h) => '@' + h).join('、')} 近 30 天原帖…`, false);
+
+        let totalFetched = 0;
+        const errs = [];
+        try {
+          for (const h of list) {
+            try {
+              const posts = await fetchCreatorViralPosts(h);
+              // Merge into radarState.posts (dedupe by id)
+              const map = new Map(radarState.posts.map((p) => [p.id, p]));
+              posts.forEach((p) => {
+                const prev = map.get(p.id);
+                if (prev && prev.part2Text && !p.part2Text) p.part2Text = prev.part2Text;
+                map.set(p.id, p);
+              });
+              radarState.posts = Array.from(map.values());
+              const creatorObj = radarState.creators.find((c) => c.handle.toLowerCase() === h.toLowerCase());
+              if (creatorObj) {
+                creatorObj.lastScannedAt = Date.now();
+                creatorObj.postCount = posts.length;
+              }
+              totalFetched += posts.length;
+            } catch (err) {
+              errs.push(`@${h}: ${(err && err.message) || '抓取失败'}`);
+            }
+          }
+          saveRadarCreators(true);
+          saveRadarCache();
+          renderRadarUI();
+          if (errs.length && totalFetched === 0) {
+            setRadarStatus(`⚠ ${errs.join('；')}`, true);
+            showToast('时间线接口暂时繁忙，可点「批量贴链接导入」直接抓爆款', 'warn', 3400);
+          } else if (errs.length) {
+            setRadarStatus(`已抓取 ${totalFetched} 条近 30 天原帖；部分失败：${errs.join('；')}`, false);
+            showToast(`已读取 ${totalFetched} 条近 30 天帖子`, 'success', 2600);
+          } else {
+            const hotCount = radarState.posts.filter((p) => matchesRadarTier(p, '10k')).length;
+            setRadarStatus(`✓ 扫描完成：共抓到 ${totalFetched} 条近 30 天原帖（其中 10k+ 爆款 ${hotCount} 条），可筛选后一键导出到选题库。`, false);
+            showToast(`扫描完成，读取到 ${totalFetched} 条近 30 天帖子`, 'success', 2600);
+          }
+        } finally {
+          radarState.scanning = false;
+          if (btnOne) btnOne.disabled = false;
+          if (btnAll) btnAll.disabled = false;
+        }
+      }
+
+      async function fetchManualRadarUrls() {
+        const ta = $('radar-manual-urls');
+        const raw = (ta && ta.value) || '';
+        const urls = Array.from(new Set(
+          raw.split(/[\s\n,]+/).map((s) => s.trim()).filter((s) => parseXStatusUrl(s))
+        ));
+        if (!urls.length) {
+          showToast('请粘贴至少一条有效的 X 推文链接（含 /status/数字）', 'warn', 2600);
+          return;
+        }
+        const btn = $('btn-radar-fetch-urls');
+        if (btn) { btn.disabled = true; btn.textContent = `抓取中 (0/${urls.length})…`; }
+        let okCount = 0;
+        try {
+          const map = new Map(radarState.posts.map((p) => [p.id, p]));
+          for (let i = 0; i < urls.length; i++) {
+            if (btn) btn.textContent = `抓取中 (${i + 1}/${urls.length})…`;
+            try {
+              const parsed = parseXStatusUrl(urls[i]);
+              const [threadRes, metricsRes] = await Promise.all([
+                fetchXThreadForReply(urls[i]).catch(() => null),
+                fetchTweetMetricsFromUrl(urls[i]).catch(() => null)
+              ]);
+              if (threadRes && threadRes.parts && threadRes.parts.length) {
+                const handle = threadRes.authorHandle || (metricsRes && metricsRes.authorScreen) || parsed.screenName;
+                const p0 = threadRes.parts[0];
+                const part2 = threadRes.parts.slice(1).map((x) => x.text).join('\n\n');
+                const id = p0.id || parsed.tweetId;
+                map.set(id, {
+                  id,
+                  handle,
+                  authorName: threadRes.authorName || handle,
+                  text: p0.text,
+                  part2Text: part2,
+                  createdAt: snowflakeToMs(id) || Date.now(),
+                  views: (metricsRes && metricsRes.views) || 0,
+                  likes: (metricsRes && metricsRes.likes) || 0,
+                  retweets: (metricsRes && metricsRes.retweets) || 0,
+                  bookmarks: (metricsRes && metricsRes.bookmarks) || 0,
+                  replies: (metricsRes && metricsRes.replies) || 0,
+                  url: `https://x.com/${handle}/status/${id}`
+                });
+                // Auto-add blogger to tracked list if not already present
+                if (handle && handle !== 'i' && !radarState.creators.some((c) => c.handle.toLowerCase() === handle.toLowerCase())) {
+                  radarState.creators.push({ handle, label: '', tag: '同行爆款', addedAt: Date.now(), lastScannedAt: Date.now(), postCount: 1 });
+                }
+                okCount += 1;
+              }
+            } catch (e) {}
+          }
+          radarState.posts = Array.from(map.values());
+          radarState.tier = 'all';
+          saveRadarCreators(true);
+          saveRadarCache();
+          renderRadarUI();
+          if (ta && okCount > 0) ta.value = '';
+          $('radar-manual-box')?.classList.add('hidden');
+          setRadarStatus(`✓ 已从链接抓取 ${okCount}/${urls.length} 条帖子（含 2/2 续帖与实时数据），可直接导出到选题库或 AI 改写。`, okCount === 0);
+          showToast(okCount ? `成功读取 ${okCount} 条同行帖子` : '未能读取到推文，请检查链接是否公开', okCount ? 'success' : 'warn', 2600);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '批量抓取并加入列表'; }
+        }
+      }
+
+      // ---- Gemini Direct Article Writer from Topic ----
+      const TOPIC_WRITER_SYSTEM_PROMPT = [
+        'You are a top-performing Japanese X (Twitter) story creator writing viral 1/2 + 2/2 Japanese story threads (or single posts) based on a given topic inspiration.',
+        'STRICT RULES:',
+        '1. ORIGINAL REWRITE ONLY: Never copy, plagiarize, or literally translate the reference snippet. Extract only the emotional hook / conflict structure / twist rhythm, then invent fresh characters, fresh setting, fresh details, and natural Japanese dialogue.',
+        '2. Language: Write part1 and part2 in 100% authentic, casual, spoken Japanese that real Japanese X users read and retweet (short punchy sentences, natural line breaks for mobile reading, vivid concrete details, zero translation-ese, zero hashtags #).',
+        '3. Format for "thread" (1/2 + 2/2):',
+        '   - part1 (1/2): 95–138 Japanese characters. Strong opening hook + relatable setup + cliffhanger ending that makes readers tap replies for 2/2.',
+        '   - part2 (2/2): 120–240 Japanese characters. Satisfying twist, punchline, emotional payoff, or comeback that sparks comments and bookmarks.',
+        '4. Format for "single":',
+        '   - part1: 95–138 Japanese characters complete story with crisp punchline. Leave part2 as empty string "".',
+        '5. "title": A concise Simplified Chinese operations title (16–36 Chinese chars) summarizing the story hook for the scheduler dashboard.',
+        '6. "zhSummary": A clear Simplified Chinese translation/summary of BOTH part1 and part2 so the creator can verify the plot in 3 seconds.',
+        '7. Return valid JSON ONLY matching the requested schema.'
+      ].join('\n');
+
+      async function generateArticleFromTopic({ topic, format, moodKey, extraNote }) {
+        if (!geminiConfig.apiKey) {
+          const err = new Error('尚未配置 Gemini API Key，请先在「回帖助手」右上角配置密钥');
+          err.code = 'missing_key';
+          throw err;
+        }
+        const mood = getMoodColor(moodKey);
+        const model = geminiConfig.model || GEMINI_DEFAULT_MODEL;
+        const userPrompt = [
+          `Target format: ${format === 'single' ? 'single (单帖, part2 must be "")' : 'thread (1/2 + 2/2 串推)'}`,
+          `Target mood / tone style: ${mood.label} (${mood.key})`,
+          extraNote ? `Extra creator instructions: ${extraNote}` : '',
+          'Topic inspiration (rewrite into a 100% original Japanese X story):',
+          `Title: ${topic.title || ''}`,
+          topic.snippet ? `Reference notes / hook:
+${topic.snippet}` : ''
+        ].filter(Boolean).join('\n\n');
+
+        const body = {
+          systemInstruction: { parts: [{ text: TOPIC_WRITER_SYSTEM_PROMPT }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            temperature: 0.92,
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                title: { type: 'STRING' },
+                part1: { type: 'STRING' },
+                part2: { type: 'STRING' },
+                zhSummary: { type: 'STRING' }
+              },
+              required: ['title', 'part1', 'part2', 'zhSummary']
+            }
+          }
+        };
+
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 32000);
+        try {
+          const { res, parsed } = await fetchGeminiWithFallback(model, geminiConfig.baseUrl, geminiConfig.apiKey, body, ctrl.signal);
+          clearTimeout(timer);
+          if (!res.ok) {
+            const msg = (parsed && parsed.error && parsed.error.message) || ('HTTP ' + res.status);
+            throw new Error('Gemini 生成失败：' + msg);
+          }
+          const rawText = extractGeminiText(parsed);
+          let obj = null;
+          try {
+            obj = JSON.parse(rawText);
+          } catch (e) {
+            const m = rawText.match(/\{[\s\S]*\}/);
+            if (m) obj = JSON.parse(m[0]);
+          }
+          if (!obj || typeof obj.part1 !== 'string' || !obj.part1.trim()) {
+            throw new Error('Gemini 返回格式异常，请重试一次');
+          }
+          return {
+            title: String(obj.title || topic.title || '').trim(),
+            part1: String(obj.part1 || '').trim(),
+            part2: format === 'single' ? '' : String(obj.part2 || '').trim(),
+            zhSummary: String(obj.zhSummary || '').trim()
+          };
+        } catch (err) {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError') throw new Error('Gemini 响应超时，请稍后再试');
+          throw err;
+        }
+      }
+
+      function fillComposerFromAiArticle(topic, article, format, moodKey) {
+        resetForm({ restoreDraft: false });
+        if (topic && topic.id && state.topics.some((t) => t.id === topic.id)) {
+          state.form.sourceTopicId = topic.id;
+          state.form.sourceTopicTitle = topic.title || article.title;
+          const targetTopic = state.topics.find((t) => t.id === topic.id);
+          if (targetTopic && targetTopic.status === 'todo') {
+            targetTopic.status = 'drafted';
+            saveTopics();
+            renderTopics();
+          }
+        }
+        state.form.format = format === 'single' ? 'single' : 'thread';
+        state.form.color = moodKey || 'blue';
+        $('input-tag').value = article.title || (topic && topic.title) || '';
+        $('input-part1').value = article.part1 || '';
+        $('input-part2').value = state.form.format === 'thread' ? (article.part2 || '') : '';
+        if (topic && topic.url) {
+          $('input-memo').value = `参考：${topic.url}`.slice(0, 160);
+        }
+        updateFormatUI();
+        updateMoodUI();
+        updateLinkedTopicUI();
+        updateCharCounters();
+        scheduleComposerDraftSave();
+        closeModal();
+        switchView('queue');
+        if (window.innerWidth < 1024) {
+          setComposerCollapsed(false);
+          setTimeout(() => {
+            document.querySelector('#view-queue .composer-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        }
+        flashComposerPanel(document.querySelector('#view-queue .composer-panel'));
+        showToast('已填入排期草稿，选好发布时间点「加入排期队列」即可！', 'success', 3200);
+      }
+
+      function openTopicAiWriterModal(topic) {
+        if (!topic) return;
+        let selectedFormat = 'thread';
+        let selectedMood = 'blue';
+        let generated = null;
+
+        const moodBtnsHtml = POST_COLORS.map((c) => `
+          <button type="button" class="aiw-mood-btn${c.key === selectedMood ? ' active' : ''}" data-aiw-mood="${c.key}" style="--mood-color:${c.hex}">
+            <span class="aiw-mood-dot"></span><span>${escapeHtml(c.label)}</span>
+          </button>
+        `).join('');
+
+        const modalHtml = `
+          <div class="aiw-wrap">
+            <div class="aiw-ref">
+              <div class="aiw-ref-title">参考选题：${escapeHtml(topic.title || '（无标题）')}</div>
+              ${topic.snippet ? `<div class="aiw-ref-snippet">${escapeHtml(topic.snippet.slice(0, 420))}${topic.snippet.length > 420 ? '…' : ''}</div>` : ''}
+            </div>
+
+            <div class="aiw-grid">
+              <div class="aiw-field">
+                <span>帖子形式</span>
+                <div class="segmented" style="margin:0;">
+                  <button type="button" class="seg-btn active" data-aiw-format="thread">1/2 + 2/2 串推</button>
+                  <button type="button" class="seg-btn" data-aiw-format="single">单帖</button>
+                </div>
+              </div>
+              <div class="aiw-field">
+                <span>情绪色标 / 故事基调</span>
+                <div class="aiw-mood-pills" id="aiw-mood-pills">${moodBtnsHtml}</div>
+              </div>
+              <div class="aiw-field aiw-field-full">
+                <span>补充写作要求（可选）</span>
+                <input type="text" id="aiw-extra-note" class="input" placeholder="如：第一人称主妇视角、结尾强反转、控制在 130 字以内…" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" id="btn-aiw-generate" style="flex:1 1 180px;">
+                <span>✦ Gemini 生成原创日语文章</span>
+              </button>
+              <span id="aiw-status" style="font-size:12px;color:var(--text-muted);"></span>
+            </div>
+
+            <div class="aiw-result hidden" id="aiw-result-box">
+              <div class="aiw-field">
+                <span>运营标题（中文）</span>
+                <input type="text" id="aiw-out-title" class="input" maxlength="100" />
+              </div>
+              <div class="aiw-field">
+                <div class="aiw-part-head"><span>1/2 首帖正文（日语）</span><span id="aiw-p1-cnt">0 字</span></div>
+                <textarea id="aiw-out-part1" class="textarea compact" style="min-height:92px;"></textarea>
+              </div>
+              <div class="aiw-field" id="aiw-p2-wrap">
+                <div class="aiw-part-head"><span>2/2 续帖正文（日语）</span><span id="aiw-p2-cnt">0 字</span></div>
+                <textarea id="aiw-out-part2" class="textarea compact" style="min-height:110px;"></textarea>
+              </div>
+              <div class="aiw-field">
+                <span>中文大意核对</span>
+                <div class="aiw-zh-box" id="aiw-out-zh"></div>
+              </div>
+              <div class="aiw-actions-bar">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-mini" id="btn-aiw-copy">复制全文</button>
+                  <button type="button" class="btn-mini" id="btn-aiw-regen">换一版重写</button>
+                </div>
+                <button type="button" class="btn-primary" id="btn-aiw-to-composer">✦ 一键填入排期草稿</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        openModal({
+          title: '✦ Gemini 选题直接写文章',
+          html: modalHtml,
+          wide: true,
+          actions: [{ label: '关闭', className: 'btn-secondary' }]
+        });
+
+        setTimeout(() => {
+          const updateCounts = () => {
+            if ($('aiw-p1-cnt') && $('aiw-out-part1')) $('aiw-p1-cnt').textContent = `${$('aiw-out-part1').value.length} 字`;
+            if ($('aiw-p2-cnt') && $('aiw-out-part2')) $('aiw-p2-cnt').textContent = `${$('aiw-out-part2').value.length} 字`;
+          };
+
+          document.querySelectorAll('[data-aiw-format]').forEach((b) => {
+            b.addEventListener('click', () => {
+              selectedFormat = b.dataset.aiwFormat;
+              document.querySelectorAll('[data-aiw-format]').forEach((x) => x.classList.toggle('active', x === b));
+              $('aiw-p2-wrap')?.classList.toggle('hidden', selectedFormat === 'single');
+            });
+          });
+
+          document.querySelectorAll('[data-aiw-mood]').forEach((b) => {
+            b.addEventListener('click', () => {
+              selectedMood = b.dataset.aiwMood;
+              document.querySelectorAll('[data-aiw-mood]').forEach((x) => x.classList.toggle('active', x === b));
+            });
+          });
+
+          $('aiw-out-part1')?.addEventListener('input', updateCounts);
+          $('aiw-out-part2')?.addEventListener('input', updateCounts);
+
+          const runGen = async () => {
+            const btn = $('btn-aiw-generate');
+            const regen = $('btn-aiw-regen');
+            const st = $('aiw-status');
+            if (!geminiConfig.apiKey) {
+              if (st) st.textContent = '⚠ 尚未配置 Gemini Key，请先去「回帖助手」右上角填入密钥';
+              showToast('请先在「回帖助手」配置 Gemini API Key', 'warn', 2800);
+              return;
+            }
+            if (btn) { btn.disabled = true; btn.querySelector('span').textContent = 'Gemini 创作中…'; }
+            if (regen) regen.disabled = true;
+            if (st) st.textContent = '正在构思原创反转与地道日语台词…';
+            try {
+              const extraNote = ($('aiw-extra-note') && $('aiw-extra-note').value.trim()) || '';
+              generated = await generateArticleFromTopic({ topic, format: selectedFormat, moodKey: selectedMood, extraNote });
+              $('aiw-result-box')?.classList.remove('hidden');
+              $('aiw-p2-wrap')?.classList.toggle('hidden', selectedFormat === 'single');
+              if ($('aiw-out-title')) $('aiw-out-title').value = generated.title;
+              if ($('aiw-out-part1')) $('aiw-out-part1').value = generated.part1;
+              if ($('aiw-out-part2')) $('aiw-out-part2').value = generated.part2;
+              if ($('aiw-out-zh')) $('aiw-out-zh').textContent = generated.zhSummary || '（无译文）';
+              updateCounts();
+              if (st) st.textContent = `✓ 已生成（${replyModelLabel(geminiConfig.model)}），可直接微调后填入排期`;
+            } catch (err) {
+              const msg = (err && err.message) || '生成失败，请重试';
+              if (st) st.textContent = '⚠ ' + msg;
+              showToast(msg, 'warn', 3200);
+            } finally {
+              if (btn) { btn.disabled = false; btn.querySelector('span').textContent = '✦ Gemini 生成原创日语文章'; }
+              if (regen) regen.disabled = false;
+            }
+          };
+
+          $('btn-aiw-generate')?.addEventListener('click', runGen);
+          $('btn-aiw-regen')?.addEventListener('click', runGen);
+
+          $('btn-aiw-copy')?.addEventListener('click', () => {
+            const p1 = ($('aiw-out-part1') && $('aiw-out-part1').value.trim()) || '';
+            const p2 = selectedFormat === 'thread' ? (($('aiw-out-part2') && $('aiw-out-part2').value.trim()) || '') : '';
+            const full = p2 ? `${p1}\n\n${p2}` : p1;
+            if (!full) return;
+            copyText(full).then((ok) => showToast(ok ? '已复制生成的日语文章' : '复制失败', ok ? 'success' : 'warn', 1800));
+          });
+
+          $('btn-aiw-to-composer')?.addEventListener('click', () => {
+            const art = {
+              title: ($('aiw-out-title') && $('aiw-out-title').value.trim()) || topic.title || '',
+              part1: ($('aiw-out-part1') && $('aiw-out-part1').value.trim()) || '',
+              part2: selectedFormat === 'thread' ? (($('aiw-out-part2') && $('aiw-out-part2').value.trim()) || '') : ''
+            };
+            if (!art.part1) {
+              showToast('正文为空，请先点击生成文章', 'warn', 2000);
+              return;
+            }
+            fillComposerFromAiArticle(topic, art, selectedFormat, selectedMood);
+          });
+        }, 0);
+      }
+
+      // Bind Topic Mode Switcher & Radar Events
+      document.querySelectorAll('[data-topic-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => setTopicMode(btn.dataset.topicMode));
+      });
+
+      const addCreatorHandler = () => {
+        const handle = parseXHandleInput($('radar-handle-input')?.value || '');
+        if (!handle) {
+          showToast('请输入有效的 X 账号（如 @story_jp 或 x.com/story_jp）', 'warn', 2600);
+          $('radar-handle-input')?.focus();
+          return;
+        }
+        const tag = ($('radar-tag-input')?.value || '').trim();
+        const existing = radarState.creators.find((c) => c.handle.toLowerCase() === handle.toLowerCase());
+        if (existing) {
+          radarState.selectedHandle = existing.handle;
+          if (tag) existing.tag = tag;
+          saveRadarCreators(true);
+          renderRadarUI();
+          showToast(`已在追踪 @${existing.handle}，点击「扫描当前博主近30天」拉取爆款`, 'default', 2200);
+          return;
+        }
+        radarState.creators.push({ handle, label: '', tag: tag || '同行爆款', addedAt: Date.now(), lastScannedAt: 0, postCount: 0 });
+        radarState.selectedHandle = handle;
+        if ($('radar-handle-input')) $('radar-handle-input').value = '';
+        if ($('radar-tag-input')) $('radar-tag-input').value = '';
+        saveRadarCreators(true);
+        renderRadarUI();
+        showToast(`已添加追踪 @${handle}，正在扫描近 30 天帖子…`, 'success', 2200);
+        scanCreators([handle]);
+      };
+
+      $('btn-radar-add')?.addEventListener('click', addCreatorHandler);
+      $('radar-handle-input')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addCreatorHandler(); }
+      });
+
+      $('radar-creators-list')?.addEventListener('click', (e) => {
+        const rmBtn = e.target.closest('[data-radar-remove]');
+        if (rmBtn) {
+          e.stopPropagation();
+          const h = rmBtn.dataset.radarRemove;
+          radarState.creators = radarState.creators.filter((c) => c.handle.toLowerCase() !== h.toLowerCase());
+          radarState.posts = radarState.posts.filter((p) => (p.handle || '').toLowerCase() !== h.toLowerCase());
+          if (radarState.selectedHandle.toLowerCase() === h.toLowerCase()) radarState.selectedHandle = 'ALL';
+          saveRadarCreators(true);
+          saveRadarCache();
+          renderRadarUI();
+          showToast(`已移除追踪 @${h}`);
+          return;
+        }
+        const chip = e.target.closest('[data-radar-select]');
+        if (chip) {
+          radarState.selectedHandle = chip.dataset.radarSelect;
+          renderRadarUI();
+        }
+      });
+
+      $('btn-radar-scan-one')?.addEventListener('click', () => {
+        if (radarState.selectedHandle === 'ALL') {
+          if (radarState.creators.length) scanCreators([radarState.creators[0].handle]);
+          else showToast('请先添加同行博主账号', 'warn');
+        } else {
+          scanCreators([radarState.selectedHandle]);
+        }
+      });
+
+      $('btn-radar-scan-all')?.addEventListener('click', () => {
+        scanCreators(radarState.creators.map((c) => c.handle));
+      });
+
+      $('btn-radar-toggle-manual')?.addEventListener('click', () => {
+        $('radar-manual-box')?.classList.toggle('hidden');
+      });
+      $('btn-radar-close-manual')?.addEventListener('click', () => {
+        $('radar-manual-box')?.classList.add('hidden');
+      });
+      $('btn-radar-fetch-urls')?.addEventListener('click', fetchManualRadarUrls);
+
+      document.querySelectorAll('[data-radar-tier]').forEach((b) => {
+        b.addEventListener('click', () => {
+          radarState.tier = b.dataset.radarTier;
+          renderRadarUI();
+        });
+      });
+
+      document.querySelectorAll('[data-radar-sort]').forEach((b) => {
+        b.addEventListener('click', () => {
+          radarState.sort = b.dataset.radarSort;
+          renderRadarUI();
+        });
+      });
+
+      $('btn-radar-export-all')?.addEventListener('click', () => {
+        const toExport = getFilteredRadarPosts().filter((p) => !isRadarPostImported(p));
+        if (!toExport.length) {
+          showToast('当前列表中的爆款已全部在选题库中', 'default', 1800);
+          return;
+        }
+        toExport.forEach((p) => {
+          state.topics.unshift(buildTopicFromRadarPost(p));
+        });
+        saveTopics();
+        renderTopics();
+        renderRadarUI();
+        showToast(`已批量导出 ${toExport.length} 条爆款到选题库（待写）`, 'success', 2600);
+      });
+
+      $('radar-posts-list')?.addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-radar-action]');
+        if (!btn) return;
+        const post = radarState.posts.find((p) => p.id === btn.dataset.id);
+        if (!post) return;
+        if (btn.dataset.radarAction === 'export') {
+          btn.disabled = true;
+          btn.textContent = '导入中…';
+          const created = await exportRadarPostToTopic(post, true);
+          if (created) showToast('已导出到选题库（待写），可随时 AI 改写', 'success', 2400);
+        } else if (btn.dataset.radarAction === 'ai-write') {
+          const existing = state.topics.find((t) => String(t.url || '').toLowerCase() === String(post.url || '').toLowerCase());
+          const topicObj = existing || buildTopicFromRadarPost(post);
+          openTopicAiWriterModal(topicObj);
+        }
+      });
+
+      loadRadarStorage();
+      renderRadarUI();
 
       // PWA: 注册透传型 Service Worker（不缓存页面，仅用于支持「添加到主屏幕」）
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
