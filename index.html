@@ -6952,6 +6952,461 @@
       }
     }
 
+
+    /* =====================================================================
+       V10 DESIGN POLISH: Strictly Aligned Data Analytics & Auto-Rating Pills
+       ===================================================================== */
+    .auto-rating-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .auto-rating-rules {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .auto-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .auto-rating-pill.r-0 {
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .auto-rating-pill.r-1 {
+      color: #475569;
+      background: rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.42);
+    }
+
+    .auto-rating-pill.r-2 {
+      color: #1d4ed8;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.36);
+    }
+
+    .auto-rating-pill.r-3 {
+      color: #92400e;
+      background: linear-gradient(135deg, #fff3d6 0%, #ffe2a0 100%);
+      border: 1px solid #f59e0b;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.22);
+    }
+
+    html.dark .auto-rating-pill.r-1 { color: #cbd5e1; background: rgba(148, 163, 184, 0.18); border-color: rgba(148, 163, 184, 0.32); }
+    html.dark .auto-rating-pill.r-2 { color: #93c5fd; background: rgba(37, 99, 235, 0.24); border-color: rgba(96, 165, 250, 0.42); }
+    html.dark .auto-rating-pill.r-3 { color: #fcd34d; background: rgba(245, 158, 11, 0.22); border-color: rgba(251, 191, 36, 0.48); }
+
+    /* ---- Strictly Aligned Data Analytics Layout ---- */
+    .analytics-view {
+      gap: 16px;
+    }
+
+    .analytics-toolbar {
+      padding: 12px 16px;
+      border-radius: 20px;
+      gap: 10px;
+    }
+
+    .analytics-filters {
+      gap: 6px;
+    }
+
+    .analytics-actions {
+      gap: 8px;
+    }
+
+    /* Uniform 5-card KPI Bento Grid */
+    .an-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1120px) {
+      .an-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .an-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+
+    .an-kpi-card {
+      padding: 15px 16px 13px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 116px;
+    }
+
+    .an-kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .an-kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .an-kpi-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--kpi-accent, var(--brand));
+      background: var(--kpi-ico-bg, rgba(31, 111, 235, 0.12));
+      flex-shrink: 0;
+    }
+
+    .an-kpi-ico svg { width: 15px; height: 15px; }
+
+    .an-kpi-val {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .an-kpi-unit {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .an-kpi-foot {
+      padding-top: 8px;
+      border-top: 1px solid rgba(150, 190, 242, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    html.dark .an-kpi-foot {
+      border-top-color: rgba(105, 150, 230, 0.15);
+    }
+
+    .an-kpi-foot strong {
+      font-family: var(--mono);
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* Strict 50/50 Equal-Height 2-Column Grids (perfect vertical center seam) */
+    .an-charts-grid,
+    .an-insights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 980px) {
+      .an-charts-grid,
+      .an-insights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .an-panel {
+      padding: 18px 20px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .an-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      min-height: 40px;
+    }
+
+    /* Balanced Trend Chart filling panel height evenly */
+    .an-trend-wrap {
+      flex: 1;
+      min-height: 230px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-evenly;
+      gap: 10px;
+      padding: 28px 16px 10px;
+      border-radius: 16px;
+      background:
+        repeating-linear-gradient(
+          to top,
+          transparent 0px,
+          transparent 44px,
+          rgba(148, 178, 224, 0.14) 44px,
+          rgba(148, 178, 224, 0.14) 45px
+        ),
+        var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .an-bar-col {
+      flex: 1 1 0;
+      min-width: 36px;
+      max-width: 58px;
+    }
+
+    .an-bar-track {
+      height: 164px;
+    }
+
+    .an-trend-inspector {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+    }
+
+    .an-inspector-title {
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 240px;
+    }
+
+    /* Strictly Column-Aligned Tabular Rows for Slots & Moods */
+    .an-slots-list,
+    .an-mood-list,
+    .an-rank-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: flex-start;
+    }
+
+    .an-table-header {
+      display: grid;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .an-slot-grid {
+      grid-template-columns: 96px minmax(0, 1fr) 70px 64px;
+    }
+
+    .an-mood-grid {
+      grid-template-columns: 92px minmax(0, 1fr) 68px 58px 58px;
+    }
+
+    .an-slot-row,
+    .an-mood-row {
+      display: grid;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .an-cell-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .an-cell-sub {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .an-slot-time-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .an-slot-time-main {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .an-gold-star {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #ffffff;
+      font-family: var(--font);
+      font-weight: 800;
+    }
+
+    .an-mood-name-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .an-mood-name-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .an-mood-name-main i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .an-rank-item {
+      padding: 11px 13px;
+      border-radius: 14px;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .an-rank-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .an-rank-title-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .an-rank-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, auto)) 1fr;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-family: var(--mono);
+    }
+
+    .an-rank-stats-end {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .analytics-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+      }
+      .analytics-filters {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .analytics-filters .filter-tab {
+        justify-content: center;
+        padding: 6px 4px;
+        font-size: 11.5px;
+        min-height: 34px;
+      }
+      .analytics-actions {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 7px;
+      }
+      .an-bound-chip { display: none; }
+      .analytics-actions .batch-fetch-btn {
+        justify-content: center;
+      }
+      .an-kpi-card { min-height: 104px; padding: 13px 13px 11px; }
+      .an-kpi-val { font-size: 22px; }
+      .an-slot-grid { grid-template-columns: 82px minmax(0, 1fr) 62px 54px; gap: 6px; }
+      .an-mood-grid { grid-template-columns: 76px minmax(0, 1fr) 58px 50px; gap: 6px; }
+      .an-mood-hide-sm { display: none; }
+      .an-rank-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .an-rank-stats-end { margin-left: auto; }
+    }
+
     /* Accessibility: respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -7915,6 +8370,43 @@
         return v >= 10000 ? (v / 10000).toFixed(v >= 100000 ? 0 : 1).replace(/\.0$/, '') + '万' : v.toLocaleString('zh-CN');
       }
 
+      // ---- Automatic Tweet Rating (<1k 一般, 1k-10k 不错, 10k+ 爆款) ----
+      function computeAutoRating(views) {
+        const v = Math.max(0, Math.floor(Number(views) || 0));
+        if (v <= 0) return 0;
+        if (v >= 10000) return 3;
+        if (v >= 1000) return 2;
+        return 1;
+      }
+
+      function autoRatingText(rating) {
+        if (rating === 3) return '⭐ 爆款';
+        if (rating === 2) return '不错';
+        if (rating === 1) return '一般';
+        return '待抓取/未评级';
+      }
+
+      function normalizePostAutoRating(stats) {
+        if (!stats || typeof stats !== 'object') return stats;
+        const v = Math.max(0, Math.floor(Number(stats.views) || 0));
+        const r = computeAutoRating(v);
+        stats.rating = r;
+        if (v > 0) stats.hot = r === 3;
+        return stats;
+      }
+
+      function getPostAutoRating(stats) {
+        if (!stats || typeof stats !== 'object') return 0;
+        const v = Math.max(0, Math.floor(Number(stats.views) || 0));
+        return computeAutoRating(v);
+      }
+
+      function isPostAutoHot(stats) {
+        if (!stats || typeof stats !== 'object') return false;
+        const v = Math.max(0, Math.floor(Number(stats.views) || 0));
+        return v > 0 ? v >= 10000 : !!stats.hot;
+      }
+
       function hasPostStats(stats) {
         if (!stats || typeof stats !== 'object') return false;
         return !!(Number(stats.views) || Number(stats.likes) || Number(stats.retweets) || Number(stats.replies) || Number(stats.bookmarks) || Number(stats.rating) || stats.hot || stats.url);
@@ -7924,7 +8416,7 @@
       function postPerfScore(stats) {
         if (!hasPostStats(stats)) return null;
         const n = (v) => Math.max(0, Number(v) || 0);
-        const rating = Math.max(0, Math.min(3, Math.floor(Number(stats.rating) || 0)));
+        const rating = getPostAutoRating(stats);
         const ratingBonus = rating === 3 ? 25 : rating === 2 ? 10 : rating === 1 ? 2 : 0;
         return n(stats.likes) + 2 * n(stats.retweets) + 2 * n(stats.bookmarks) + 2 * n(stats.replies) + n(stats.views) / 100 + ratingBonus;
       }
@@ -9269,9 +9761,10 @@
         el._animTimer = setTimeout(() => el.classList.remove('is-animating'), 680);
       }
 
-      function switchView(view) {
+      function switchView(view, opts) {
         const changed = state.view !== view;
         state.view = view;
+        if (!opts || !opts.silent) saveNavState();
         $('tab-view-queue').classList.toggle('active', view === 'queue');
         $('tab-view-calendar').classList.toggle('active', view === 'calendar');
         $('tab-view-topics').classList.toggle('active', view === 'topics');
@@ -9282,8 +9775,8 @@
         $('view-topics').classList.toggle('hidden', view !== 'topics');
         $('view-replies').classList.toggle('hidden', view !== 'replies');
         $('view-analytics')?.classList.toggle('hidden', view !== 'analytics');
-        updateModuleNavIndicator(false);
-        if (changed) {
+        updateModuleNavIndicator(!!(opts && opts.silent));
+        if (changed && !(opts && opts.silent)) {
           const activeMain = $('view-' + view);
           triggerViewEnter(activeMain);
         }
@@ -10334,6 +10827,7 @@
       function setQueueStatusFilter(status) {
         state.filters.status = status;
         document.querySelectorAll('.filter-tab[data-status]').forEach((t) => t.classList.toggle('active', t.dataset.status === status));
+        saveNavState();
         pulseListEntrance($('queue-list'));
       }
 
@@ -10411,7 +10905,7 @@
           if (typeof updateBatchFetchButton === 'function') updateBatchFetchButton();
         }
         if (state.filters.status === 'published' && state.filters.hotOnly) {
-          list = list.filter((p) => p.stats && p.stats.hot);
+          list = list.filter((p) => isPostAutoHot(p.stats));
         }
 
         if (state.filters.tag !== 'ALL') {
@@ -10559,8 +11053,7 @@
                   <span class="card-stat"><em>转</em>${formatStatNum(p.stats.retweets)}</span>
                   <span class="card-stat"><em>藏</em>${formatStatNum(p.stats.bookmarks)}</span>
                   <span class="card-stat"><em>回</em>${formatStatNum(p.stats.replies)}</span>
-                  ${p.stats.rating ? `<span class="stat-rating rating-${p.stats.rating}">${STAT_RATING_LABELS[p.stats.rating]}</span>` : ''}
-                  ${p.stats.hot ? '<span class="card-hot-badge">⭐ 爆款</span>' : ''}
+                  ${(() => { const ar = getPostAutoRating(p.stats); return ar ? `<span class="auto-rating-pill r-${ar}" title="自动评级：<1k 一般 · 1k–10k 不错 · 10k+ 爆款">${autoRatingText(ar)}</span>` : (p.stats.hot ? '<span class="auto-rating-pill r-3">⭐ 爆款</span>' : ''); })()}
                   ${p.stats.url ? `<a class="review-link" href="${escapeHtml(p.stats.url)}" target="_blank" rel="noopener noreferrer">打开推文 ↗</a>` : ''}
                   ${p.stats.url && parseXStatusUrl(p.stats.url) ? `
                     <button type="button" class="card-fetch-btn${fetchingPostIds.has(p.id) ? ' is-loading' : ''}" data-action="fetch-stats" data-id="${escapeHtml(p.id)}" ${fetchingPostIds.has(p.id) ? 'disabled' : ''} title="实时抓取这条推文的曝光、点赞、转发、收藏与回复数据">
@@ -10716,8 +11209,8 @@
           bookmarks: readNum('bookmarks'),
           url: cleanUrl,
           tweetId: parsedUrl ? parsedUrl.tweetId : (prev.tweetId || ''),
-          hot,
-          rating: Math.max(0, Math.min(3, Math.floor(Number(prev.rating) || 0))),
+          hot: readNum('views') > 0 ? computeAutoRating(readNum('views')) === 3 : hot,
+          rating: computeAutoRating(readNum('views')),
           fetchedAt: prev.fetchedAt || 0,
           updatedAt: Date.now()
         };
@@ -10893,12 +11386,11 @@
             <label class="stat-field"><span>转发</span><input type="number" id="stat-retweets" class="input" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.retweets)}" /></label>
             <label class="stat-field"><span>收藏</span><input type="number" id="stat-bookmarks" class="input" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.bookmarks)}" /></label>
             <label class="stat-field"><span>回复</span><input type="number" id="stat-replies" class="input" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.replies)}" /></label>
-            <div class="stat-field"><span>爆款标记</span>
-              <button type="button" class="review-hot-btn${statsModalHot ? ' is-hot' : ''}" id="stat-hot-btn" style="height:40px;justify-content:center;">${statsModalHot ? '⭐ 爆款（已标记）' : '☆ 标记爆款'}</button>
-            </div>
-            <div class="stat-field stat-field-full"><span>主观评级（可选）</span>
-              <div class="segmented four" role="group" aria-label="效果评级">
-                ${[[0, '不评'], [1, '一般'], [2, '不错'], [3, '爆款']].map(([v, l]) => `<button type="button" class="seg-btn${statsModalRating === v ? ' active' : ''}" data-stat-rating="${v}">${l}</button>`).join('')}
+            <div class="stat-field stat-field-full">
+              <span>自动评级（按曝光量实时计算）</span>
+              <div class="auto-rating-preview">
+                <span class="auto-rating-rules">&lt;1k 一般 · 1k–10k 不错 · 10k+ 爆款</span>
+                <span class="auto-rating-pill r-${computeAutoRating(s.views)}" id="stat-auto-rating-pill">${autoRatingText(computeAutoRating(s.views))}</span>
               </div>
             </div>
             <p class="stat-note">数据只保存在你的工作台里，用来统计高表现时段（同一时间点记录满 2 条后会在「每日发帖时间建议」标 ★ 推荐）。留空按 0 计；数字可随时回来修改。</p>
@@ -10935,8 +11427,8 @@
                   bookmarks: readNum('stat-bookmarks'),
                   url: cleanUrl,
                   tweetId: parsedUrl ? parsedUrl.tweetId : ((post.stats && post.stats.tweetId) || ''),
-                  hot: !!statsModalHot,
-                  rating: Math.max(0, Math.min(3, statsModalRating || 0)),
+                  hot: computeAutoRating(readNum('stat-views')) === 3,
+                  rating: computeAutoRating(readNum('stat-views')),
                   fetchedAt: statsModalFetchedAt || (post.stats && post.stats.fetchedAt) || 0,
                   updatedAt: Date.now()
                 };
@@ -10961,6 +11453,15 @@
           });
         });
         statsModalFetchedAt = 0;
+        const updateModalAutoRatingPreview = () => {
+          const pill = $('stat-auto-rating-pill');
+          const vEl = $('stat-views');
+          if (!pill || !vEl) return;
+          const r = computeAutoRating(vEl.value);
+          pill.className = `auto-rating-pill r-${r}`;
+          pill.textContent = autoRatingText(r);
+        };
+        $('stat-views')?.addEventListener('input', updateModalAutoRatingPreview);
         const hotBtn = $('stat-hot-btn');
         if (hotBtn) {
           hotBtn.addEventListener('click', () => {
@@ -11010,6 +11511,7 @@
               applyField('stat-retweets', res.retweets);
               applyField('stat-bookmarks', res.bookmarks);
               applyField('stat-replies', res.replies);
+              if (typeof updateModalAutoRatingPreview === 'function') updateModalAutoRatingPreview();
               statsModalFetchedAt = Date.now();
               showToast(`已抓取数据（曝光 ${formatStatNum(res.views || 0)} · 赞 ${formatStatNum(res.likes || 0)}），点「保存」即可写入`, 'success', 3200);
             } catch (err) {
@@ -11221,6 +11723,7 @@
         tab.addEventListener('click', () => {
           state.topicFilters.status = tab.dataset.topicFilter;
           document.querySelectorAll('[data-topic-filter]').forEach((t) => t.classList.toggle('active', t === tab));
+          saveNavState();
           renderTopics();
         });
       });
@@ -14583,8 +15086,8 @@ send();
             bookmarks: nextBookmarks,
             url: metrics.canonicalUrl,
             tweetId: metrics.tweetId,
-            hot: !!prev.hot,
-            rating: Math.max(0, Math.min(3, Math.floor(Number(prev.rating) || 0))),
+            hot: nextViews > 0 ? computeAutoRating(nextViews) === 3 : !!prev.hot,
+            rating: computeAutoRating(nextViews),
             fetchedAt: Date.now(),
             updatedAt: changed ? Date.now() : (prev.updatedAt || Date.now())
           };
@@ -14877,7 +15380,7 @@ send();
         } else if (analyticsState.range === '30d') {
           list = list.filter((p) => (now - (Number(p.scheduledAt) || 0)) <= 30 * 86400000);
         } else if (analyticsState.range === 'hot') {
-          list = list.filter((p) => p.stats && p.stats.hot);
+          list = list.filter((p) => isPostAutoHot(p.stats));
         }
         return list;
       }
@@ -14901,7 +15404,6 @@ send();
           refLabel.textContent = allBound > 0 ? `刷新全部推文 (${allBound})` : '暂无已绑推文';
         }
 
-        // Totals
         let sumViews = 0, sumLikes = 0, sumRt = 0, sumBm = 0, sumRep = 0, hotCount = 0;
         pubPosts.forEach((p) => {
           const s = p.stats || {};
@@ -14910,7 +15412,7 @@ send();
           sumRt += Number(s.retweets) || 0;
           sumBm += Number(s.bookmarks) || 0;
           sumRep += Number(s.replies) || 0;
-          if (s.hot) hotCount += 1;
+          if (isPostAutoHot(s)) hotCount += 1;
         });
         const sumEng = sumLikes + sumRt + sumBm + sumRep;
         const denom = withMetrics.length || 1;
@@ -14919,46 +15421,61 @@ send();
         const bmPct = sumViews > 0 ? ((sumBm / sumViews) * 100).toFixed(2) : '0.00';
         const hotPct = pubPosts.length ? Math.round((hotCount / pubPosts.length) * 100) : 0;
 
-        // 1) KPI Bento Grid
+        // 1) Crisp Aligned KPI Bento Grid with uniform SVG icons
         const kpiGrid = $('an-kpi-grid');
         if (kpiGrid) {
           kpiGrid.innerHTML = `
-            <div class="an-kpi-card" style="--kpi-glow:rgba(37,99,235,0.16)">
-              <div class="an-kpi-label"><span>总曝光量</span><span>👁</span></div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(37,99,235,0.14);--kpi-accent:#2563eb;--kpi-ico-bg:rgba(37,99,235,0.12)">
+              <div class="an-kpi-head">
+                <span class="an-kpi-label">总曝光量</span>
+                <span class="an-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              </div>
               <div class="an-kpi-val">${formatStatNum(sumViews)}</div>
-              <div class="an-kpi-sub">篇均 <strong>${formatStatNum(avgViews)}</strong>（${withMetrics.length} 条有数据）</div>
+              <div class="an-kpi-foot"><span>篇均 <strong>${formatStatNum(avgViews)}</strong></span><span>${withMetrics.length} 条有数</span></div>
             </div>
-            <div class="an-kpi-card" style="--kpi-glow:rgba(16,185,129,0.16)">
-              <div class="an-kpi-label"><span>总互动量</span><span>⚡</span></div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(16,185,129,0.14);--kpi-accent:#059669;--kpi-ico-bg:rgba(16,185,129,0.12)">
+              <div class="an-kpi-head">
+                <span class="an-kpi-label">总互动量</span>
+                <span class="an-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+              </div>
               <div class="an-kpi-val">${formatStatNum(sumEng)}</div>
-              <div class="an-kpi-sub">综合互动率 <strong>${erPct}%</strong></div>
+              <div class="an-kpi-foot"><span>综合互动率</span><strong>${erPct}%</strong></div>
             </div>
-            <div class="an-kpi-card" style="--kpi-glow:rgba(239,68,68,0.14)">
-              <div class="an-kpi-label"><span>点赞 · 转发</span><span>❤</span></div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(239,68,68,0.12);--kpi-accent:#e11d48;--kpi-ico-bg:rgba(225,29,72,0.11)">
+              <div class="an-kpi-head">
+                <span class="an-kpi-label">点赞 · 转发</span>
+                <span class="an-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              </div>
               <div class="an-kpi-val">${formatStatNum(sumLikes)}</div>
-              <div class="an-kpi-sub">转发 <strong>${formatStatNum(sumRt)}</strong> · 篇均赞 <strong>${formatStatNum(withMetrics.length ? Math.round(sumLikes / denom) : 0)}</strong></div>
+              <div class="an-kpi-foot"><span>转发 <strong>${formatStatNum(sumRt)}</strong></span><span>均赞 <strong>${formatStatNum(withMetrics.length ? Math.round(sumLikes / denom) : 0)}</strong></span></div>
             </div>
-            <div class="an-kpi-card" style="--kpi-glow:rgba(168,85,247,0.16)">
-              <div class="an-kpi-label"><span>收藏 · 回复</span><span>🔖</span></div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(139,92,246,0.14);--kpi-accent:#7c3aed;--kpi-ico-bg:rgba(124,58,237,0.12)">
+              <div class="an-kpi-head">
+                <span class="an-kpi-label">收藏 · 回复</span>
+                <span class="an-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              </div>
               <div class="an-kpi-val">${formatStatNum(sumBm)}</div>
-              <div class="an-kpi-sub">收藏率 <strong>${bmPct}%</strong> · 回复 <strong>${formatStatNum(sumRep)}</strong></div>
+              <div class="an-kpi-foot"><span>收藏率 <strong>${bmPct}%</strong></span><span>回 <strong>${formatStatNum(sumRep)}</strong></span></div>
             </div>
-            <div class="an-kpi-card" style="--kpi-glow:rgba(245,158,11,0.18)">
-              <div class="an-kpi-label"><span>已发 · 爆款</span><span>⭐</span></div>
-              <div class="an-kpi-val">${pubPosts.length} 篇</div>
-              <div class="an-kpi-sub">爆款 <strong>${hotCount}</strong> 篇（占比 <strong>${hotPct}%</strong>）</div>
+            <div class="an-kpi-card" style="--kpi-glow:rgba(245,158,11,0.16);--kpi-accent:#d97706;--kpi-ico-bg:rgba(245,158,11,0.14)">
+              <div class="an-kpi-head">
+                <span class="an-kpi-label">已发 · 爆款(10k+)</span>
+                <span class="an-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              </div>
+              <div class="an-kpi-val">${pubPosts.length}<span class="an-kpi-unit">篇</span></div>
+              <div class="an-kpi-foot"><span>爆款 <strong>${hotCount}</strong> 篇</span><span>占比 <strong>${hotPct}%</strong></span></div>
             </div>
           `;
         }
 
-        // 2) Trend Chart (latest 14 posts with metrics, sorted chronologically)
+        // 2) Evenly Distributed Trend Chart
         const trendEl = $('an-trend-chart');
         const inspEl = $('an-trend-inspector');
         if (trendEl) {
-          const series = withMetrics.slice().sort((a, b) => (a.scheduledAt || 0) - (b.scheduledAt || 0)).slice(-14);
+          const series = withMetrics.slice().sort((a, b) => (a.scheduledAt || 0) - (b.scheduledAt || 0)).slice(-12);
           if (!series.length) {
             trendEl.innerHTML = `
-              <div class="an-empty-box" style="width:100%;">
+              <div class="an-empty-box" style="width:100%;align-self:center;">
                 <div>当前筛选下暂无推文指标数据</div>
                 <button type="button" class="btn-card publish" data-an-goto="published">去「已发」列表绑定推文并抓取数据 →</button>
               </div>
@@ -14974,20 +15491,21 @@ send();
             const vals = series.map(getVal);
             const maxVal = Math.max(1, ...vals);
             const avgVal = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
-            const avgBottomPct = Math.min(96, Math.max(4, Math.round((avgVal / maxVal) * 100)));
-            const avgPx = Math.round((avgBottomPct / 100) * 152) + 26;
+            const avgBottomPct = Math.min(96, Math.max(5, Math.round((avgVal / maxVal) * 100)));
+            const avgPx = Math.round((avgBottomPct / 100) * 164) + 30;
 
             trendEl.innerHTML = `
               <div class="an-avg-line" style="bottom:${avgPx}px;"><span class="an-avg-tag">均值 ${formatStatNum(avgVal)}</span></div>
               ${series.map((p, i) => {
                 const v = vals[i];
-                const hPct = Math.max(4, Math.round((v / maxVal) * 100));
+                const hPct = Math.max(5, Math.round((v / maxVal) * 100));
                 const c = getCSTParts(new Date(p.scheduledAt || Date.now()));
                 const lbl = `${c.m}/${c.d}`;
                 const title = p.tag || String(p.part1 || '').slice(0, 18) || '无标题';
                 const sel = analyticsState.selectedId === p.id;
+                const hot = isPostAutoHot(p.stats);
                 return `
-                  <div class="an-bar-col${p.stats && p.stats.hot ? ' is-hot' : ''}${sel ? ' is-selected' : ''}" data-an-bar-id="${escapeHtml(p.id)}" title="${escapeHtml(title)} · ${formatStatNum(v)}">
+                  <div class="an-bar-col${hot ? ' is-hot' : ''}${sel ? ' is-selected' : ''}" data-an-bar-id="${escapeHtml(p.id)}" title="${escapeHtml(title)} · ${formatStatNum(v)}">
                     <span class="an-bar-val">${formatStatNum(v)}</span>
                     <div class="an-bar-track"><div class="an-bar-fill" style="height:${hPct}%"></div></div>
                     <span class="an-bar-label">${lbl}</span>
@@ -14999,24 +15517,27 @@ send();
             const activePost = series.find((p) => p.id === analyticsState.selectedId) || series[series.length - 1];
             if (inspEl && activePost) {
               const s = activePost.stats || {};
-              const title = activePost.tag || String(activePost.part1 || '').slice(0, 28) || '（无标题）';
+              const title = activePost.tag || String(activePost.part1 || '').slice(0, 26) || '（无标题）';
               const er = postEngRate(s).toFixed(2);
+              const ar = getPostAutoRating(s);
               inspEl.classList.remove('hidden');
               inspEl.innerHTML = `
-                <div><strong>${escapeHtml(title)}</strong> · ${formatCSTDateLabel(activePost.scheduledAt)}</div>
+                <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                  <span class="an-inspector-title">${escapeHtml(title)}</span>
+                  ${ar ? `<span class="auto-rating-pill r-${ar}">${autoRatingText(ar)}</span>` : ''}
+                </div>
                 <div class="an-row-meta">
                   <span>曝光 ${formatStatNum(s.views)}</span>
                   <span>赞 ${formatStatNum(s.likes)}</span>
-                  <span>转 ${formatStatNum(s.retweets)}</span>
                   <span>藏 ${formatStatNum(s.bookmarks)}</span>
-                  <span class="an-er-pill">互动率 ${er}%</span>
+                  <span class="an-er-pill">ER ${er}%</span>
                 </div>
               `;
             }
           }
         }
 
-        // 3) Best Posting Time Slots (CST)
+        // 3) Strictly Column-Aligned Best Posting Time Slots
         const slotsEl = $('an-slots-list');
         if (slotsEl) {
           const slotMap = new Map();
@@ -15038,34 +15559,39 @@ send();
               avgScore: x.score / x.count
             }))
             .sort((a, b) => b.avgScore - a.avgScore)
-            .slice(0, 6);
+            .slice(0, 5);
 
           if (!slots.length) {
-            slotsEl.innerHTML = `<div class="an-empty-box">抓取或录入推文数据后，这里会自动算出你的黄金发帖时间点。</div>`;
+            slotsEl.innerHTML = `<div class="an-empty-box" style="margin:auto 0;">抓取或录入推文数据后，这里会自动算出你的黄金发帖时间点。</div>`;
           } else {
             const maxScore = Math.max(1, ...slots.map((x) => x.avgScore));
-            slotsEl.innerHTML = slots.map((s, idx) => {
-              const pct = Math.max(8, Math.round((s.avgScore / maxScore) * 100));
-              const jst = tokyoHHMM(s.hhmm);
-              return `
-                <div class="an-slot-row${idx === 0 ? ' is-best' : ''}">
-                  <div class="an-row-top">
-                    <span>${s.hhmm} 北京 <span style="font-weight:500;color:var(--text-muted);font-size:11.5px;">(东京 ${jst})</span></span>
-                    <span>${idx === 0 ? '<span class="card-hot-badge">★ 黄金时段</span>' : `${s.count} 篇`}</span>
+            slotsEl.innerHTML = `
+              <div class="an-table-header an-slot-grid">
+                <span>时段 (北京)</span>
+                <span>综合表现</span>
+                <span style="text-align:right;">篇均曝光</span>
+                <span style="text-align:right;">篇均互动</span>
+              </div>
+              ${slots.map((s, idx) => {
+                const pct = Math.max(8, Math.round((s.avgScore / maxScore) * 100));
+                const jst = tokyoHHMM(s.hhmm);
+                return `
+                  <div class="an-slot-row an-slot-grid${idx === 0 ? ' is-best' : ''}">
+                    <div class="an-slot-time-cell">
+                      <span class="an-slot-time-main">${s.hhmm}${idx === 0 ? '<span class="an-gold-star">黄金</span>' : ''}</span>
+                      <span class="an-cell-sub">东京 ${jst} · ${s.count}篇</span>
+                    </div>
+                    <div class="an-progress-track"><div class="an-progress-fill" style="width:${pct}%"></div></div>
+                    <div class="an-cell-num">${formatStatNum(s.avgViews)}</div>
+                    <div class="an-cell-num">${formatStatNum(s.avgEng)}</div>
                   </div>
-                  <div class="an-progress-track"><div class="an-progress-fill" style="width:${pct}%"></div></div>
-                  <div class="an-row-meta">
-                    <span>篇均曝光 ${formatStatNum(s.avgViews)}</span>
-                    <span>篇均互动 ${formatStatNum(s.avgEng)}</span>
-                    <span>样本 ${s.count} 篇</span>
-                  </div>
-                </div>
-              `;
-            }).join('');
+                `;
+              }).join('')}
+            `;
           }
         }
 
-        // 4) Mood / Genre Color Breakdown
+        // 4) Strictly Column-Aligned Mood / Genre Color Breakdown
         const moodEl = $('an-mood-list');
         if (moodEl) {
           syncCustomTagLabels();
@@ -15085,59 +15611,71 @@ send();
             };
           });
           const maxAvg = Math.max(1, ...moodStats.map((m) => m.avgViews));
-          moodEl.innerHTML = moodStats.map((m) => {
-            const pct = m.dataCount ? Math.max(6, Math.round((m.avgViews / maxAvg) * 100)) : 0;
-            return `
-              <div class="an-mood-row">
-                <div class="an-row-top">
-                  <span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:9px;height:9px;border-radius:50%;background:${m.hex};display:inline-block;"></i>${escapeHtml(m.label)}</span>
-                  <span style="font-family:var(--mono);font-size:11.5px;color:var(--text-muted);">${m.totalCount} 篇已发 · ${m.dataCount} 篇有数</span>
+          moodEl.innerHTML = `
+            <div class="an-table-header an-mood-grid">
+              <span>题材色标</span>
+              <span>篇均曝光占比</span>
+              <span style="text-align:right;">篇均曝光</span>
+              <span style="text-align:right;">互动率</span>
+              <span class="an-mood-hide-sm" style="text-align:right;">收藏率</span>
+            </div>
+            ${moodStats.map((m) => {
+              const pct = m.dataCount ? Math.max(6, Math.round((m.avgViews / maxAvg) * 100)) : 0;
+              return `
+                <div class="an-mood-row an-mood-grid">
+                  <div class="an-mood-name-cell">
+                    <span class="an-mood-name-main"><i style="background:${m.hex}"></i>${escapeHtml(m.label)}</span>
+                    <span class="an-cell-sub">${m.totalCount}篇 · ${m.dataCount}有数</span>
+                  </div>
+                  <div class="an-progress-track"><div class="an-progress-fill" style="width:${pct}%;background:${m.hex};"></div></div>
+                  <div class="an-cell-num">${formatStatNum(m.avgViews)}</div>
+                  <div class="an-cell-num">${m.er.toFixed(1)}%</div>
+                  <div class="an-cell-num an-mood-hide-sm">${m.bmRate.toFixed(1)}%</div>
                 </div>
-                <div class="an-progress-track"><div class="an-progress-fill" style="width:${pct}%;background:${m.hex};"></div></div>
-                <div class="an-row-meta">
-                  <span>篇均曝光 ${formatStatNum(m.avgViews)}</span>
-                  <span>互动率 ${m.er.toFixed(2)}%</span>
-                  <span>收藏率 ${m.bmRate.toFixed(2)}%</span>
-                </div>
-              </div>
-            `;
-          }).join('');
+              `;
+            }).join('')}
+          `;
         }
 
-        // 5) Top Posts Leaderboard
+        // 5) Crisp Aligned Top Posts Leaderboard (with auto-rating badges)
         const rankEl = $('an-rank-list');
         if (rankEl) {
           const sorted = withMetrics.slice().sort((a, b) => {
             if (analyticsState.sort === 'er') return postEngRate(b.stats) - postEngRate(a.stats);
             if (analyticsState.sort === 'bookmarks') return (Number(b.stats.bookmarks) || 0) - (Number(a.stats.bookmarks) || 0);
             return (Number(b.stats.views) || 0) - (Number(a.stats.views) || 0);
-          }).slice(0, 6);
+          }).slice(0, 5);
 
           if (!sorted.length) {
-            rankEl.innerHTML = `<div class="an-empty-box">绑定推文链接并拉取数据后，将自动生成 Top 爆款内容榜。</div>`;
+            rankEl.innerHTML = `<div class="an-empty-box" style="margin:auto 0;">绑定推文链接并拉取数据后，将自动生成 Top 爆款内容榜。</div>`;
           } else {
             rankEl.innerHTML = sorted.map((p, idx) => {
               const s = p.stats || {};
               const mood = getMoodColor(p.color);
               const title = p.tag || String(p.part1 || '').split('\n').find((l) => l.trim()) || '（无标题）';
               const er = postEngRate(s).toFixed(2);
+              const ar = getPostAutoRating(s);
               const rankCls = idx < 3 ? `top-${idx + 1}` : '';
               return `
                 <div class="an-rank-item">
                   <span class="an-rank-no ${rankCls}">${idx + 1}</span>
                   <div class="an-rank-body">
                     <div class="an-rank-title-row">
-                      <span class="an-rank-title">${escapeHtml(title)}</span>
-                      <span class="mood-tag" style="--mood-color:${mood.hex}"><i></i>${escapeHtml(mood.label)}</span>
-                      ${s.hot ? '<span class="card-hot-badge">⭐ 爆款</span>' : ''}
+                      <div class="an-rank-title-left">
+                        <span class="an-rank-title">${escapeHtml(title)}</span>
+                        <span class="mood-tag" style="--mood-color:${mood.hex}"><i></i>${escapeHtml(mood.label)}</span>
+                      </div>
+                      ${ar ? `<span class="auto-rating-pill r-${ar}">${autoRatingText(ar)}</span>` : ''}
                     </div>
                     <div class="an-rank-stats">
                       <span>曝光 ${formatStatNum(s.views)}</span>
                       <span>赞 ${formatStatNum(s.likes)}</span>
                       <span>转 ${formatStatNum(s.retweets)}</span>
                       <span>藏 ${formatStatNum(s.bookmarks)}</span>
-                      <span class="an-er-pill">ER ${er}%</span>
-                      ${s.url ? `<a class="review-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">原帖 ↗</a>` : ''}
+                      <span class="an-rank-stats-end">
+                        <span class="an-er-pill">ER ${er}%</span>
+                        ${s.url ? `<a class="review-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">原帖 ↗</a>` : ''}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -15152,6 +15690,7 @@ send();
         btn.addEventListener('click', () => {
           analyticsState.range = btn.dataset.anRange;
           document.querySelectorAll('[data-an-range]').forEach((b) => b.classList.toggle('active', b === btn));
+          saveNavState();
           renderAnalytics();
         });
       });
@@ -15160,6 +15699,7 @@ send();
         btn.addEventListener('click', () => {
           analyticsState.metric = btn.dataset.anMetric;
           document.querySelectorAll('[data-an-metric]').forEach((b) => b.classList.toggle('active', b === btn));
+          saveNavState();
           renderAnalytics();
         });
       });
@@ -15168,6 +15708,7 @@ send();
         btn.addEventListener('click', () => {
           analyticsState.sort = btn.dataset.anSort;
           document.querySelectorAll('[data-an-sort]').forEach((b) => b.classList.toggle('active', b === btn));
+          saveNavState();
           renderAnalytics();
         });
       });
@@ -15192,6 +15733,63 @@ send();
       // Kick off one quiet auto-refresh 8 seconds after initial boot (if bound tweets exist)
       setTimeout(() => { autoRefreshBoundTweets(); }, 8000);
 
+      // ---- Persist Active View & Sub-Filters Across Page Refresh ----
+      const NAV_STATE_KEY = 'x_scheduler_nav_state_v1';
+      const VALID_VIEWS = ['queue', 'calendar', 'topics', 'replies', 'analytics'];
+      const VALID_Q_STATUS = ['all', 'today', 'due', 'pending', 'published'];
+      const VALID_T_STATUS = ['all', 'todo', 'drafted', 'discarded'];
+
+      function saveNavState() {
+        try {
+          localStorage.setItem(NAV_STATE_KEY, JSON.stringify({
+            view: state.view,
+            queueStatus: state.filters.status,
+            hotOnly: !!state.filters.hotOnly,
+            topicStatus: state.topicFilters.status,
+            anRange: typeof analyticsState !== 'undefined' ? analyticsState.range : 'all',
+            anMetric: typeof analyticsState !== 'undefined' ? analyticsState.metric : 'views',
+            anSort: typeof analyticsState !== 'undefined' ? analyticsState.sort : 'views'
+          }));
+        } catch (e) {}
+      }
+
+      function restoreNavState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(NAV_STATE_KEY) || 'null');
+          if (!saved || typeof saved !== 'object') return;
+          if (VALID_Q_STATUS.includes(saved.queueStatus)) {
+            state.filters.status = saved.queueStatus;
+            state.filters.hotOnly = !!saved.hotOnly;
+            document.querySelectorAll('.filter-tab[data-status]').forEach((t) => {
+              t.classList.toggle('active', t.dataset.status === saved.queueStatus);
+            });
+          }
+          if (VALID_T_STATUS.includes(saved.topicStatus)) {
+            state.topicFilters.status = saved.topicStatus;
+            document.querySelectorAll('[data-topic-filter]').forEach((t) => {
+              t.classList.toggle('active', t.dataset.topicFilter === saved.topicStatus);
+            });
+          }
+          if (typeof analyticsState !== 'undefined') {
+            if (['all', '7d', '30d', 'hot'].includes(saved.anRange)) {
+              analyticsState.range = saved.anRange;
+              document.querySelectorAll('[data-an-range]').forEach((b) => b.classList.toggle('active', b.dataset.anRange === saved.anRange));
+            }
+            if (['views', 'eng', 'bookmarks'].includes(saved.anMetric)) {
+              analyticsState.metric = saved.anMetric;
+              document.querySelectorAll('[data-an-metric]').forEach((b) => b.classList.toggle('active', b.dataset.anMetric === saved.anMetric));
+            }
+            if (['views', 'er', 'bookmarks'].includes(saved.anSort)) {
+              analyticsState.sort = saved.anSort;
+              document.querySelectorAll('[data-an-sort]').forEach((b) => b.classList.toggle('active', b.dataset.anSort === saved.anSort));
+            }
+          }
+          if (VALID_VIEWS.includes(saved.view) && saved.view !== 'queue') {
+            switchView(saved.view, { silent: true });
+          }
+        } catch (e) {}
+      }
+
       // ---- Boot ----
       loadGeminiConfig();
       loadGistConfig();
@@ -15206,6 +15804,7 @@ send();
       const restoredReplyDraft = restoreReplyDraft();
       getShareCode();
       renderReplies();
+      restoreNavState();
       requestAnimationFrame(() => updateModuleNavIndicator(true));
       updateTrashBadge();
       updateImportRollbackUI();
