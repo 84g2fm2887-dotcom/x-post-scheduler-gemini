@@ -6259,6 +6259,156 @@
       gap: 6px;
     }
 
+
+    /* =====================================================================
+       V6 UPGRADE: Tweet Binding, One-Click Metric Fetch & Batch Refresh
+       ===================================================================== */
+    .published-tools {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .batch-fetch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: linear-gradient(150deg, rgba(235, 244, 255, 0.85) 0%, rgba(219, 234, 255, 0.62) 100%);
+      border: 1px solid var(--brand-border);
+      box-shadow: 0 2px 8px rgba(31, 111, 235, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.18s var(--ease-spring), filter 0.18s ease, box-shadow 0.2s ease, opacity 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .batch-fetch-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .batch-fetch-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: 0 6px 16px rgba(31, 111, 235, 0.18), inset 0 1px 0 #ffffff;
+    }
+
+    .batch-fetch-btn:active:not(:disabled) { transform: scale(0.97); }
+    .batch-fetch-btn.is-empty {
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .batch-fetch-btn.is-loading svg,
+    .card-fetch-btn.is-loading svg,
+    .url-fetch-btn.is-loading svg {
+      animation: replySpin 0.78s linear infinite;
+    }
+
+    .batch-fetch-btn:disabled,
+    .card-fetch-btn:disabled,
+    .url-fetch-btn:disabled {
+      opacity: 0.72;
+      cursor: progress;
+    }
+
+    html.dark .batch-fetch-btn {
+      color: #93c5fd;
+      background: rgba(24, 52, 104, 0.65);
+      border-color: rgba(96, 165, 250, 0.36);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    html.dark .batch-fetch-btn.is-empty {
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .card-fetch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      transition: transform 0.16s var(--ease-spring), filter 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .card-fetch-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+    .card-fetch-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .card-fetch-btn:active:not(:disabled) { transform: scale(0.96); }
+
+    .card-stats-time {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .url-fetch-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .url-fetch-row .input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .url-fetch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1f6feb 0%, #3b82f6 100%);
+      box-shadow: 0 4px 12px rgba(31, 111, 235, 0.28);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.16s var(--ease-spring), filter 0.16s ease;
+    }
+
+    .url-fetch-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .url-fetch-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .url-fetch-btn:active:not(:disabled) { transform: scale(0.97); }
+
+    .stat-fetched-flash {
+      animation: statPopFlash 0.9s var(--ease-out-expo);
+    }
+
+    @keyframes statPopFlash {
+      0% { background: rgba(16, 185, 129, 0.24); border-color: #10b981; }
+      100% { background: var(--surface); border-color: var(--border); }
+    }
+
+    @media (max-width: 640px) {
+      .url-fetch-row {
+        flex-direction: column;
+      }
+      .url-fetch-btn {
+        min-height: 38px;
+        width: 100%;
+      }
+    }
+
     /* Accessibility: respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -6548,6 +6698,10 @@
           </div>
           <div class="published-tools hidden" id="published-tools">
             <button type="button" class="hot-filter-btn" id="btn-hot-only" aria-pressed="false">⭐ 仅看爆款</button>
+            <button type="button" class="batch-fetch-btn" id="btn-batch-fetch-stats" title="自动拉取所有已绑定推文链接的实时曝光、点赞、转发、收藏与回复数据">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span id="batch-fetch-label">批量刷新数据</span>
+            </button>
           </div>
           <div class="reminder-prompt hidden" id="reminder-prompt">
             <span class="rp-text" id="reminder-prompt-text">有排期已到点，开启到点提醒可收到提示音和浏览器通知</span>
@@ -9571,6 +9725,7 @@
             hotBtn.setAttribute('aria-pressed', state.filters.hotOnly ? 'true' : 'false');
             hotBtn.textContent = state.filters.hotOnly ? '⭐ 仅看爆款（已开）' : '⭐ 仅看爆款';
           }
+          if (typeof updateBatchFetchButton === 'function') updateBatchFetchButton();
         }
         if (state.filters.status === 'published' && state.filters.hotOnly) {
           list = list.filter((p) => p.stats && p.stats.hot);
@@ -9724,6 +9879,13 @@
                   ${p.stats.rating ? `<span class="stat-rating rating-${p.stats.rating}">${STAT_RATING_LABELS[p.stats.rating]}</span>` : ''}
                   ${p.stats.hot ? '<span class="card-hot-badge">⭐ 爆款</span>' : ''}
                   ${p.stats.url ? `<a class="review-link" href="${escapeHtml(p.stats.url)}" target="_blank" rel="noopener noreferrer">打开推文 ↗</a>` : ''}
+                  ${p.stats.url && parseXStatusUrl(p.stats.url) ? `
+                    <button type="button" class="card-fetch-btn${fetchingPostIds.has(p.id) ? ' is-loading' : ''}" data-action="fetch-stats" data-id="${escapeHtml(p.id)}" ${fetchingPostIds.has(p.id) ? 'disabled' : ''} title="实时抓取这条推文的曝光、点赞、转发、收藏与回复数据">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                      <span>${fetchingPostIds.has(p.id) ? '抓取中…' : '刷新数据'}</span>
+                    </button>
+                  ` : ''}
+                  ${p.stats.fetchedAt ? `<span class="card-stats-time">${formatRelativeSyncTime(p.stats.fetchedAt)}</span>` : ''}
                 </div>
               ` : ''}
 
@@ -9740,7 +9902,7 @@
                   <button type="button" class="btn-card" data-action="copy-open" data-id="${escapeHtml(p.id)}" title="${p.format === 'thread' ? '复制 1/2 并打开已预填的 X 写帖页，2/2 在首帖发完后回复粘贴' : '复制正文并打开已预填的 X 写帖页'}">复制并开写帖页</button>
                 </div>
                 <div class="meta-group">
-                  ${isPub ? `<button type="button" class="btn-card" data-action="stats" data-id="${escapeHtml(p.id)}">${hasPostStats(p.stats) ? '改效果' : '记录效果'}</button>` : ''}
+                  ${isPub ? `<button type="button" class="btn-card" data-action="stats" data-id="${escapeHtml(p.id)}">${p.stats && p.stats.url ? '推文/效果' : (hasPostStats(p.stats) ? '绑定/改效果' : '绑定推文')}</button>` : ''}
                   <button type="button" class="btn-card publish${nextTarget === 'publish' ? ' is-next' : ''}" data-action="toggle-status" data-id="${escapeHtml(p.id)}">${isPub ? '撤回待发' : '标记已发'}</button>
                   <button type="button" class="btn-card" data-action="edit" data-id="${escapeHtml(p.id)}">编辑</button>
                   <button type="button" class="btn-card danger" data-action="delete" data-id="${escapeHtml(p.id)}">删除</button>
@@ -9759,17 +9921,30 @@
                     </button>
                     ${revOpen ? `
                       <div class="review-panel" data-review-id="${escapeHtml(p.id)}">
-                        <label class="review-field review-field-full"><span>推文链接</span>
-                          <input type="url" class="input" data-review="url" placeholder="https://x.com/..." value="${escapeHtml(s.url || '')}" />
-                        </label>
+                        <div class="review-field review-field-full">
+                          <span>绑定推文链接（支持 x.com / twitter.com）</span>
+                          <div class="url-fetch-row">
+                            <input type="url" class="input" data-review="url" placeholder="粘贴已发推文链接，如 https://x.com/xxx/status/..." value="${escapeHtml(s.url || '')}" />
+                            <button type="button" class="url-fetch-btn${fetchingPostIds.has(p.id) ? ' is-loading' : ''}" data-action="review-fetch" data-id="${escapeHtml(p.id)}" ${fetchingPostIds.has(p.id) ? 'disabled' : ''}>
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                              <span>${fetchingPostIds.has(p.id) ? '抓取中…' : '抓取数据'}</span>
+                            </button>
+                          </div>
+                        </div>
                         <label class="review-field"><span>曝光量</span>
                           <input type="number" class="input" data-review="views" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.views)}" />
+                        </label>
+                        <label class="review-field"><span>点赞数</span>
+                          <input type="number" class="input" data-review="likes" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.likes)}" />
                         </label>
                         <label class="review-field"><span>转发数</span>
                           <input type="number" class="input" data-review="retweets" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.retweets)}" />
                         </label>
                         <label class="review-field"><span>收藏数</span>
                           <input type="number" class="input" data-review="bookmarks" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.bookmarks)}" />
+                        </label>
+                        <label class="review-field"><span>回复数</span>
+                          <input type="number" class="input" data-review="replies" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.replies)}" />
                         </label>
                         <div class="review-foot">
                           <button type="button" class="review-hot-btn${s.hot ? ' is-hot' : ''}" data-action="review-hot" data-id="${escapeHtml(p.id)}" aria-pressed="${s.hot ? 'true' : 'false'}">${s.hot ? '⭐ 爆款（已标记）' : '☆ 标记爆款'}</button>
@@ -9848,15 +10023,19 @@
         const url = urlRaw ? normalizeSafeUrl(urlRaw) : '';
         if (urlRaw && !url) return { ok: false, msg: '推文链接格式不正确，请填 https://x.com/... 开头的完整链接' };
         const hot = opts && typeof opts.toggleHot === 'boolean' ? opts.toggleHot : !!prev.hot;
+        const parsedUrl = parseXStatusUrl(url);
+        const cleanUrl = parsedUrl ? parsedUrl.canonicalUrl : url;
         const next = {
           views: readNum('views'),
-          likes: Math.max(0, Math.floor(Number(prev.likes) || 0)),
+          likes: panel && panel.querySelector('[data-review="likes"]') ? readNum('likes') : Math.max(0, Math.floor(Number(prev.likes) || 0)),
           retweets: readNum('retweets'),
-          replies: Math.max(0, Math.floor(Number(prev.replies) || 0)),
+          replies: panel && panel.querySelector('[data-review="replies"]') ? readNum('replies') : Math.max(0, Math.floor(Number(prev.replies) || 0)),
           bookmarks: readNum('bookmarks'),
-          url,
+          url: cleanUrl,
+          tweetId: parsedUrl ? parsedUrl.tweetId : (prev.tweetId || ''),
           hot,
           rating: Math.max(0, Math.min(3, Math.floor(Number(prev.rating) || 0))),
+          fetchedAt: prev.fetchedAt || 0,
           updatedAt: Date.now()
         };
         if (!next.views && !next.likes && !next.retweets && !next.replies && !next.bookmarks && !next.rating && !next.hot && !next.url) {
@@ -9880,6 +10059,30 @@
           if (state.expandedReviews.has(rid)) state.expandedReviews.delete(rid);
           else state.expandedReviews.add(rid);
           renderQueue();
+          return;
+        }
+        if (action === 'review-fetch') {
+          const rid = btn.dataset.id;
+          const rpost = state.posts.find((p) => p.id === rid);
+          if (!rpost) return;
+          const panel = btn.closest('.review-panel');
+          const urlInput = panel ? panel.querySelector('[data-review="url"]') : null;
+          let rawUrl = urlInput ? String(urlInput.value || '').trim() : '';
+          if (!rawUrl) rawUrl = await tryReadXUrlFromClipboard();
+          if (!rawUrl) {
+            showToast('请先粘贴已发布的 X 推文链接', 'warn', 2400);
+            urlInput?.focus();
+            return;
+          }
+          if (urlInput && !urlInput.value.trim()) urlInput.value = rawUrl;
+          await fetchAndSavePostMetrics(rpost, rawUrl, { silent: false });
+          return;
+        }
+        if (action === 'fetch-stats') {
+          const fid = btn.dataset.id;
+          const fpost = state.posts.find((p) => p.id === fid);
+          if (!fpost || !fpost.stats || !fpost.stats.url) return;
+          await fetchAndSavePostMetrics(fpost, fpost.stats.url, { silent: false });
           return;
         }
         if (action === 'review-save' || action === 'review-hot') {
@@ -9992,7 +10195,16 @@
         statsModalHot = !!s.hot;
         const html = `
           <div class="stat-form">
-            <label class="stat-field stat-field-full"><span>推文链接（可选）</span><input type="url" id="stat-url" class="input" placeholder="https://x.com/..." value="${escapeHtml(s.url || '')}" /></label>
+            <div class="stat-field stat-field-full">
+              <span>绑定推文链接（填完点右侧按钮自动读取实时数据）</span>
+              <div class="url-fetch-row">
+                <input type="url" id="stat-url" class="input" placeholder="https://x.com/用户名/status/..." value="${escapeHtml(s.url || '')}" />
+                <button type="button" class="url-fetch-btn" id="btn-stat-fetch">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                  <span>抓取数据</span>
+                </button>
+              </div>
+            </div>
             <label class="stat-field"><span>曝光量（浏览量）</span><input type="number" id="stat-views" class="input" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.views)}" /></label>
             <label class="stat-field"><span>点赞</span><input type="number" id="stat-likes" class="input" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.likes)}" /></label>
             <label class="stat-field"><span>转发</span><input type="number" id="stat-retweets" class="input" min="0" step="1" inputmode="numeric" placeholder="0" value="${val(s.retweets)}" /></label>
@@ -10030,15 +10242,19 @@
                   showToast('推文链接格式不正确，请填 https://x.com/... 开头的完整链接', 'warn');
                   return;
                 }
+                const parsedUrl = parseXStatusUrl(url);
+                const cleanUrl = parsedUrl ? parsedUrl.canonicalUrl : url;
                 const next = {
                   views: readNum('stat-views'),
                   likes: readNum('stat-likes'),
                   retweets: readNum('stat-retweets'),
                   replies: readNum('stat-replies'),
                   bookmarks: readNum('stat-bookmarks'),
-                  url,
+                  url: cleanUrl,
+                  tweetId: parsedUrl ? parsedUrl.tweetId : ((post.stats && post.stats.tweetId) || ''),
                   hot: !!statsModalHot,
                   rating: Math.max(0, Math.min(3, statsModalRating || 0)),
+                  fetchedAt: statsModalFetchedAt || (post.stats && post.stats.fetchedAt) || 0,
                   updatedAt: Date.now()
                 };
                 if (!next.views && !next.likes && !next.retweets && !next.replies && !next.bookmarks && !next.rating && !next.hot && !next.url) {
@@ -10061,12 +10277,65 @@
             document.querySelectorAll('#modal-desc [data-stat-rating]').forEach((x) => x.classList.toggle('active', x === b));
           });
         });
+        statsModalFetchedAt = 0;
         const hotBtn = $('stat-hot-btn');
         if (hotBtn) {
           hotBtn.addEventListener('click', () => {
             statsModalHot = !statsModalHot;
             hotBtn.classList.toggle('is-hot', statsModalHot);
             hotBtn.textContent = statsModalHot ? '⭐ 爆款（已标记）' : '☆ 标记爆款';
+          });
+        }
+        const fetchBtn = $('btn-stat-fetch');
+        if (fetchBtn) {
+          fetchBtn.addEventListener('click', async () => {
+            const urlEl = $('stat-url');
+            let rawUrl = String((urlEl && urlEl.value) || '').trim();
+            if (!rawUrl) {
+              rawUrl = await tryReadXUrlFromClipboard();
+              if (rawUrl && urlEl) urlEl.value = rawUrl;
+            }
+            if (!rawUrl) {
+              showToast('请先粘贴已发布的 X 推文链接', 'warn', 2400);
+              urlEl?.focus();
+              return;
+            }
+            const parsed = parseXStatusUrl(rawUrl);
+            if (!parsed) {
+              showToast('无法识别推文链接，请粘贴含 /status/数字 的 X 链接', 'warn', 2800);
+              urlEl?.focus();
+              return;
+            }
+            const labelSpan = fetchBtn.querySelector('span');
+            fetchBtn.disabled = true;
+            fetchBtn.classList.add('is-loading');
+            if (labelSpan) labelSpan.textContent = '抓取中…';
+            try {
+              const res = await fetchTweetMetricsFromUrl(rawUrl);
+              if (urlEl) urlEl.value = res.canonicalUrl;
+              const applyField = (id, val) => {
+                if (typeof val !== 'number' || !Number.isFinite(val)) return;
+                const el = $(id);
+                if (!el) return;
+                el.value = String(val);
+                el.classList.remove('stat-fetched-flash');
+                void el.offsetWidth;
+                el.classList.add('stat-fetched-flash');
+              };
+              applyField('stat-views', res.views);
+              applyField('stat-likes', res.likes);
+              applyField('stat-retweets', res.retweets);
+              applyField('stat-bookmarks', res.bookmarks);
+              applyField('stat-replies', res.replies);
+              statsModalFetchedAt = Date.now();
+              showToast(`已抓取数据（曝光 ${formatStatNum(res.views || 0)} · 赞 ${formatStatNum(res.likes || 0)}），点「保存」即可写入`, 'success', 3200);
+            } catch (err) {
+              showToast('抓取失败：' + (err.message || '请检查链接是否为公开推文'), 'warn', 3400);
+            } finally {
+              fetchBtn.disabled = false;
+              fetchBtn.classList.remove('is-loading');
+              if (labelSpan) labelSpan.textContent = '抓取数据';
+            }
           });
         }
       }
@@ -13349,6 +13618,250 @@ send();
       }
 
       $('sync-status')?.addEventListener('click', openGistSyncModal);
+
+      // ---- Bind Tweet URL & Live Metrics Fetcher (FxTwitter / VxTwitter) ----
+      const fetchingPostIds = new Set();
+      let batchFetchBusy = false;
+      let statsModalFetchedAt = 0;
+
+      function parseXStatusUrl(input) {
+        const raw = String(input || '').trim();
+        if (!raw) return null;
+        if (/^\d{14,22}$/.test(raw)) {
+          return {
+            screenName: 'i',
+            tweetId: raw,
+            canonicalUrl: `https://x.com/i/status/${raw}`
+          };
+        }
+        const m = raw.match(/(?:https?:\/\/)?(?:(?:www|mobile|m)\.)?(?:x\.com|twitter\.com|fxtwitter\.com|fixupx\.com|vxtwitter\.com|fixvx\.com)\/([A-Za-z0-9_]{1,30})(?:\/web)?\/status(?:es)?\/(\d{10,25})/i);
+        if (m) {
+          const screenName = m[1] || 'i';
+          const tweetId = m[2];
+          return {
+            screenName,
+            tweetId,
+            canonicalUrl: `https://x.com/${screenName}/status/${tweetId}`
+          };
+        }
+        const m2 = raw.match(/(?:https?:\/\/)?(?:(?:www|mobile|m)\.)?(?:x\.com|twitter\.com|fxtwitter\.com|fixupx\.com|vxtwitter\.com|fixvx\.com)\/i\/(?:web\/)?status(?:es)?\/(\d{10,25})/i);
+        if (m2) {
+          return {
+            screenName: 'i',
+            tweetId: m2[1],
+            canonicalUrl: `https://x.com/i/status/${m2[1]}`
+          };
+        }
+        return null;
+      }
+
+      async function tryReadXUrlFromClipboard() {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.readText) return '';
+          const txt = (await navigator.clipboard.readText()).trim();
+          const parsed = parseXStatusUrl(txt);
+          return parsed ? parsed.canonicalUrl : '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function formatRelativeSyncTime(ts) {
+        const n = Number(ts) || 0;
+        if (!n) return '';
+        const diffSec = Math.max(0, Math.floor((Date.now() - n) / 1000));
+        if (diffSec < 60) return '刚刚更新';
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `${diffMin}分钟前更新`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `${diffHr}小时前更新`;
+        return `${Math.floor(diffHr / 24)}天前更新`;
+      }
+
+      function safeMetricInt(v) {
+        if (v === null || v === undefined || v === '') return undefined;
+        const n = Math.floor(Number(v));
+        if (!Number.isFinite(n) || n < 0) return undefined;
+        return Math.min(999999999, n);
+      }
+
+      function extractMetricsFromPayload(data, tweetId) {
+        if (!data || typeof data !== 'object') return null;
+        let t = null;
+        if (data.tweet && typeof data.tweet === 'object') {
+          t = data.tweet;
+        } else if (data.status && typeof data.status === 'object') {
+          t = data.status;
+        } else if (Array.isArray(data.thread) && data.thread.length) {
+          t = data.thread.find((item) => String(item && item.id) === String(tweetId)) || data.thread[0];
+        } else if (typeof data.likes === 'number' || typeof data.retweets === 'number' || typeof data.tweetID === 'string') {
+          t = data;
+        }
+        if (!t || typeof t !== 'object') return null;
+
+        const views = safeMetricInt(t.views !== undefined ? t.views : (t.view_count !== undefined ? t.view_count : t.impressions));
+        const likes = safeMetricInt(t.likes !== undefined ? t.likes : t.favorite_count);
+        const retweets = safeMetricInt(t.retweets !== undefined ? t.retweets : (t.reposts !== undefined ? t.reposts : t.retweet_count));
+        const replies = safeMetricInt(t.replies !== undefined ? t.replies : t.reply_count);
+        const bookmarks = safeMetricInt(t.bookmarks !== undefined ? t.bookmarks : t.bookmark_count);
+        const authorScreen = (t.author && (t.author.screen_name || t.author.username)) || t.user_screen_name || '';
+
+        if (views === undefined && likes === undefined && retweets === undefined && replies === undefined && bookmarks === undefined) {
+          return null;
+        }
+        return { views, likes, retweets, replies, bookmarks, authorScreen };
+      }
+
+      async function fetchTweetMetricsFromUrl(rawUrl) {
+        const parsed = parseXStatusUrl(rawUrl);
+        if (!parsed) throw new Error('无效的 X 推文链接');
+
+        const { screenName, tweetId } = parsed;
+        const endpoints = [
+          `https://api.fxtwitter.com/${encodeURIComponent(screenName)}/status/${tweetId}`,
+          `https://api.fxtwitter.com/2/thread/${tweetId}`,
+          `https://api.vxtwitter.com/${encodeURIComponent(screenName)}/status/${tweetId}`
+        ];
+
+        let lastErr = null;
+        for (let i = 0; i < endpoints.length; i++) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 12000);
+          try {
+            const res = await fetch(endpoints[i], {
+              method: 'GET',
+              headers: { 'Accept': 'application/json' },
+              signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            if (res.status === 404) {
+              lastErr = new Error('推文不存在或账号为私密');
+              continue;
+            }
+            if (res.status === 429) {
+              lastErr = new Error('请求过于频繁，请稍后再试');
+              continue;
+            }
+            if (!res.ok) {
+              lastErr = new Error('接口暂不可用（HTTP ' + res.status + '）');
+              continue;
+            }
+            const data = await res.json();
+            const metrics = extractMetricsFromPayload(data, tweetId);
+            if (!metrics) {
+              lastErr = new Error('未返回有效推文指标');
+              continue;
+            }
+            const finalUser = metrics.authorScreen || screenName;
+            return {
+              tweetId,
+              canonicalUrl: `https://x.com/${finalUser}/status/${tweetId}`,
+              views: metrics.views,
+              likes: metrics.likes,
+              retweets: metrics.retweets,
+              replies: metrics.replies,
+              bookmarks: metrics.bookmarks
+            };
+          } catch (e) {
+            clearTimeout(timer);
+            lastErr = e && e.name === 'AbortError'
+              ? new Error('请求超时，请检查网络')
+              : new Error('网络或跨域受限，请稍后重试');
+          }
+        }
+        throw lastErr || new Error('无法读取该推文数据');
+      }
+
+      async function fetchAndSavePostMetrics(post, rawUrl, opts) {
+        if (!post || fetchingPostIds.has(post.id)) return { ok: false, skipped: true };
+        const parsed = parseXStatusUrl(rawUrl);
+        if (!parsed) {
+          if (!opts || !opts.silent) showToast('推文链接格式不正确，请粘贴含 /status/数字 的链接', 'warn', 2600);
+          return { ok: false, error: '无效链接' };
+        }
+        fetchingPostIds.add(post.id);
+        renderQueue();
+        try {
+          const metrics = await fetchTweetMetricsFromUrl(rawUrl);
+          const prev = post.stats || {};
+          post.stats = {
+            views: metrics.views !== undefined ? metrics.views : (Number(prev.views) || 0),
+            likes: metrics.likes !== undefined ? metrics.likes : (Number(prev.likes) || 0),
+            retweets: metrics.retweets !== undefined ? metrics.retweets : (Number(prev.retweets) || 0),
+            replies: metrics.replies !== undefined ? metrics.replies : (Number(prev.replies) || 0),
+            bookmarks: metrics.bookmarks !== undefined ? metrics.bookmarks : (Number(prev.bookmarks) || 0),
+            url: metrics.canonicalUrl,
+            tweetId: metrics.tweetId,
+            hot: !!prev.hot,
+            rating: Math.max(0, Math.min(3, Math.floor(Number(prev.rating) || 0))),
+            fetchedAt: Date.now(),
+            updatedAt: Date.now()
+          };
+          savePosts();
+          renderDailyTimeSuggestions();
+          if (!opts || !opts.silent) {
+            showToast(`已更新数据：曝光 ${formatStatNum(post.stats.views)} · 赞 ${formatStatNum(post.stats.likes)} · 转 ${formatStatNum(post.stats.retweets)}`, 'success', 2800);
+          }
+          return { ok: true };
+        } catch (err) {
+          if (!opts || !opts.silent) {
+            showToast('抓取失败：' + (err.message || '请确认该推文为公开状态'), 'warn', 3200);
+          }
+          return { ok: false, error: err.message || '抓取失败' };
+        } finally {
+          fetchingPostIds.delete(post.id);
+          renderQueue();
+        }
+      }
+
+      function getBoundPublishedPosts() {
+        return state.posts.filter((p) => p.status === 'published' && p.stats && p.stats.url && parseXStatusUrl(p.stats.url));
+      }
+
+      function updateBatchFetchButton() {
+        const btn = $('btn-batch-fetch-stats');
+        const label = $('batch-fetch-label');
+        if (!btn || !label) return;
+        if (batchFetchBusy) return;
+        const bound = getBoundPublishedPosts();
+        btn.classList.toggle('is-empty', bound.length === 0);
+        btn.classList.remove('is-loading');
+        btn.disabled = false;
+        label.textContent = bound.length > 0 ? `批量刷新已绑推文 (${bound.length})` : '批量刷新数据 (0)';
+      }
+
+      $('btn-batch-fetch-stats')?.addEventListener('click', async () => {
+        if (batchFetchBusy) return;
+        const bound = getBoundPublishedPosts();
+        if (!bound.length) {
+          showToast('还没有已绑定推文链接的已发帖子，点卡片「绑定推文」填入链接即可', 'warn', 3200);
+          return;
+        }
+        batchFetchBusy = true;
+        const btn = $('btn-batch-fetch-stats');
+        const label = $('batch-fetch-label');
+        if (btn) { btn.disabled = true; btn.classList.add('is-loading'); btn.classList.remove('is-empty'); }
+
+        let okCount = 0;
+        let failCount = 0;
+        for (let i = 0; i < bound.length; i++) {
+          if (label) label.textContent = `刷新中 ${i + 1}/${bound.length}…`;
+          const res = await fetchAndSavePostMetrics(bound[i], bound[i].stats.url, { silent: true });
+          if (res.ok) okCount += 1;
+          else failCount += 1;
+          if (i + 1 < bound.length) {
+            await new Promise((r) => setTimeout(r, 350));
+          }
+        }
+
+        batchFetchBusy = false;
+        updateBatchFetchButton();
+        if (failCount === 0) {
+          showToast(`批量刷新完成：全部 ${okCount} 条推文数据已更新`, 'success', 3000);
+        } else {
+          showToast(`批量刷新完成：成功 ${okCount} 条，失败 ${failCount} 条`, okCount > 0 ? 'default' : 'warn', 3400);
+        }
+      });
 
       // ---- Boot ----
       loadGistConfig();
