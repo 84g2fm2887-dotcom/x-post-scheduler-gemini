@@ -9029,6 +9029,129 @@
         display: none;
       }
     }
+
+    /* V17: Post-Publish X-Link Binding Modal */
+    .postpub-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .postpub-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #065f46;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    html.dark .postpub-banner {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.40);
+      color: #a7f3d0;
+    }
+
+    .postpub-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.50);
+      font-size: 12px;
+    }
+
+    html.dark .postpub-meta {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .postpub-meta-title {
+      font-weight: 700;
+      color: var(--text);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .postpub-recopy {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(59, 130, 246, 0.36);
+      background: rgba(59, 130, 246, 0.10);
+      color: var(--brand);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .postpub-recopy:hover {
+      background: rgba(59, 130, 246, 0.20);
+    }
+
+    .postpub-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .postpub-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .postpub-input-wrap .input {
+      font-size: 13.5px;
+      padding: 11px 12px;
+    }
+
+    .postpub-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .postpub-actions .btn-primary {
+      flex: 1 1 170px;
+      min-height: 40px;
+    }
+
+    .postpub-actions .btn-secondary {
+      flex: 0 1 auto;
+      min-height: 40px;
+    }
+
+    .postpub-status {
+      font-size: 11.5px;
+      min-height: 17px;
+      color: var(--text-muted);
+    }
+
+    .postpub-status.is-ok {
+      color: #059669;
+      font-weight: 700;
+    }
+
+    .postpub-status.is-err {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    html.dark .postpub-status.is-ok { color: #6ee7b7; }
+    html.dark .postpub-status.is-err { color: #fca5a5; }
   </style>
 </head>
 <body>
@@ -11242,7 +11365,7 @@ https://x.com/yyy/status/..."></textarea>
         setTimeout(dismiss, duration);
       }
 
-      function openModal({ title, desc, html, wide, actions }) {
+      function openModal({ title, desc, html, wide, actions, preventBackdropClose }) {
         $('modal-title').textContent = title;
         const descEl = $('modal-desc');
         if (html !== undefined && html !== null) {
@@ -11267,15 +11390,17 @@ https://x.com/yyy/status/..."></textarea>
           });
           wrap.appendChild(btn);
         });
+        $('modal-backdrop').dataset.lockBackdrop = preventBackdropClose ? '1' : '';
         $('modal-backdrop').classList.add('open');
       }
 
       function closeModal() {
+        delete $('modal-backdrop').dataset.lockBackdrop;
         $('modal-backdrop').classList.remove('open');
       }
 
       $('modal-backdrop').addEventListener('click', (e) => {
-        if (e.target === $('modal-backdrop')) closeModal();
+        if (e.target === $('modal-backdrop') && !$('modal-backdrop').dataset.lockBackdrop) closeModal();
       });
 
       // ---- Clipboard copy with fallback ----
@@ -12988,21 +13113,7 @@ https://x.com/yyy/status/..."></textarea>
               renderDailyTimeSuggestions();
               if (typeof renderCalendar === 'function' && state.view === 'calendar') renderCalendar();
               if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
-              showToast('已复制 2/2，并自动标记已发布 ✓', 'success', 4500, {
-                label: '撤回待发',
-                onClick: () => {
-                  const target = state.posts.find((item) => item.id === id);
-                  if (!target || target.status !== 'published') return;
-                  target.status = 'pending';
-                  state.notifiedIds.delete(target.id);
-                  savePosts();
-                  renderQueue();
-                  renderDailyTimeSuggestions();
-                  if (typeof renderCalendar === 'function' && state.view === 'calendar') renderCalendar();
-                  if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
-                  showToast('已撤回至待发队列', 'default', 2200);
-                }
-              });
+              openPostPublishBindModal(post);
             } else {
               const partNo = action === 'copy-1' ? '1' : '2';
               state.dueCopied.add(`${id}:${partNo}`);
@@ -19327,6 +19438,221 @@ ${topic.snippet}` : ''
 
       loadRadarStorage();
       renderRadarUI();
+
+      // ---- V17: Post-Publish X-Link Binding Window (stays open until pasted) ----
+      const PENDING_BIND_KEY = 'x_scheduler_pending_bind_v1';
+
+      function setPendingBindPostId(id) {
+        try {
+          if (id) sessionStorage.setItem(PENDING_BIND_KEY, String(id));
+          else sessionStorage.removeItem(PENDING_BIND_KEY);
+        } catch (e) {}
+      }
+
+      function getPendingBindPostId() {
+        try { return sessionStorage.getItem(PENDING_BIND_KEY) || ''; } catch (e) { return ''; }
+      }
+
+      function openPostPublishBindModal(post) {
+        if (!post) return;
+        setPendingBindPostId(post.id);
+
+        const title = post.tag || String(post.part1 || '').split('\n').find((l) => l.trim()) || '（无标题）';
+        const c = getCSTParts(new Date(post.scheduledAt || Date.now()));
+        const timeStr = `${pad(c.hh)}:${pad(c.mm)}`;
+        const existingUrl = (post.stats && post.stats.url) || '';
+
+        const modalHtml = `
+          <div class="postpub-wrap">
+            <div class="postpub-banner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>2/2 已复制到剪贴板并标记为「已发布」</span>
+            </div>
+
+            <div class="postpub-meta">
+              <span class="postpub-meta-title" title="${escapeHtml(title)}">${timeStr} · ${escapeHtml(title)}</span>
+              <button type="button" class="postpub-recopy" id="btn-postpub-recopy">重复制 2/2</button>
+            </div>
+
+            <div class="postpub-input-wrap">
+              <label class="postpub-label" for="postpub-url-input">去 X 发完 2/2 后，把推文链接粘贴到下面（粘贴即自动绑定并关闭）：</label>
+              <input type="url" id="postpub-url-input" class="input" autocomplete="off" spellcheck="false" placeholder="https://x.com/用户名/status/..." value="${escapeHtml(existingUrl)}" />
+              <div class="postpub-status" id="postpub-status">窗口会保持打开，等你从 X 复制链接回来粘贴</div>
+            </div>
+
+            <div class="postpub-actions">
+              <button type="button" class="btn-primary" id="btn-postpub-paste">一键粘贴剪贴板并绑定</button>
+              <button type="button" class="btn-secondary" id="btn-postpub-save">绑定并关闭</button>
+            </div>
+          </div>
+        `;
+
+        openModal({
+          title: '绑定刚发布的 X 推文链接',
+          html: modalHtml,
+          preventBackdropClose: true,
+          actions: [
+            {
+              label: '撤回待发',
+              className: 'btn-secondary',
+              onClick: () => {
+                setPendingBindPostId('');
+                const target = state.posts.find((item) => item.id === post.id);
+                if (target && target.status === 'published') {
+                  target.status = 'pending';
+                  state.notifiedIds.delete(target.id);
+                  savePosts();
+                  renderQueue();
+                  renderDailyTimeSuggestions();
+                  if (typeof renderCalendar === 'function' && state.view === 'calendar') renderCalendar();
+                  if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
+                  showToast('已撤回至待发队列', 'default', 2200);
+                }
+              }
+            },
+            {
+              label: '暂不绑定',
+              className: 'btn-secondary',
+              onClick: () => {
+                setPendingBindPostId('');
+                showToast('已保持「已发布」，稍后可在已发列表中绑定推文', 'default', 2400);
+              }
+            }
+          ]
+        });
+
+        setTimeout(() => {
+          const inputEl = $('postpub-url-input');
+          const statusEl = $('postpub-status');
+          let boundDone = false;
+
+          const setStatus = (msg, cls) => {
+            if (!statusEl) return;
+            statusEl.textContent = msg;
+            statusEl.className = 'postpub-status' + (cls ? ' ' + cls : '');
+          };
+
+          const commitBindAndClose = (rawVal) => {
+            if (boundDone) return false;
+            const trimmed = String(rawVal || '').trim();
+            const parsed = parseXStatusUrl(trimmed);
+            if (!parsed) {
+              setStatus('未识别到有效的 X 推文链接，请粘贴含 /status/数字 的链接', 'is-err');
+              inputEl?.focus();
+              return false;
+            }
+            boundDone = true;
+            setPendingBindPostId('');
+            if (inputEl) inputEl.value = parsed.canonicalUrl;
+            setStatus('✓ 链接已识别，正在绑定并关闭…', 'is-ok');
+
+            const target = state.posts.find((item) => item.id === post.id);
+            if (target) {
+              const prev = target.stats || {};
+              target.stats = {
+                views: Math.max(0, Math.floor(Number(prev.views) || 0)),
+                likes: Math.max(0, Math.floor(Number(prev.likes) || 0)),
+                retweets: Math.max(0, Math.floor(Number(prev.retweets) || 0)),
+                replies: Math.max(0, Math.floor(Number(prev.replies) || 0)),
+                bookmarks: Math.max(0, Math.floor(Number(prev.bookmarks) || 0)),
+                url: parsed.canonicalUrl,
+                hot: !!prev.hot,
+                rating: computeAutoRating(prev.views),
+                fetchedAt: prev.fetchedAt || 0,
+                updatedAt: Date.now()
+              };
+              savePosts();
+              renderQueue();
+              renderDailyTimeSuggestions();
+              if (typeof renderCalendar === 'function' && state.view === 'calendar') renderCalendar();
+              if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
+              // Silently fetch live stats in background right after binding
+              if (typeof fetchAndSavePostMetrics === 'function') {
+                fetchAndSavePostMetrics(target, parsed.canonicalUrl, { silent: true }).catch(() => {});
+              }
+            }
+
+            setTimeout(() => {
+              closeModal();
+              showToast('✓ 已绑定推文链接，后台每分钟自动更新数据', 'success', 2800);
+            }, 200);
+            return true;
+          };
+
+          inputEl?.focus({ preventScroll: true });
+
+          // Auto-bind & close immediately when user pastes a valid X status URL
+          inputEl?.addEventListener('paste', (e) => {
+            const pasted = (e.clipboardData && e.clipboardData.getData('text')) || '';
+            if (parseXStatusUrl(pasted)) {
+              e.preventDefault();
+              commitBindAndClose(pasted);
+            }
+          });
+
+          inputEl?.addEventListener('input', () => {
+            const val = inputEl.value.trim();
+            if (parseXStatusUrl(val)) {
+              commitBindAndClose(val);
+            }
+          });
+
+          inputEl?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              commitBindAndClose(inputEl.value);
+            }
+          });
+
+          $('btn-postpub-save')?.addEventListener('click', () => {
+            commitBindAndClose(inputEl ? inputEl.value : '');
+          });
+
+          $('btn-postpub-paste')?.addEventListener('click', async () => {
+            if (inputEl && parseXStatusUrl(inputEl.value)) {
+              commitBindAndClose(inputEl.value);
+              return;
+            }
+            if (!navigator.clipboard || !navigator.clipboard.readText) {
+              setStatus('当前浏览器不支持一键读取剪贴板，请直接长按上方输入框粘贴', 'is-err');
+              inputEl?.focus();
+              return;
+            }
+            try {
+              const clip = await navigator.clipboard.readText();
+              if (!clip || !clip.trim()) {
+                setStatus('剪贴板为空，请先去 X 复制刚发布的推文链接', 'is-err');
+                return;
+              }
+              if (parseXStatusUrl(clip)) {
+                commitBindAndClose(clip);
+              } else {
+                setStatus('剪贴板里目前不是 X 推文链接（可能还是 2/2 正文），发完帖复制链接后再点我', 'is-err');
+              }
+            } catch (err) {
+              setStatus('读取剪贴板未授权，请直接点上方输入框手动粘贴（粘贴后会自动绑定并关闭）', 'is-err');
+              inputEl?.focus();
+            }
+          });
+
+          $('btn-postpub-recopy')?.addEventListener('click', async () => {
+            const ok = await copyText(post.part2 || '');
+            setStatus(ok ? '已重新复制 2/2 正文到剪贴板' : '复制失败，请手动复制', ok ? 'is-ok' : 'is-err');
+          });
+        }, 0);
+      }
+
+      // Restore pending bind window if mobile tab reloaded while user was in X app
+      setTimeout(() => {
+        const pendingId = getPendingBindPostId();
+        if (!pendingId) return;
+        const p = state.posts.find((item) => item.id === pendingId && item.status === 'published');
+        if (p && !(p.stats && p.stats.url)) {
+          openPostPublishBindModal(p);
+        } else {
+          setPendingBindPostId('');
+        }
+      }, 320);
 
       // PWA: 注册透传型 Service Worker（不缓存页面，仅用于支持「添加到主屏幕」）
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
