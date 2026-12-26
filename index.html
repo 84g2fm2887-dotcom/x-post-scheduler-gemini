@@ -3891,6 +3891,8 @@
       line-height: 1.65;
       color: var(--text-secondary);
       word-break: break-word;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .reply-translation-tag {
@@ -16597,9 +16599,9 @@ send();
               '这个问题问得好，{kw}很多人都会踩坑。'
             ],
             ask: [
-              '我也有同样的疑问，{kw}你最后是怎么选的？',
-              '你更在意哪一点？{kw}还是别的方面？',
-              '蹲答案，{kw}这事我也很想知道大家的看法。'
+              '关于{kw}，你最后是怎么选的？',
+              '关于{kw}，我现在也在纠结同样的事…',
+              '关于{kw}，大家会怎么选呢？'
             ],
             add: [
               '我的经验是：{kw}先别急，列清楚最在意的两点再决定。',
@@ -17066,9 +17068,10 @@ send();
           let a = it && validAngles.includes(it.angle) ? it.angle : '';
           if (angle !== 'auto') a = angle;
           else if (!a) a = REPLY_AUTO_ORDER[Math.min(i, REPLY_AUTO_ORDER.length - 1)];
+          const rawZh = (it && typeof it === 'object') ? (it.zh || it.translation || it.cn || it.chinese || it.zh_cn || it.zhCN || '') : '';
           let zh = '';
-          if (it && typeof it.zh === 'string') {
-            zh = stripReplyOuterQuotes(it.zh.replace(/\s+/g, ' ')).slice(0, 300);
+          if (typeof rawZh === 'string') {
+            zh = stripReplyOuterQuotes(rawZh.replace(/\s+/g, ' ')).slice(0, 300);
           }
           seen.add(text);
           out.push({ angle: a, text, zh });
@@ -17202,6 +17205,36 @@ send();
         return out;
       }
 
+      const REPLY_JA_KW_ZH = {
+        'ラーメン': '拉面', 'グルメ': '美食', 'カフェ': '咖啡馆', 'コーヒー': '咖啡',
+        'スイーツ': '甜品', 'パン': '面包', '寿司': '寿司', '焼肉': '烤肉',
+        '居酒屋': '居酒屋', 'ディナー': '晚餐', 'ランチ': '午餐', '朝ごはん': '早餐',
+        '旅行': '旅行', '温泉': '温泉', 'キャンプ': '露营', '出張': '出差',
+        'ホテル': '酒店', '散歩': '散步', '花見': '赏花', '桜': '樱花', '夕焼け': '晚霞',
+        '猫': '猫咪', '犬': '狗狗', 'ねこ': '小猫', 'いぬ': '小狗', 'ペット': '宠物', '柴犬': '柴犬',
+        '仕事': '工作', '会社': '公司', '残業': '加班', '出勤': '上班', '退勤': '下班',
+        '転職': '跳槽', '面接': '面试', 'バイト': '打工', '給料': '工资', '上司': '上司', '同僚': '同事',
+        '勉強': '学习', '試験': '考试', '受験': '备考', '大学': '大学', '卒論': '毕业论文',
+        '発表': '发表', '資格': '资格证', '内定': 'Offer', '免許': '驾照', '大会': '比赛',
+        '彼氏': '男朋友', '彼女': '女朋友', '夫': '老公', '妻': '老婆',
+        '妊娠': '怀孕', '子育て': '育儿', '家族': '家人', '子ども': '孩子',
+        'ゲーム': '游戏', 'アニメ': '动漫', '映画': '电影', 'ドラマ': '剧集',
+        '漫画': '漫画', '音楽': '音乐', 'ライブ': '演唱会', '推し': '本命',
+        '筋トレ': '健身', 'ランニング': '跑步', 'ダイエット': '减肥', 'マラソン': '马拉松',
+        '天気': '天气', '誕生日': '生日', '記念日': '纪念日', 'プレゼント': '礼物', '抽選': '抽奖',
+        'この話': '这件事', 'この投稿': '这条帖子'
+      };
+
+      function buildLocalReplyZh(ctx, angle, variant) {
+        if (!ctx || ctx.lang === 'zh') return '';
+        const zhBank = (REPLY_TEMPLATES.zh && REPLY_TEMPLATES.zh[ctx.intent]) || REPLY_TEMPLATES.zh.daily;
+        const zhTpls = zhBank[angle] || zhBank.resonate || [];
+        if (!zhTpls.length) return '';
+        const idx = ((Number(variant) || 0) % zhTpls.length + zhTpls.length) % zhTpls.length;
+        const kwZh = REPLY_JA_KW_ZH[ctx.kw] || ctx.kw;
+        return fillReplyTemplate(zhTpls[idx], { ...ctx, lang: 'zh', kw: kwZh });
+      }
+
       function buildReplyItems(ctx, angle, batch) {
         const bank = (REPLY_TEMPLATES[ctx.lang] && REPLY_TEMPLATES[ctx.lang][ctx.intent]) || REPLY_TEMPLATES.ja.daily;
         const items = [];
@@ -17209,13 +17242,13 @@ send();
           ['resonate', 'fun', 'add'].forEach((a, i) => {
             const tpls = bank[a];
             const variant = (batch + i) % tpls.length;
-            items.push({ angle: a, variant, text: fillReplyTemplate(tpls[variant], ctx), saved: false });
+            items.push({ angle: a, variant, text: fillReplyTemplate(tpls[variant], ctx), zh: buildLocalReplyZh(ctx, a, variant), saved: false });
           });
         } else {
           const tpls = bank[angle] || bank.resonate;
           for (let i = 0; i < Math.min(3, tpls.length); i++) {
             const variant = (batch + i) % tpls.length;
-            items.push({ angle, variant, text: fillReplyTemplate(tpls[variant], ctx), saved: false });
+            items.push({ angle, variant, text: fillReplyTemplate(tpls[variant], ctx), zh: buildLocalReplyZh(ctx, angle, variant), saved: false });
           }
         }
         return items;
@@ -17342,6 +17375,52 @@ send();
         return items.slice(0, 3);
       }
 
+      async function backfillMissingReplyZh(items) {
+        if (!Array.isArray(items) || !items.length || !geminiConfig.apiKey) return items;
+        const missing = [];
+        items.forEach((it, i) => {
+          if (it && it.text && !String(it.zh || '').trim()) missing.push({ i, text: it.text });
+        });
+        if (!missing.length) return items;
+        const model = geminiConfig.model || GEMINI_DEFAULT_MODEL;
+        const body = {
+          systemInstruction: {
+            parts: [{ text: 'Translate each Japanese X reply into natural, concise Simplified Chinese. Return ONLY a JSON array of translated strings in the exact same order and length.' }]
+          },
+          contents: [
+            { role: 'user', parts: [{ text: JSON.stringify(missing.map((m) => m.text)) }] }
+          ],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'ARRAY',
+              items: { type: 'STRING' }
+            }
+          }
+        };
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        try {
+          const { res, parsed } = await fetchGeminiWithFallback(model, geminiConfig.baseUrl, geminiConfig.apiKey, body, ctrl.signal);
+          if (!res || !res.ok) return items;
+          let raw = extractGeminiText(parsed).trim();
+          raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+          const list = JSON.parse(raw);
+          if (Array.isArray(list)) {
+            missing.forEach((m, idx) => {
+              const zh = typeof list[idx] === 'string' ? stripReplyOuterQuotes(list[idx].replace(/\s+/g, ' ')).slice(0, 300) : '';
+              if (zh) items[m.i].zh = zh;
+            });
+          }
+        } catch (e) {
+          // 补译失败时静默忽略，不影响主回复生成
+        } finally {
+          clearTimeout(timer);
+        }
+        return items;
+      }
+
       function fillReplyWithLocalTemplate(idx) {
         const item = replyState.items[idx];
         const ctx = replyState.context;
@@ -17350,7 +17429,7 @@ send();
         if (!bank || !bank.length) return;
         item.variant = (Number(item.variant) + 1) % bank.length;
         item.text = fillReplyTemplate(bank[item.variant], ctx);
-        item.zh = '';
+        item.zh = buildLocalReplyZh(ctx, item.angle, item.variant);
         item.saved = false;
       }
 
@@ -17392,6 +17471,8 @@ send();
         if (data) {
           const items = normalizeReplyItems(data.items, angle);
           if (items.length) {
+            await backfillMissingReplyZh(items);
+            if (seq !== replyState.reqSeq) return;
             replyState.items = items;
             replyState.provider = 'gemini';
             replyState.model = data.model || geminiConfig.model;
@@ -17433,6 +17514,8 @@ send();
 
         const newItems = data ? normalizeReplyItems(data.items, angle) : [];
         if (newItems.length) {
+          await backfillMissingReplyZh(newItems);
+          if (seq !== replyState.reqSeq) return;
           replyState.items[idx] = { angle: newItems[0].angle, variant: 0, text: newItems[0].text, zh: newItems[0].zh || '', saved: false };
           replyState.provider = 'gemini';
           replyState.model = (data && data.model) || replyState.model || geminiConfig.model;
@@ -17482,13 +17565,20 @@ send();
           replyState.context = buildReplyContext(replyState.source);
           replyState.items = saved.items
             .filter((it) => it && typeof it.text === 'string' && it.text.trim() && REPLY_ANGLE_LABELS[it.angle])
-            .map((it) => ({
-              angle: it.angle,
-              variant: Number(it.variant) || 0,
-              text: it.text,
-              zh: typeof it.zh === 'string' ? it.zh : '',
-              saved: !!it.saved
-            }));
+            .map((it) => {
+              const variant = Number(it.variant) || 0;
+              let zh = typeof it.zh === 'string' ? it.zh : '';
+              if (!zh && replyState.provider === 'local') {
+                zh = buildLocalReplyZh(replyState.context, it.angle, variant);
+              }
+              return {
+                angle: it.angle,
+                variant,
+                text: it.text,
+                zh,
+                saved: !!it.saved
+              };
+            });
           if (replyState.source) $('reply-post-input').value = replyState.source;
           setReplyAngleUI();
           if (!replyState.items.length) replyState.context = null;
@@ -17544,7 +17634,7 @@ send();
               <span class="reply-card-count">${it.text.length} 字</span>
             </div>
             <div class="reply-text">${escapeHtml(it.text)}</div>
-            ${(it.zh && ctx.lang !== 'zh') ? `<div class="reply-translation"><span class="reply-translation-tag">中文翻译</span><span class="reply-translation-text">${escapeHtml(it.zh)}</span></div>` : ''}
+            ${(it.zh && ctx.lang !== 'zh') ? `<div class="reply-translation" data-no-copy="true" title="中文译文仅供参考，复制回复时不会包含翻译"><span class="reply-translation-tag">中文翻译</span><span class="reply-translation-text">${escapeHtml(it.zh)}</span></div>` : ''}
             <div class="reply-actions">
               <button type="button" class="btn-copy" data-reply-action="copy" data-idx="${i}">复制回复</button>
               <button type="button" class="btn-card" data-reply-action="shuffle-one" data-idx="${i}">换一个</button>
@@ -17683,7 +17773,7 @@ send();
             btn.classList.add('copied');
             setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
             if (typeof v19RecordReplyHistory === 'function') v19RecordReplyHistory({ rawUrl: $('reply-url-input')?.value || '', text: replyState.source || '', copiedText: item.text });
-            showToast('回复已复制，去 X 粘贴发送吧', 'success', 1800);
+            showToast('回复已复制（仅原文，不含翻译），去 X 粘贴发送吧', 'success', 1800);
           } else {
             showToast('复制失败，请手动选中回复文字复制', 'warn');
           }
