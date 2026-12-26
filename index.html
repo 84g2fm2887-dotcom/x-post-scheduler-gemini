@@ -8072,6 +8072,80 @@
         padding: 2px 7px;
       }
     }
+
+    /* V13: Due-post 2-step publish bar & Undo Toast action */
+    .due-copy-btn.auto-pub {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(37, 99, 235, 0.22) 100%);
+      color: #065f46;
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 12px -3px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .due-copy-btn.auto-pub:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34) 0%, rgba(37, 99, 235, 0.30) 100%);
+      border-color: rgba(16, 185, 129, 0.72);
+    }
+
+    .due-copy-btn.auto-pub.is-next,
+    html.dark .due-copy-btn.auto-pub.is-next {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.45), 0 8px 18px -4px rgba(16, 185, 129, 0.52);
+    }
+
+    html.dark .due-copy-btn.auto-pub {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(59, 130, 246, 0.22) 100%);
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.42);
+      box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .toast.has-action {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 12px 8px 16px;
+    }
+
+    .toast-action-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, transform 0.15s ease;
+    }
+
+    .toast-action-btn:hover {
+      background: rgba(255, 255, 255, 0.30);
+    }
+
+    .toast-action-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 640px) {
+      .due-copy-row {
+        padding-left: 0;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .due-copy-btn {
+        flex: 1 1 0;
+        min-height: 42px;
+        font-size: 12.5px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -10170,16 +10244,34 @@
       }
 
       // ---- Toast & Modal ----
-      function showToast(msg, type = 'default', duration = 2600) {
+      function showToast(msg, type = 'default', duration = 2600, actionOpt = null) {
         const container = $('toast-container');
         const el = document.createElement('div');
-        el.className = `toast ${type !== 'default' ? type : ''}`;
-        el.textContent = msg;
-        container.appendChild(el);
-        setTimeout(() => {
+        el.className = `toast ${type !== 'default' ? type : ''}${actionOpt ? ' has-action' : ''}`;
+        const dismiss = () => {
+          if (el.dataset.dismissed) return;
+          el.dataset.dismissed = '1';
           el.classList.add('is-leaving');
           setTimeout(() => el.remove(), 240);
-        }, duration);
+        };
+        if (actionOpt && actionOpt.label) {
+          const span = document.createElement('span');
+          span.textContent = msg;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-action-btn';
+          btn.textContent = actionOpt.label;
+          btn.addEventListener('click', () => {
+            dismiss();
+            if (typeof actionOpt.onClick === 'function') actionOpt.onClick();
+          });
+          el.appendChild(span);
+          el.appendChild(btn);
+        } else {
+          el.textContent = msg;
+        }
+        container.appendChild(el);
+        setTimeout(dismiss, duration);
       }
 
       function openModal({ title, desc, html, wide, actions }) {
@@ -11662,24 +11754,24 @@
           const dueCopyHtml = isDue ? `
             <div class="due-copy-row">
               ${p.format === 'thread' ? `
-                <button type="button" class="due-copy-btn ${done1 ? 'is-done' : ''}${nextTarget === 'copy1' ? ' is-next' : ''}" data-action="copy-1" data-id="${pid}">
+                <button type="button" class="due-copy-btn ${done1 ? 'is-done' : ''}${nextTarget === 'copy1' ? ' is-next' : ''}" data-action="copy-1" data-id="${pid}" title="第一步：复制 1/2 首帖内容">
                   ${COPY_ICON_SVG}
-                  <span>${done1 ? '已复制 1/2 ✓' : '复制 1/2'}</span>
+                  <span>${done1 ? '已复制 1/2 ✓' : '1. 复制 1/2'}</span>
                 </button>
-                <button type="button" class="due-copy-btn ghost ${done2 ? 'is-done' : ''}${nextTarget === 'copy2' ? ' is-next' : ''}" data-action="copy-2" data-id="${pid}">
-                  ${COPY_ICON_SVG}
-                  <span>${done2 ? '已复制 2/2 ✓' : '复制 2/2'}</span>
+                <button type="button" class="due-copy-btn auto-pub ${done2 ? 'is-done' : ''}${nextTarget === 'copy2' ? ' is-next' : ''}" data-action="copy-2" data-id="${pid}" title="第二步：复制 2/2 续帖内容，并自动标记为已发布">
+                  ${DONE_ICON_SVG}
+                  <span>${done2 ? '已复制 2/2 ✓' : '2. 复制 2/2 并已发'}</span>
                 </button>
               ` : `
                 <button type="button" class="due-copy-btn ${done1 ? 'is-done' : ''}${nextTarget === 'copy1' ? ' is-next' : ''}" data-action="copy-1" data-id="${pid}">
                   ${COPY_ICON_SVG}
                   <span>${done1 ? '已复制正文 ✓' : '复制正文'}</span>
                 </button>
+                <button type="button" class="due-copy-btn publish${nextTarget === 'publish' ? ' is-next' : ''}" data-action="toggle-status" data-id="${pid}" title="发完后标记为已发，之后可记录浏览/点赞等效果">
+                  ${DONE_ICON_SVG}
+                  <span>标记已发</span>
+                </button>
               `}
-              <button type="button" class="due-copy-btn publish${nextTarget === 'publish' ? ' is-next' : ''}" data-action="toggle-status" data-id="${pid}" title="发完后标记为已发，之后可记录浏览/点赞等效果">
-                ${DONE_ICON_SVG}
-                <span>标记已发</span>
-              </button>
             </div>
           ` : '';
 
@@ -11787,7 +11879,7 @@
           const due = b.classList.contains('due-copy-btn');
           b.classList.toggle(due ? 'is-done' : 'is-copied', done1);
           b.classList.toggle('is-next', nextTarget === 'copy1');
-          const txt = done1 ? (isThread ? '已复制 1/2 ✓' : '已复制正文 ✓') : (isThread ? '复制 1/2' : (due ? '复制正文' : '一键复制正文'));
+          const txt = done1 ? (isThread ? '已复制 1/2 ✓' : '已复制正文 ✓') : (isThread ? (due ? '1. 复制 1/2' : '复制 1/2') : (due ? '复制正文' : '一键复制正文'));
           const label = b.querySelector('span');
           if (due && label) label.textContent = txt; else b.textContent = txt;
         });
@@ -11795,7 +11887,7 @@
           const due = b.classList.contains('due-copy-btn');
           b.classList.toggle(due ? 'is-done' : 'is-copied', done2);
           b.classList.toggle('is-next', nextTarget === 'copy2');
-          const txt = done2 ? '已复制 2/2 ✓' : '复制 2/2';
+          const txt = done2 ? '已复制 2/2 ✓' : (due ? '2. 复制 2/2 并已发' : '复制 2/2');
           const label = b.querySelector('span');
           if (due && label) label.textContent = txt; else b.textContent = txt;
         });
@@ -11918,10 +12010,37 @@
           const text = action === 'copy-1' ? post.part1 : post.part2;
           const ok = await copyText(text || '');
           if (ok) {
-            const partNo = action === 'copy-1' ? '1' : '2';
-            state.dueCopied.add(`${id}:${partNo}`);
-            refreshCopyFlowUI(btn.closest('.post-card'), post);
-            showToast(post.format === 'thread' ? (action === 'copy-1' ? '已复制 1/2 内容' : '已复制 2/2 内容') : '正文已复制到剪贴板', 'success', 1800);
+            if (action === 'copy-2' && post.status !== 'published') {
+              post.status = 'published';
+              state.dueCopied.delete(post.id + ':1');
+              state.dueCopied.delete(post.id + ':2');
+              state.notifiedIds.add(post.id);
+              savePosts();
+              renderQueue();
+              renderDailyTimeSuggestions();
+              if (typeof renderCalendar === 'function' && state.view === 'calendar') renderCalendar();
+              if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
+              showToast('已复制 2/2，并自动标记已发布 ✓', 'success', 4500, {
+                label: '撤回待发',
+                onClick: () => {
+                  const target = state.posts.find((item) => item.id === id);
+                  if (!target || target.status !== 'published') return;
+                  target.status = 'pending';
+                  state.notifiedIds.delete(target.id);
+                  savePosts();
+                  renderQueue();
+                  renderDailyTimeSuggestions();
+                  if (typeof renderCalendar === 'function' && state.view === 'calendar') renderCalendar();
+                  if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
+                  showToast('已撤回至待发队列', 'default', 2200);
+                }
+              });
+            } else {
+              const partNo = action === 'copy-1' ? '1' : '2';
+              state.dueCopied.add(`${id}:${partNo}`);
+              refreshCopyFlowUI(btn.closest('.post-card'), post);
+              showToast(post.format === 'thread' ? (action === 'copy-1' ? '已复制 1/2，下一步点「复制 2/2 并已发」' : '已复制 2/2 内容') : '正文已复制到剪贴板', 'success', 2000);
+            }
           } else {
             showToast('复制失败，请手动选中正文复制', 'warn');
           }
@@ -11931,7 +12050,11 @@
           const url = ok && text.trim() ? X_INTENT_URL + encodeURIComponent(text) : X_COMPOSE_URL;
           window.open(url, '_blank', 'noopener,noreferrer');
           if (ok) {
-            showToast(post.format === 'thread' ? '已复制 1/2 并打开 X 写帖页（2/2 发完首帖后回复粘贴）' : '已复制正文并打开 X 写帖页', 'success', 2800);
+            if (post.status !== 'published') {
+              state.dueCopied.add(`${id}:1`);
+              refreshCopyFlowUI(btn.closest('.post-card'), post);
+            }
+            showToast(post.format === 'thread' ? '已复制 1/2 并打开 X 写帖页，发完点「复制 2/2 并已发」即可' : '已复制正文并打开 X 写帖页', 'success', 2800);
           } else {
             showToast('复制失败，已打开 X 发帖页，请手动复制正文', 'warn');
           }
