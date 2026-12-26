@@ -9538,14 +9538,6 @@
             </div>
           </div>
 
-          <div class="field">
-            <div class="field-label"><span>选题状态</span></div>
-            <div class="segmented three" role="group" aria-label="选题状态">
-              <button type="button" class="seg-btn active" data-topic-status="todo">待写</button>
-              <button type="button" class="seg-btn" data-topic-status="drafted">已使用</button>
-              <button type="button" class="seg-btn" data-topic-status="discarded">已弃用</button>
-            </div>
-          </div>
 
           <div class="form-actions">
             <button type="submit" class="btn-primary">
@@ -13586,15 +13578,18 @@ https://x.com/yyy/status/..."></textarea>
 
         $('btn-clear-sample-topics').classList.toggle('hidden', !state.topics.some((t) => t.isSample));
 
-        // Build dynamic tag filter pills
-        const uniqueTags = Array.from(new Set(state.topics.map((t) => (t.tag || '').trim()).filter(Boolean)));
-        if (state.topicFilters.tag !== 'ALL' && !uniqueTags.includes(state.topicFilters.tag)) {
+        // Align right-side tag filter pills 1-to-1 with left-side editable quick tags
+        const quickTags = (state.prefs && Array.isArray(state.prefs.topicQuickTags) && state.prefs.topicQuickTags.length)
+          ? state.prefs.topicQuickTags.map((s) => String(s || '').trim()).filter(Boolean)
+          : ['夫妻喜剧', '日常观察', '情感', '感情'];
+        const filterTags = Array.from(new Set(quickTags));
+        if (state.topicFilters.tag !== 'ALL' && !filterTags.includes(state.topicFilters.tag)) {
           state.topicFilters.tag = 'ALL';
         }
         const tagWrap = $('topic-tag-filters');
         tagWrap.innerHTML = [
           `<button type="button" class="acct-pill ${state.topicFilters.tag === 'ALL' ? 'active' : ''}" data-topic-tag-filter="ALL">全部标签</button>`,
-          ...uniqueTags.map((tag) => `<button type="button" class="acct-pill ${state.topicFilters.tag === tag ? 'active' : ''}" data-topic-tag-filter="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`)
+          ...filterTags.map((tag) => `<button type="button" class="acct-pill ${state.topicFilters.tag === tag ? 'active' : ''}" data-topic-tag-filter="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`)
         ].join('');
 
         let list = state.topics.slice();
@@ -17065,6 +17060,7 @@ send();
         wrap.innerHTML = tags.map((tag, i) => `
           <button type="button" class="tag-suggest-btn" data-suggest-idx="${i}" data-suggest-tag="${escapeHtml(tag)}" title="单击填入 · 双击可改名">${escapeHtml(tag)}</button>
         `).join('');
+        if (typeof renderTopics === 'function') renderTopics();
       }
 
       function openMoodChipEditor(btn) {
@@ -17129,9 +17125,20 @@ send();
             if (tagInput && tagInput.value.trim() === origLabel) {
               tagInput.value = finalLabel;
             }
+            let renamedTopics = false;
+            state.topics.forEach((t) => {
+              if ((t.tag || '').trim() === origLabel) {
+                t.tag = finalLabel;
+                renamedTopics = true;
+              }
+            });
+            if (state.topicFilters.tag === origLabel) {
+              state.topicFilters.tag = finalLabel;
+            }
+            if (renamedTopics) saveTopics();
             savePrefs();
             renderTopicQuickTags();
-            showToast(`已更新常用标签：${finalLabel}`, 'success', 2000);
+            showToast(`已同步更新两侧标签：${finalLabel}`, 'success', 2000);
           } else {
             renderTopicQuickTags();
           }
