@@ -7,6 +7,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234b9bff'/%3E%3Cstop offset='1' stop-color='%230b3fa8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='%23fff' transform='translate(14 14) scale(1.5)' d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E" />
   <title>X 发帖排期工作台 · Gemini 版</title>
   <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="X排期" />
@@ -9152,6 +9154,965 @@
 
     html.dark .postpub-status.is-ok { color: #6ee7b7; }
     html.dark .postpub-status.is-err { color: #fca5a5; }
+  
+/* =====================================================================
+   V19 MODULAR UPGRADE STYLES
+   Glassmorphism futuristic aesthetic · mobile GPU optimized · 0 overflow
+   ===================================================================== */
+
+/* ---------- Topbar Action Buttons (Undo + Unified Settings Hub) ---------- */
+#btn-undo-action {
+  border-color: rgba(59, 130, 246, 0.35);
+  color: var(--brand);
+  background: rgba(59, 130, 246, 0.10);
+}
+
+#btn-undo-action:hover {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.52);
+}
+
+#btn-settings-hub {
+  position: relative;
+}
+
+#btn-settings-hub.has-gemini-key::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
+}
+
+html.dark #btn-settings-hub.has-gemini-key::after {
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.85);
+}
+
+/* ---------- Settings Center Modal ---------- */
+.v19-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  margin-bottom: 14px;
+}
+
+html.dark .v19-tabs {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.v19-tab-btn {
+  flex: 1 1 110px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.v19-tab-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.v19-tab-btn.active {
+  color: var(--brand);
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(59, 130, 246, 0.30);
+  box-shadow: 0 3px 10px rgba(31, 111, 235, 0.12);
+}
+
+html.dark .v19-tab-btn.active {
+  color: #93c5fd;
+  background: rgba(30, 58, 108, 0.72);
+  border-color: rgba(147, 197, 253, 0.32);
+}
+
+.v19-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.v19-tab-panel.hidden {
+  display: none !important;
+}
+
+.v19-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+html.dark .v19-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.v19-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v19-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.v19-hint {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.v19-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v19-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.v19-input-row .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.v19-badge-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.30);
+}
+
+html.dark .v19-badge-ok {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.20);
+}
+
+.v19-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.v19-switch-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.v19-status-line {
+  font-size: 11.5px;
+  font-weight: 600;
+  min-height: 16px;
+  color: var(--text-muted);
+}
+
+.v19-status-line.is-ok { color: #059669; }
+.v19-status-line.is-err { color: #dc2626; }
+html.dark .v19-status-line.is-ok { color: #6ee7b7; }
+html.dark .v19-status-line.is-err { color: #fca5a5; }
+
+.v19-code-box {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.90);
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 200px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  white-space: pre;
+}
+
+.v19-snap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v19-snap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  font-size: 11.5px;
+  flex-wrap: wrap;
+}
+
+html.dark .v19-snap-row {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.v19-snap-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.v19-snap-meta strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* ---------- Composer AI Assistant Bar & Modals ---------- */
+.v19-composer-ai-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+}
+
+html.dark .v19-composer-ai-bar {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.v19-ai-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.30);
+  background: rgba(59, 130, 246, 0.10);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.v19-ai-chip-btn:hover {
+  background: rgba(59, 130, 246, 0.19);
+  border-color: rgba(59, 130, 246, 0.50);
+}
+
+.v19-ai-chip-btn.is-secondary {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--text);
+}
+
+html.dark .v19-ai-chip-btn {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(147, 197, 253, 0.30);
+}
+
+html.dark .v19-ai-chip-btn.is-secondary {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.v19-dup-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.48);
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html.dark .v19-dup-pill {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.22);
+}
+
+.v19-hook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v19-hook-card {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.v19-hook-card:hover {
+  border-color: var(--brand);
+  background: rgba(59, 130, 246, 0.10);
+  transform: translateY(-1px);
+}
+
+html.dark .v19-hook-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.v19-hook-text {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-wrap;
+  margin: 6px 0;
+  font-weight: 600;
+}
+
+.v19-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v19-diff-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 12.5px;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+  color: var(--text);
+}
+
+.v19-diff-box.is-after {
+  border-color: rgba(16, 185, 129, 0.46);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+html.dark .v19-diff-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .v19-diff-box.is-after {
+  border-color: rgba(52, 211, 153, 0.42);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.v19-viral-dna-box {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.10), rgba(168, 85, 247, 0.08));
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v19-viral-dna-preview {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.v19-viral-sample-item {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  color: var(--text);
+}
+
+html.dark .v19-viral-sample-item {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Analytics AI Report & Growth Curve ---------- */
+.v19-an-report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 92, 246, 0.40);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+  color: #5b21b6;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.v19-an-report-btn:hover {
+  border-color: rgba(139, 92, 246, 0.65);
+  transform: translateY(-1px);
+}
+
+html.dark .v19-an-report-btn {
+  color: #ddd6fe;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(139, 92, 246, 0.28));
+}
+
+.v19-ai-report-panel {
+  margin-bottom: 14px;
+  padding: 15px 16px;
+}
+
+.v19-report-tldr {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.10));
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.v19-report-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v19-report-card {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html.dark .v19-report-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.v19-report-card h4 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.v19-report-card ul {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--text);
+}
+
+.v19-report-card li + li {
+  margin-top: 4px;
+}
+
+/* Extend leaderboard table cleanly for Growth Curve action */
+.an-rank-thead,
+.an-rank-row {
+  grid-template-columns: 24px minmax(0, 1fr) 88px 60px 26px 26px;
+}
+
+.an-curve-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: rgba(59, 130, 246, 0.10);
+  color: var(--brand);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.an-curve-btn:hover {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: var(--brand);
+}
+
+html.dark .an-curve-btn {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.v19-curve-svg-wrap {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  margin: 8px 0 10px;
+}
+
+html.dark .v19-curve-svg-wrap {
+  background: rgba(15, 23, 42, 0.50);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.v19-curve-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.v19-curve-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  font-family: var(--mono);
+}
+
+.v19-curve-table th,
+.v19-curve-table td {
+  padding: 5px 8px;
+  text-align: right;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.v19-curve-table th:first-child,
+.v19-curve-table td:first-child {
+  text-align: left;
+}
+
+/* ---------- Queue Batch Mode & Floating Action Bar ---------- */
+.v19-batch-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.v19-batch-toggle.active {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+html.dark .v19-batch-toggle {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.post-card {
+  contain: layout style;
+}
+
+.post-card.is-batch-mode {
+  position: relative;
+  padding-left: 42px;
+  cursor: pointer;
+}
+
+.post-card.is-batch-selected {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.24) !important;
+}
+
+.v19-batch-check {
+  position: absolute;
+  left: 13px;
+  top: 15px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid rgba(100, 116, 139, 0.55);
+  background: rgba(255, 255, 255, 0.85);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.14s ease;
+}
+
+.post-card.is-batch-selected .v19-batch-check {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.v19-batch-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100vw - 24px);
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.dark .v19-batch-bar {
+  background: rgba(15, 23, 42, 0.86);
+  border-color: rgba(148, 163, 184, 0.30);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+.v19-batch-bar.hidden {
+  display: none !important;
+}
+
+.v19-batch-count {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--brand);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.v19-batch-mood-pop {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1210;
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(59, 130, 246, 0.30);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+}
+
+html.dark .v19-batch-mood-pop {
+  background: rgba(15, 23, 42, 0.94);
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+/* ---------- Calendar Smart Stagger ---------- */
+.v19-stagger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.v19-stagger-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+}
+
+html.dark .v19-stagger-row {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.v19-mood-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+
+/* ---------- Reply Personas & History ---------- */
+.v19-persona-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.v19-persona-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.36);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.v19-persona-chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+html.dark .v19-persona-chip {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.v19-dup-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+html.dark .v19-dup-alert {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.22);
+}
+
+.v19-dup-alert.hidden {
+  display: none !important;
+}
+
+.v19-history-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+
+html.dark .v19-history-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Radar Incremental Discovery & ER ---------- */
+.v19-radar-new-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.36);
+}
+
+.v19-er-chip {
+  color: #0f766e !important;
+  background: rgba(20, 184, 166, 0.14) !important;
+  border-color: rgba(20, 184, 166, 0.34) !important;
+  font-weight: 700;
+}
+
+html.dark .v19-er-chip {
+  color: #5eead4 !important;
+  background: rgba(20, 184, 166, 0.22) !important;
+}
+
+.v19-radar-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.25);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ---------- Mobile & Lite Glass GPU Optimization ---------- */
+@media (max-width: 768px) {
+  .badge,
+  .mood-tag,
+  .radar-metric-chip,
+  .filter-tab,
+  .seg-btn,
+  .clock-delta-badge,
+  .cal-post,
+  .auto-rating-pill,
+  .an-er-pill,
+  .radar-pill,
+  .v19-persona-chip,
+  .v19-ai-chip-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .v19-report-grid,
+  .v19-diff-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-actions {
+    flex-wrap: wrap !important;
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    gap: 4px !important;
+  }
+
+  #btn-settings-hub span,
+  #btn-undo-action span {
+    display: none;
+  }
+
+  #btn-settings-hub,
+  #btn-undo-action {
+    padding: 5px 8px !important;
+    min-width: 32px;
+    justify-content: center;
+  }
+
+  .tabs-row {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .an-rank-thead,
+  .an-rank-row {
+    grid-template-columns: 20px minmax(0, 1fr) auto 24px 24px;
+    gap: 6px;
+    padding: 9px 8px;
+  }
+
+  .v19-batch-bar {
+    width: calc(100vw - 16px);
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .v19-batch-bar .btn-mini,
+  .v19-batch-bar .btn-mini-primary {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .v19-stagger-row {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+
+  .v19-stagger-row > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+html.perf-lite .badge,
+html.perf-lite .mood-tag,
+html.perf-lite .radar-metric-chip,
+html.perf-lite .filter-tab,
+html.perf-lite .seg-btn,
+html.perf-lite .clock-delta-badge,
+html.perf-lite .cal-post,
+html.perf-lite .post-card,
+html.perf-lite .an-slot-row,
+html.perf-lite .an-mood-row,
+html.perf-lite .auto-rating-pill,
+html.perf-lite .radar-pill {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.perf-lite .atmo-orb {
+  animation: none !important;
+  opacity: 0.35 !important;
+}
+
   </style>
 </head>
 <body>
@@ -9228,6 +10189,14 @@
         <button type="button" class="icon-btn" id="btn-export-json" title="导出排期与选题 JSON 备份">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>导出备份</span>
+        </button>
+        <button type="button" class="icon-btn hidden" id="btn-undo-action" title="撤销上一步操作（Ctrl/Cmd + Z）" aria-label="撤销">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          <span>撤销</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-settings-hub" title="设置中心（Gemini Key · 云同步与快照 · .ics/推送 · 代理与性能）" aria-label="设置中心">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>设置</span>
         </button>
         <button type="button" class="icon-btn" id="btn-theme-toggle" title="主题：跟随系统，点击切换" aria-label="切换主题">
           <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -9412,6 +10381,14 @@
             </div>
           </div>
 
+          <!-- V19 Composer AI Assistant Bar -->
+          <div class="v19-composer-ai-bar" id="composer-ai-bar">
+            <button type="button" class="v19-ai-chip-btn" id="btn-composer-hooks" title="用 Gemini 生成 3 个高吸引力 1/2 开头钩子">✦ 3个开头钩子</button>
+            <button type="button" class="v19-ai-chip-btn" id="btn-composer-polish" title="润色日语自然度、断句与 1/2 悬念衔接">✦ 润色/留悬念</button>
+            <button type="button" class="v19-ai-chip-btn is-secondary" id="btn-composer-footer" title="一键插入常用 2/2 互动引导尾巴">📌 2/2 尾巴</button>
+            <button type="button" class="v19-dup-pill hidden" id="composer-dup-pill" title="点击查看近 30 天相似排期">⚠ 似曾发过</button>
+          </div>
+
           <!-- Optional Note/Memo -->
           <div class="field" style="margin-top:12px;">
             <label class="field-label" for="input-memo"><span>备注提醒（可选）</span></label>
@@ -9438,6 +10415,9 @@
             <button type="button" class="filter-tab" data-status="due" role="tab">已到点 <span class="tab-count" id="count-due">0</span></button>
             <button type="button" class="filter-tab" data-status="pending" role="tab">待发 <span class="tab-count" id="count-pending">0</span></button>
             <button type="button" class="filter-tab" data-status="published" role="tab">已发 <span class="tab-count" id="count-published">0</span></button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="v19-batch-toggle" id="btn-queue-batch-toggle">☑ 批量管理</button>
           </div>
           <div class="published-tools hidden" id="published-tools">
             <button type="button" class="hot-filter-btn" id="btn-hot-only" aria-pressed="false">⭐ 仅看爆款</button>
@@ -9478,6 +10458,8 @@
           <button type="button" class="btn-card cal-nav-btn" data-cal-nav="today">本周</button>
           <button type="button" class="btn-card cal-nav-btn" data-cal-nav="next" aria-label="下一周">下一周 ›</button>
           <span class="cal-range" id="cal-range-label"></span>
+          <button type="button" class="v19-ai-chip-btn" id="btn-cal-smart-stagger" title="保留原时间槽，自动错开相邻同情绪色标">✦ 标签错峰</button>
+          <button type="button" class="v19-ai-chip-btn is-secondary" id="btn-cal-export-ics" title="导出待发排期为系统日历 .ics 闹钟">📅 导出日历</button>
         </div>
         <div class="cal-legend">
           <span><i class="cal-dot pending"></i>待发</span>
@@ -9612,12 +10594,19 @@
                 <button type="button" class="radar-pill active" data-radar-tier="1k">🔥 1k+ 不错</button>
                 <button type="button" class="radar-pill" data-radar-tier="10k">⭐ 10k+ 爆款</button>
                 <button type="button" class="radar-pill" data-radar-tier="100k">👑 100k+ 大爆款</button>
+                <button type="button" class="radar-pill" data-radar-tier="new">✨ 仅看新爆款 <span id="radar-new-count"></span></button>
               </div>
               <div class="radar-filter-group" id="radar-sort-filters">
                 <button type="button" class="radar-pill active" data-radar-sort="views">按曝光</button>
                 <button type="button" class="radar-pill" data-radar-sort="likes">按点赞</button>
                 <button type="button" class="radar-pill" data-radar-sort="latest">按最新</button>
+                <button type="button" class="radar-pill" data-radar-sort="er">按互动率</button>
               </div>
+            </div>
+
+            <div class="v19-radar-meta-bar">
+              <span id="radar-last-scan">尚未扫描</span>
+              <button type="button" class="btn-mini hidden" id="btn-radar-mark-seen">全部标为已读</button>
             </div>
 
             <div class="radar-manual-box hidden" id="radar-manual-box">
@@ -9730,6 +10719,16 @@ https://x.com/yyy/status/..."></textarea>
             <textarea id="reply-post-input" class="textarea" maxlength="4000" placeholder="直接粘贴 X 帖子链接，或粘贴 1/2 + 2/2 日语正文…&#10;&#10;点上方「读取并生成回复」会自动抓取主帖 1/2 和评论区作者 2/2 续帖并结合完整结局生成回复"></textarea>
           </div>
 
+          <div class="v19-dup-alert hidden" id="reply-dup-alert" role="alert"></div>
+
+          <div class="field">
+            <div class="field-label">
+              <span>人设 / 口吻模板</span>
+              <span class="field-hint">切换后自动注入 Gemini 提示词</span>
+            </div>
+            <div class="v19-persona-bar" id="reply-persona-bar"></div>
+          </div>
+
           <div class="field">
             <div class="field-label">
               <span>回复角度</span>
@@ -9774,6 +10773,7 @@ https://x.com/yyy/status/..."></textarea>
               <span class="reply-chip hidden" id="reply-intent-chip"></span>
               <span class="reply-chip hidden" id="reply-source-chip"></span>
             </div>
+            <button type="button" class="btn-mini" id="btn-reply-history" title="查看已分析/已复制过的推文历史">🕘 历史 <span id="reply-history-count">0</span></button>
             <button type="button" class="reply-shuffle-btn" id="btn-reply-shuffle" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
               <span>换一批</span>
@@ -9800,6 +10800,7 @@ https://x.com/yyy/status/..."></textarea>
             <span class="af-dot" aria-hidden="true"></span>
             <span id="an-auto-label">每分钟自动更新</span>
           </button>
+          <button type="button" class="v19-an-report-btn" id="btn-an-ai-report" title="用 Gemini 分析当前筛选周期的爆款共性与下周排期建议">✦ AI 复盘诊断</button>
           <button type="button" class="batch-fetch-btn" id="btn-an-refresh-all">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             <span id="an-refresh-label">刷新全部推文</span>
@@ -9807,6 +10808,7 @@ https://x.com/yyy/status/..."></textarea>
         </div>
       </div>
 
+      <section class="panel v19-ai-report-panel hidden" id="an-ai-report-panel" aria-label="AI 复盘诊断报告"></section>
       <div class="an-kpi-grid" id="an-kpi-grid"></div>
 
       <div class="an-charts-grid">
@@ -10328,12 +11330,16 @@ https://x.com/yyy/status/..."></textarea>
         if (entry.kind === 'post') {
           const item = clone(entry.item);
           if (state.posts.some((p) => p.id === item.id)) item.id = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          item.updatedAt = Date.now();
+          if (typeof v19ClearDeleteTombstone === 'function') v19ClearDeleteTombstone('post', item.id);
           state.posts.push(item);
           savePosts();
           restored = true;
         } else if (entry.kind === 'topic') {
           const item = clone(entry.item);
           if (state.topics.some((t) => t.id === item.id)) item.id = 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          item.updatedAt = Date.now();
+          if (typeof v19ClearDeleteTombstone === 'function') v19ClearDeleteTombstone('topic', item.id);
           state.topics.unshift(item);
           saveTopics();
           restored = true;
@@ -10988,6 +11994,7 @@ https://x.com/yyy/status/..."></textarea>
         purgeTrash();
 
         normalizeThemePrefs();
+        if (typeof v19ReindexItemHashes === 'function') v19ReindexItemHashes();
         return hasLocal;
       }
 
@@ -11067,11 +12074,13 @@ https://x.com/yyy/status/..."></textarea>
       }
 
       function savePosts() {
+        if (typeof v19SyncOnSavePosts === 'function') v19SyncOnSavePosts();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.posts)); } catch (e) {}
         scheduleSync();
       }
 
       function saveTopics() {
+        if (typeof v19SyncOnSaveTopics === 'function') v19SyncOnSaveTopics();
         try { localStorage.setItem(TOPICS_KEY, JSON.stringify(state.topics)); } catch (e) {}
         scheduleSync();
       }
@@ -11234,7 +12243,7 @@ https://x.com/yyy/status/..."></textarea>
         const hasLocal = loadLocalCache();
 
         let serverData = null;
-        let serverMissing = location.protocol === 'file:';
+        let serverMissing = location.protocol === 'file:' || /\.(github\.io|pages\.dev|vercel\.app|netlify\.app)$/i.test(location.hostname);
         if (!serverMissing) {
           try {
             const res = await fetch('/api/state', { cache: 'no-store' });
@@ -12934,6 +13943,7 @@ https://x.com/yyy/status/..."></textarea>
         }).join('');
 
         initPostContentExpand();
+        if (typeof v19DecorateQueueCardsForBatch === 'function') v19DecorateQueueCardsForBatch();
       }
 
       function initPostContentExpand() {
@@ -13161,7 +14171,7 @@ https://x.com/yyy/status/..."></textarea>
                   state.posts = state.posts.filter((p) => p.id !== id);
                   state.dueCopied.delete(id + ':1');
                   state.dueCopied.delete(id + ':2');
-                  if (target) moveToTrash('post', target);
+                  if (target) { moveToTrash('post', target); if (typeof v19RecordDeleteTombstone === 'function') v19RecordDeleteTombstone('post', target.id); }
                   if (state.form.editingId === id) resetForm();
                   savePosts();
                   renderQueue();
@@ -13784,7 +14794,7 @@ https://x.com/yyy/status/..."></textarea>
                 onClick: () => {
                   const target = state.topics.find((t) => t.id === id);
                   state.topics = state.topics.filter((t) => t.id !== id);
-                  if (target) moveToTrash('topic', target);
+                  if (target) { moveToTrash('topic', target); if (typeof v19RecordDeleteTombstone === 'function') v19RecordDeleteTombstone('topic', target.id); }
                   if (state.topicForm.editingId === id) resetTopicForm();
                   saveTopics();
                   renderTopics();
@@ -14780,6 +15790,7 @@ send();
           }
         }
         writeLocalCache();
+        if (typeof v19ReindexItemHashes === 'function') v19ReindexItemHashes();
         renderAll();
         updateTrashBadge();
         return true;
@@ -15013,6 +16024,7 @@ send();
             : `有 ${dueNow.length} 条排期已到点，可前往队列复制发送`;
           showToast(msg, 'warn', 4200);
           tryBrowserNotification('X 发帖排期到点提醒', msg);
+          if (typeof dispatchDueWebhooks === 'function') dispatchDueWebhooks(dueNow);
         } else if (!state.prefs.reminderPrompted) {
           // 未开启提醒：到点时在队列顶部提示一次「开启提醒」，不重复打扰
           const prompt = $('reminder-prompt');
@@ -15421,6 +16433,7 @@ send();
             customInput.value = geminiConfig.model;
           }
         }
+        if (typeof v19SyncSettingsBadge === 'function') v19SyncSettingsBadge();
       }
 
       function setGeminiDrawerOpen(open) {
@@ -15540,6 +16553,10 @@ send();
           lines.push('Requested output: exactly 1 Japanese reply, angle "' + angle + '" — ' + REPLY_AI_ANGLE_GUIDE[angle]);
         } else {
           lines.push('Requested output: exactly ' + count + ' Japanese replies, ALL with angle "' + angle + '" — ' + REPLY_AI_ANGLE_GUIDE[angle] + ' Make them clearly different approaches to that same angle.');
+        }
+        const personaInst = typeof v19GetActiveReplyPersonaPrompt === 'function' ? v19GetActiveReplyPersonaPrompt() : '';
+        if (personaInst) {
+          lines.push('Persona & voice instruction: ' + personaInst);
         }
         if (exclude && exclude.length) {
           lines.push('Avoid — do NOT reuse or lightly reword any of these existing replies:\n' + exclude.map((s) => '- ' + s).join('\n'));
@@ -15933,6 +16950,7 @@ send();
             setReplyBusy(false);
             renderReplies();
             saveReplyState();
+            if (typeof v19RecordReplyHistory === 'function') v19RecordReplyHistory({ rawUrl: $('reply-url-input')?.value || '', text, copiedText: '' });
             showToast(`Gemini 已生成 ${items.length} 条${REPLY_LANG_LABELS[ctx.lang]}回复（${REPLY_INTENT_LABELS[ctx.intent]}）`, 'success', 2400);
             return;
           }
@@ -16215,6 +17233,7 @@ send();
             btn.textContent = '已复制';
             btn.classList.add('copied');
             setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
+            if (typeof v19RecordReplyHistory === 'function') v19RecordReplyHistory({ rawUrl: $('reply-url-input')?.value || '', text: replyState.source || '', copiedText: item.text });
             showToast('回复已复制，去 X 粘贴发送吧', 'success', 1800);
           } else {
             showToast('复制失败，请手动选中回复文字复制', 'warn');
@@ -16427,7 +17446,7 @@ send();
       function buildGistPayload() {
         const updatedAt = getLocalUpdatedAt() || Date.now();
         return {
-          version: 3,
+          version: 4,
           updatedAt,
           exportedAt: new Date(updatedAt).toISOString(),
           posts: state.posts,
@@ -16439,7 +17458,10 @@ send();
             moodLabels: state.prefs.moodLabels || null,
             topicQuickTags: state.prefs.topicQuickTags || null
           },
-          trackedCreators: typeof radarState !== 'undefined' ? radarState.creators : []
+          trackedCreators: typeof radarState !== 'undefined' ? radarState.creators : [],
+          deletedIds: typeof v19State !== 'undefined' ? v19State.tombstones : undefined,
+          replyPersonas: typeof v19LoadReplyPersonas === 'function' ? v19LoadReplyPersonas() : undefined,
+          footerTemplates: typeof v19LoadFooterTemplates === 'function' ? v19LoadFooterTemplates() : undefined
         };
       }
 
@@ -16518,7 +17540,33 @@ send();
           const remote = JSON.parse(fileObj.content);
           const remoteTs = Number(remote.updatedAt) || Date.parse(remote.exportedAt || '') || 0;
           const localTs = getLocalUpdatedAt();
-          if (forceApply || remoteTs > localTs) {
+          if (forceApply) {
+            if (typeof v19SaveAutoSnapshot === 'function') v19SaveAutoSnapshot('云端强制覆盖前快照', true);
+            applyBackupData(remote, 'replace');
+            touchLocalUpdatedAt(remoteTs || Date.now());
+            gistSync.lastSyncAt = Date.now();
+            saveGistConfig();
+            setSyncStatus('synced');
+            if (!silent) showToast(`已用云端数据覆盖本地（${state.posts.length} 条排期 · ${state.topics.length} 条选题）`, 'success', 2600);
+            return true;
+          }
+          if (typeof v19MergeRemotePayload === 'function') {
+            const mergeRes = v19MergeRemotePayload(remote);
+            gistSync.lastSyncAt = Date.now();
+            saveGistConfig();
+            setSyncStatus('synced');
+            if (mergeRes && mergeRes.needsPushBack) {
+              setTimeout(() => { if (!gistSync.busy) pushToGist(true); }, 250);
+            }
+            if (!silent) {
+              showToast(mergeRes && mergeRes.changedLocal
+                ? `已完成条目级合并（${state.posts.length} 条排期 · ${state.topics.length} 条选题）`
+                : '本地与云端已一致',
+                mergeRes && mergeRes.changedLocal ? 'success' : 'default', 2400);
+            }
+            return true;
+          }
+          if (remoteTs > localTs) {
             applyBackupData(remote, 'replace');
             touchLocalUpdatedAt(remoteTs || Date.now());
             gistSync.lastSyncAt = Date.now();
@@ -16823,15 +17871,34 @@ send();
 
         let lastErr = null;
         for (let i = 0; i < endpoints.length; i++) {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 12000);
+          const resolvedUrl = typeof v19ResolveXApiUrl === 'function' ? v19ResolveXApiUrl(endpoints[i]) : endpoints[i];
+          const tryUrls = resolvedUrl !== endpoints[i] ? [resolvedUrl, endpoints[i]] : [endpoints[i]];
+          let res = null;
+          let fetchErr = null;
+          for (let j = 0; j < tryUrls.length; j++) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 12000);
+            try {
+              res = await fetch(tryUrls[j], {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' },
+                signal: ctrl.signal
+              });
+              clearTimeout(timer);
+              if (!res.ok && j === 0 && tryUrls.length > 1) { res = null; continue; }
+              break;
+            } catch (fe) {
+              clearTimeout(timer);
+              fetchErr = fe;
+              res = null;
+              if (j === 0 && tryUrls.length > 1) continue;
+            }
+          }
+          if (!res) {
+            lastErr = fetchErr || new Error('网络异常，请稍后再试');
+            continue;
+          }
           try {
-            const res = await fetch(endpoints[i], {
-              method: 'GET',
-              headers: { 'Accept': 'application/json' },
-              signal: ctrl.signal
-            });
-            clearTimeout(timer);
             if (res.status === 404) {
               lastErr = new Error('推文不存在或账号为私密');
               continue;
@@ -16927,7 +17994,10 @@ send();
             hot: nextViews > 0 ? computeAutoRating(nextViews) === 3 : !!prev.hot,
             rating: computeAutoRating(nextViews),
             fetchedAt: Date.now(),
-            updatedAt: changed ? Date.now() : (prev.updatedAt || Date.now())
+            updatedAt: changed ? Date.now() : (prev.updatedAt || Date.now()),
+            history: typeof v19AppendStatsHistory === 'function'
+              ? v19AppendStatsHistory(prev.history, { ts: Date.now(), views: nextViews, likes: nextLikes, bookmarks: nextBookmarks, eng: nextLikes + nextRetweets + nextReplies + nextBookmarks })
+              : (Array.isArray(prev.history) ? prev.history : [])
           };
 
           if (changed || !quietUI) {
@@ -17381,6 +18451,7 @@ send();
                   <span>赞 ${formatStatNum(s.likes)}</span>
                   <span>藏 ${formatStatNum(s.bookmarks)}</span>
                   <span class="an-er-pill">ER ${er}%</span>
+                  <button type="button" class="btn-mini" data-an-curve-id="${escapeHtml(activePost.id)}">📈 曲线</button>
                 </div>
               `;
             }
@@ -17535,6 +18606,7 @@ send();
                   ${s.url
                     ? `<a class="an-rank-ext" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="打开原帖" aria-label="打开原帖"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>`
                     : '<span class="an-rank-ext is-empty" aria-hidden="true"></span>'}
+                  <button type="button" class="an-curve-btn" data-an-curve-id="${escapeHtml(p.id)}" title="查看起量曲线" aria-label="查看起量曲线"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></button>
                 </div>
               `;
             }).join('');
@@ -17545,6 +18617,7 @@ send();
                   <span>标题与互动结构</span>
                   <span class="col-r">${sortColLabel}</span>
                   <span class="col-c">评级</span>
+                  <span></span>
                   <span></span>
                 </div>
                 ${rowsHtml}
@@ -17735,6 +18808,7 @@ send();
       }
 
       setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
         updateClocks();
         tickCount++;
         checkDueReminders(false);
@@ -17749,7 +18823,7 @@ send();
       }, 1000);
 
       // Pull remote changes from other devices
-      setInterval(() => { syncTick(); }, 4000);
+      setInterval(() => { if (document.visibilityState === 'visible') syncTick(); }, 4000);
       setInterval(() => {
         if (sync.standalone && isGistSyncConfigured() && gistSync.gistId && !gistSync.pushTimer && document.visibilityState === 'visible') {
           pullFromGist(false, true);
@@ -17757,6 +18831,8 @@ send();
       }, 15000);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
+          updateClocks();
+          checkDueReminders(false);
           if (sync.standalone && isGistSyncConfigured() && gistSync.gistId) {
             pullFromGist(false, true);
           } else {
@@ -18237,6 +19313,9 @@ send();
       }
 
       async function fetchJsonWithTimeout(url, timeoutMs = 13000) {
+        if (typeof v19FetchXJson === 'function' && /^https:\/\/api\.(fx|vx)twitter\.com\//i.test(url)) {
+          return v19FetchXJson(url, timeoutMs);
+        }
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
@@ -18734,6 +19813,7 @@ send();
       }
 
       function matchesRadarTier(post, tier) {
+        if (tier === 'new') return !!(post && post.isNew);
         const v = Number(post.views) || 0;
         const l = Number(post.likes) || 0;
         if (tier === 'all') return true;
@@ -18753,6 +19833,8 @@ send();
         list = list.filter((p) => matchesRadarTier(p, radarState.tier));
         if (radarState.sort === 'likes') {
           list.sort((a, b) => (b.likes - a.likes) || (b.views - a.views));
+        } else if (radarState.sort === 'er') {
+          list.sort((a, b) => (typeof v19CalcRadarER === 'function' ? v19CalcRadarER(b) - v19CalcRadarER(a) : 0));
         } else if (radarState.sort === 'latest') {
           list.sort((a, b) => (b.createdAt - a.createdAt));
         } else {
@@ -18812,6 +19894,7 @@ send();
 
       function renderRadarUI() {
         if ($('tm-radar-count')) $('tm-radar-count').textContent = radarState.creators.length;
+        if (typeof v19FormatRadarNewMetaUI === 'function') v19FormatRadarNewMetaUI();
 
         const cWrap = $('radar-creators-list');
         if (cWrap) {
@@ -18878,6 +19961,7 @@ send();
                 <div class="card-badges">
                   <span class="badge badge-jp">@${escapeHtml(p.handle)}</span>
                   ${rating ? `<span class="auto-rating-pill r-${rating}">${autoRatingText(rating)}</span>` : ''}
+                  ${p.isNew ? '<span class="v19-radar-new-badge">NEW</span>' : ''}
                   ${p.part2Text ? '<span class="badge badge-status-todo">含 2/2 续帖</span>' : ''}
                 </div>
                 <span class="card-time-sub" style="font-family:var(--mono);">${dateStr}</span>
@@ -18889,6 +19973,7 @@ send();
                 <span class="radar-metric-chip">↻ 转 ${formatStatNum(p.retweets)}</span>
                 ${p.bookmarks ? `<span class="radar-metric-chip">🔖 藏 ${formatStatNum(p.bookmarks)}</span>` : ''}
                 <span class="radar-metric-chip">💬 回 ${formatStatNum(p.replies)}</span>
+                ${p.views > 0 && typeof v19CalcRadarER === 'function' ? `<span class="radar-metric-chip v19-er-chip">⚡ 互动率 ${(v19CalcRadarER(p) * 100).toFixed(1)}%</span>` : ''}
               </div>
 
               <div class="post-part">
@@ -18932,6 +20017,7 @@ send();
               const posts = await fetchCreatorViralPosts(h);
               // Merge into radarState.posts (dedupe by id)
               const map = new Map(radarState.posts.map((p) => [p.id, p]));
+              if (typeof v19TagRadarScanIncremental === 'function') v19TagRadarScanIncremental(h, posts);
               posts.forEach((p) => {
                 const prev = map.get(p.id);
                 if (prev && prev.part2Text && !p.part2Text) p.part2Text = prev.part2Text;
@@ -19049,9 +20135,10 @@ send();
         '7. Return valid JSON ONLY matching the requested schema.'
       ].join('\n');
 
-      async function generateArticleFromTopic({ topic, format, moodKey, extraNote }) {
+      async function generateArticleFromTopic({ topic, format, moodKey, extraNote, useViralDna }) {
         if (!geminiConfig.apiKey) {
-          const err = new Error('尚未配置 Gemini API Key，请先在「回帖助手」右上角配置密钥');
+          if (typeof openSettingsHub === 'function') openSettingsHub('gemini');
+          const err = new Error('尚未配置 Gemini API Key，已在「设置中心」打开配置面板');
           err.code = 'missing_key';
           throw err;
         }
@@ -19061,6 +20148,9 @@ send();
           `Target format: ${format === 'single' ? 'single (单帖, part2 must be "")' : 'thread (1/2 + 2/2 串推)'}`,
           `Target mood / tone style: ${mood.label} (${mood.key})`,
           extraNote ? `Extra creator instructions: ${extraNote}` : '',
+          (useViralDna && typeof pickViralStyleSamples === 'function' && typeof v19BuildViralDnaPromptBlock === 'function')
+            ? v19BuildViralDnaPromptBlock(pickViralStyleSamples(moodKey, 3))
+            : '',
           'Topic inspiration (rewrite into a 100% original Japanese X story):',
           `Title: ${topic.title || ''}`,
           topic.snippet ? `Reference notes / hook:
@@ -19193,6 +20283,17 @@ ${topic.snippet}` : ''
               </div>
             </div>
 
+            <div class="v19-viral-dna-box" id="aiw-viral-dna-box">
+              <div class="v19-card-head">
+                <label class="v19-switch-label" style="font-size:12px;">
+                  <input type="checkbox" id="aiw-viral-dna-check" checked />
+                  <span id="aiw-viral-dna-label">✦ 学习我的历史爆款文风（检测中…）</span>
+                </label>
+                <button type="button" class="btn-mini" id="btn-aiw-dna-toggle">查看范本</button>
+              </div>
+              <div class="v19-viral-dna-preview hidden" id="aiw-viral-dna-preview"></div>
+            </div>
+
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn-primary" id="btn-aiw-generate" style="flex:1 1 180px;">
                 <span>✦ Gemini 生成原创日语文章</span>
@@ -19249,10 +20350,33 @@ ${topic.snippet}` : ''
             });
           });
 
+          const syncAiwViralDna = () => {
+            const chk = $('aiw-viral-dna-check');
+            const lbl = $('aiw-viral-dna-label');
+            const prv = $('aiw-viral-dna-preview');
+            if (!lbl || typeof pickViralStyleSamples !== 'function') return;
+            const samples = pickViralStyleSamples(selectedMood, 3);
+            if (samples.length) {
+              lbl.textContent = `✦ 学习我的历史爆款文风（已匹配 ${samples.length} 篇高表现帖）`;
+              if (chk) chk.disabled = false;
+              if (prv) {
+                prv.innerHTML = samples.map((s) => `<div class="v19-viral-sample-item"><strong>${escapeHtml(s.tag)}</strong> · 曝光 ${formatStatNum(s.views)}<div style="opacity:.85;">${escapeHtml(s.part1.slice(0, 72))}${s.part1.length > 72 ? '…' : ''}</div></div>`).join('');
+              }
+            } else {
+              lbl.textContent = '✦ 学习我的历史爆款文风（暂无 ≥1k 曝光的已发参考帖）';
+              if (chk) { chk.checked = false; chk.disabled = true; }
+              if (prv) prv.innerHTML = '<div>绑定已发推文并抓取到 ≥1,000 曝光的数据后，AI 会自动学习你的叙事节奏。</div>';
+            }
+          };
+          syncAiwViralDna();
+          $('btn-aiw-dna-toggle')?.addEventListener('click', () => {
+            $('aiw-viral-dna-preview')?.classList.toggle('hidden');
+          });
           document.querySelectorAll('[data-aiw-mood]').forEach((b) => {
             b.addEventListener('click', () => {
               selectedMood = b.dataset.aiwMood;
               document.querySelectorAll('[data-aiw-mood]').forEach((x) => x.classList.toggle('active', x === b));
+              syncAiwViralDna();
             });
           });
 
@@ -19273,7 +20397,8 @@ ${topic.snippet}` : ''
             if (st) st.textContent = '正在构思原创反转与地道日语台词…';
             try {
               const extraNote = ($('aiw-extra-note') && $('aiw-extra-note').value.trim()) || '';
-              generated = await generateArticleFromTopic({ topic, format: selectedFormat, moodKey: selectedMood, extraNote });
+              const useViralDna = !!($('aiw-viral-dna-check') && $('aiw-viral-dna-check').checked);
+              generated = await generateArticleFromTopic({ topic, format: selectedFormat, moodKey: selectedMood, extraNote, useViralDna });
               $('aiw-result-box')?.classList.remove('hidden');
               $('aiw-p2-wrap')?.classList.toggle('hidden', selectedFormat === 'single');
               if ($('aiw-out-title')) $('aiw-out-title').value = generated.title;
@@ -19360,6 +20485,7 @@ ${topic.snippet}` : ''
         if (rmBtn) {
           e.stopPropagation();
           const h = rmBtn.dataset.radarRemove;
+          if (typeof v19RecordDeleteTombstone === 'function') v19RecordDeleteTombstone('creator', h);
           radarState.creators = radarState.creators.filter((c) => c.handle.toLowerCase() !== h.toLowerCase());
           radarState.posts = radarState.posts.filter((p) => (p.handle || '').toLowerCase() !== h.toLowerCase());
           if (radarState.selectedHandle.toLowerCase() === h.toLowerCase()) radarState.selectedHandle = 'ALL';
@@ -19661,10 +20787,2607 @@ ${topic.snippet}` : ''
         }
       }, 320);
 
+      // =====================================================================
+      // V19 CORE: Settings Hub, Item-Level Gist Merge, Snapshots, Undo,
+      //           Custom X Proxy, .ics Export, Due Webhooks & Perf Lite
+      // =====================================================================
+      var V19_DELETED_IDS_KEY = 'x_scheduler_deleted_ids_v1';
+      var V19_SNAPSHOTS_KEY = 'x_scheduler_auto_snapshots_v1';
+      var V19_PROXY_KEY = 'x_scheduler_proxy_cfg_v1';
+      var V19_WEBHOOK_KEY = 'x_scheduler_webhook_cfg_v1';
+      var V19_TOMBSTONE_TTL_MS = 30 * 24 * 3600 * 1000;
+      var V19_MAX_SNAPSHOTS = 5;
+      var V19_AUTO_SNAP_THROTTLE_MS = 15 * 60 * 1000;
+      var V19_MAX_UNDO = 20;
+
+      var v19State = {
+        tombstones: { posts: {}, topics: {}, creators: {} },
+        postHashes: new Map(),
+        topicHashes: new Map(),
+        undoStack: [],
+        webhookNotifiedIds: new Set(),
+        lastAutoSnapAt: 0,
+        suppressHashTrack: false,
+        proxyCfg: { enabled: false, baseUrl: '' },
+        webhookCfg: { enabled: false, type: 'bark', url: '', tgToken: '', tgChatId: '' }
+      };
+
+      var CF_WORKER_TEMPLATE = `export default {
+  async fetch(request) {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { headers: corsHeaders() });
+    }
+    const reqUrl = new URL(request.url);
+    const target = reqUrl.searchParams.get('url') || '';
+    if (!target) return new Response('Missing ?url=', { status: 400, headers: corsHeaders() });
+    let t;
+    try { t = new URL(target); } catch { return new Response('Bad url', { status: 400, headers: corsHeaders() }); }
+    const allowed = ['api.fxtwitter.com', 'api.vxtwitter.com'];
+    if (t.protocol !== 'https:' || !allowed.includes(t.hostname)) {
+      return new Response('Host not allowed', { status: 403, headers: corsHeaders() });
+    }
+    const cache = caches.default;
+    const cacheKey = new Request(t.toString(), { method: 'GET' });
+    const cached = await cache.match(cacheKey);
+    if (cached) return withCors(cached);
+    const upstream = await fetch(t.toString(), {
+      headers: { 'Accept': 'application/json', 'User-Agent': 'x-post-studio-proxy/1.0' }
+    });
+    const body = await upstream.arrayBuffer();
+    const res = new Response(body, {
+      status: upstream.status,
+      headers: {
+        'Content-Type': upstream.headers.get('Content-Type') || 'application/json; charset=utf-8',
+        'Cache-Control': upstream.ok ? 'public, max-age=60' : 'no-store',
+        ...corsHeaders()
+      }
+    });
+    if (upstream.ok) await cache.put(cacheKey, res.clone());
+    return res;
+  }
+};
+function corsHeaders() {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Accept'
+  };
+}
+function withCors(res) {
+  const h = new Headers(res.headers);
+  Object.entries(corsHeaders()).forEach(([k, v]) => h.set(k, v));
+  return new Response(res.body, { status: res.status, headers: h });
+}`;
+
+      function v19LoadConfigs() {
+        try {
+          const tb = JSON.parse(localStorage.getItem(V19_DELETED_IDS_KEY) || 'null');
+          if (tb && typeof tb === 'object') {
+            v19State.tombstones = {
+              posts: tb.posts && typeof tb.posts === 'object' ? tb.posts : {},
+              topics: tb.topics && typeof tb.topics === 'object' ? tb.topics : {},
+              creators: tb.creators && typeof tb.creators === 'object' ? tb.creators : {}
+            };
+          }
+        } catch (e) {}
+        v19PruneTombstones();
+        try {
+          const px = JSON.parse(localStorage.getItem(V19_PROXY_KEY) || 'null');
+          if (px && typeof px === 'object') {
+            v19State.proxyCfg = { enabled: !!px.enabled, baseUrl: String(px.baseUrl || '').trim() };
+          }
+        } catch (e) {}
+        try {
+          const wh = JSON.parse(localStorage.getItem(V19_WEBHOOK_KEY) || 'null');
+          if (wh && typeof wh === 'object') {
+            v19State.webhookCfg = {
+              enabled: !!wh.enabled,
+              type: ['bark', 'telegram', 'generic'].includes(wh.type) ? wh.type : 'bark',
+              url: String(wh.url || '').trim(),
+              tgToken: String(wh.tgToken || '').trim(),
+              tgChatId: String(wh.tgChatId || '').trim()
+            };
+          }
+        } catch (e) {}
+      }
+
+      function v19SaveTombstones() {
+        try { localStorage.setItem(V19_DELETED_IDS_KEY, JSON.stringify(v19State.tombstones)); } catch (e) {}
+      }
+
+      function v19PruneTombstones() {
+        const cutoff = Date.now() - V19_TOMBSTONE_TTL_MS;
+        ['posts', 'topics', 'creators'].forEach((k) => {
+          const bag = v19State.tombstones[k] || {};
+          Object.keys(bag).forEach((id) => {
+            if ((Number(bag[id]) || 0) < cutoff) delete bag[id];
+          });
+        });
+      }
+
+      function v19RecordDeleteTombstone(kind, id) {
+        if (!id || !v19State) return;
+        if (!id) return;
+        const bucket = kind === 'post' ? 'posts' : (kind === 'topic' ? 'topics' : (kind === 'creator' ? 'creators' : ''));
+        if (!bucket) return;
+        const key = bucket === 'creators' ? String(id).replace(/^@/, '').trim().toLowerCase() : String(id);
+        v19State.tombstones[bucket][key] = Date.now();
+        v19SaveTombstones();
+      }
+
+      function v19ClearDeleteTombstone(kind, id) {
+        if (!id) return;
+        const bucket = kind === 'post' ? 'posts' : (kind === 'topic' ? 'topics' : (kind === 'creator' ? 'creators' : ''));
+        if (!bucket) return;
+        const key = bucket === 'creators' ? String(id).replace(/^@/, '').trim().toLowerCase() : String(id);
+        if (v19State.tombstones[bucket][key]) {
+          delete v19State.tombstones[bucket][key];
+          v19SaveTombstones();
+        }
+      }
+
+      function v19StableHash(item) {
+        if (!item || typeof item !== 'object') return '';
+        const copy = {};
+        Object.keys(item).sort().forEach((k) => {
+          if (k === 'updatedAt') return;
+          copy[k] = item[k];
+        });
+        try { return JSON.stringify(copy); } catch (e) { return ''; }
+      }
+
+      function v19ReindexItemHashes() {
+        if (!v19State) return;
+        v19State.postHashes = new Map();
+        (state.posts || []).forEach((p) => {
+          if (p && p.id) v19State.postHashes.set(p.id, v19StableHash(p));
+        });
+        v19State.topicHashes = new Map();
+        (state.topics || []).forEach((t) => {
+          if (t && t.id) v19State.topicHashes.set(t.id, v19StableHash(t));
+        });
+      }
+
+      function v19SyncOnSavePosts() {
+        if (!v19State || v19State.suppressHashTrack) return;
+        if (v19State.suppressHashTrack) return;
+        const now = Date.now();
+        const curIds = new Set();
+        (state.posts || []).forEach((p) => {
+          if (!p || !p.id) return;
+          curIds.add(p.id);
+          const h = v19StableHash(p);
+          const prevH = v19State.postHashes.get(p.id);
+          if (prevH === undefined) {
+            if (!p.updatedAt) p.updatedAt = p.createdAt || now;
+            delete v19State.tombstones.posts[p.id];
+            v19State.postHashes.set(p.id, h);
+          } else if (prevH !== h) {
+            p.updatedAt = now;
+            v19State.postHashes.set(p.id, h);
+          }
+        });
+        let tbChanged = false;
+        v19State.postHashes.forEach((_, oldId) => {
+          if (!curIds.has(oldId)) {
+            v19State.tombstones.posts[oldId] = now;
+            v19State.postHashes.delete(oldId);
+            tbChanged = true;
+          }
+        });
+        if (tbChanged) v19SaveTombstones();
+        v19SaveAutoSnapshot('自动定时快照', false);
+      }
+
+      function v19SyncOnSaveTopics() {
+        if (v19State.suppressHashTrack) return;
+        const now = Date.now();
+        const curIds = new Set();
+        (state.topics || []).forEach((t) => {
+          if (!t || !t.id) return;
+          curIds.add(t.id);
+          const h = v19StableHash(t);
+          const prevH = v19State.topicHashes.get(t.id);
+          if (prevH === undefined) {
+            if (!t.updatedAt) t.updatedAt = t.createdAt || now;
+            delete v19State.tombstones.topics[t.id];
+            v19State.topicHashes.set(t.id, h);
+          } else if (prevH !== h) {
+            t.updatedAt = now;
+            v19State.topicHashes.set(t.id, h);
+          }
+        });
+        let tbChanged = false;
+        v19State.topicHashes.forEach((_, oldId) => {
+          if (!curIds.has(oldId)) {
+            v19State.tombstones.topics[oldId] = now;
+            v19State.topicHashes.delete(oldId);
+            tbChanged = true;
+          }
+        });
+        if (tbChanged) v19SaveTombstones();
+        v19SaveAutoSnapshot('自动定时快照', false);
+      }
+
+      function v19ApplyPerfLite() {
+        if (!state || !state.prefs) return;
+        if (state.prefs.perfLite === undefined) {
+          state.prefs.perfLite = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        }
+        document.documentElement.classList.toggle('perf-lite', !!state.prefs.perfLite);
+      }
+
+      function v19SyncSettingsBadge() {
+        const btn = $('btn-settings-hub');
+        if (btn) btn.classList.toggle('has-gemini-key', !!(typeof geminiConfig !== 'undefined' && geminiConfig.apiKey));
+      }
+
+      // ---------- Rolling Auto-Snapshots (max 5) ----------
+      function v19LoadSnapshots() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(V19_SNAPSHOTS_KEY) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+
+      function v19SaveAutoSnapshot(reason, force) {
+        if (!v19State) return false;
+        const now = Date.now();
+        if (!force && now - v19State.lastAutoSnapAt < V19_AUTO_SNAP_THROTTLE_MS) return false;
+        v19State.lastAutoSnapAt = now;
+        try {
+          const list = v19LoadSnapshots();
+          const payload = {
+            version: 4,
+            updatedAt: now,
+            exportedAt: new Date(now).toISOString(),
+            posts: clone(state.posts || []),
+            topics: clone(state.topics || []),
+            customTimes: clone(state.customTimes || []),
+            dailyTimes: normalizeDailyTimes(state.dailyTimes || []),
+            trash: clone(state.trash || []),
+            customLabels: {
+              moodLabels: state.prefs.moodLabels ? clone(state.prefs.moodLabels) : null,
+              topicQuickTags: state.prefs.topicQuickTags ? clone(state.prefs.topicQuickTags) : null
+            },
+            trackedCreators: typeof radarState !== 'undefined' ? clone(radarState.creators || []) : []
+          };
+          list.unshift({
+            id: 'snap_' + now + '_' + Math.random().toString(36).slice(2, 6),
+            reason: String(reason || '自动快照'),
+            createdAt: now,
+            postCount: payload.posts.length,
+            topicCount: payload.topics.length,
+            payload
+          });
+          localStorage.setItem(V19_SNAPSHOTS_KEY, JSON.stringify(list.slice(0, V19_MAX_SNAPSHOTS)));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function v19RestoreSnapshot(snapId) {
+        const list = v19LoadSnapshots();
+        const found = list.find((s) => s.id === snapId);
+        if (!found || !found.payload) return false;
+        v19PushUndo('恢复历史快照');
+        v19State.suppressHashTrack = true;
+        try {
+          applyBackupData(found.payload, 'replace');
+          v19ReindexItemHashes();
+        } finally {
+          v19State.suppressHashTrack = false;
+        }
+        touchLocalUpdatedAt(Date.now());
+        scheduleSync();
+        showToast(`已恢复快照（${found.postCount} 条排期 · ${found.topicCount} 条选题）`, 'success', 2600);
+        return true;
+      }
+
+      // ---------- In-Memory Undo Stack ----------
+      function v19UpdateUndoBtn() {
+        const btn = $('btn-undo-action');
+        if (!btn) return;
+        const top = v19State.undoStack[v19State.undoStack.length - 1];
+        btn.classList.toggle('hidden', !top);
+        if (top) {
+          btn.title = `撤销：${top.label}（Ctrl/Cmd + Z）`;
+          btn.setAttribute('aria-label', `撤销 ${top.label}`);
+        }
+      }
+
+      function v19PushUndo(label) {
+        try {
+          v19State.undoStack.push({
+            label: String(label || '上一步操作'),
+            ts: Date.now(),
+            posts: clone(state.posts || []),
+            topics: clone(state.topics || []),
+            customTimes: clone(state.customTimes || []),
+            dailyTimes: clone(state.dailyTimes || []),
+            tombstones: clone(v19State.tombstones),
+            formPart1: $('input-part1') ? $('input-part1').value : '',
+            formPart2: $('input-part2') ? $('input-part2').value : '',
+            formTag: $('input-tag') ? $('input-tag').value : ''
+          });
+          if (v19State.undoStack.length > V19_MAX_UNDO) {
+            v19State.undoStack.shift();
+          }
+          v19UpdateUndoBtn();
+        } catch (e) {}
+      }
+
+      function v19PerformUndo() {
+        if (!v19State.undoStack.length) {
+          showToast('没有可撤销的操作', 'default', 1600);
+          return false;
+        }
+        const entry = v19State.undoStack.pop();
+        v19State.suppressHashTrack = true;
+        try {
+          state.posts = entry.posts;
+          state.topics = entry.topics;
+          state.customTimes = entry.customTimes;
+          state.dailyTimes = entry.dailyTimes;
+          v19State.tombstones = entry.tombstones || { posts: {}, topics: {}, creators: {} };
+          v19SaveTombstones();
+          if (entry.label === '替换开头钩子' || entry.label === '应用 AI 润色') {
+            if ($('input-part1')) { $('input-part1').value = entry.formPart1; $('input-part1').dispatchEvent(new Event('input', { bubbles: true })); }
+            if ($('input-part2')) { $('input-part2').value = entry.formPart2; $('input-part2').dispatchEvent(new Event('input', { bubbles: true })); }
+            if ($('input-tag')) $('input-tag').value = entry.formTag;
+          }
+          writeLocalCache();
+          v19ReindexItemHashes();
+        } finally {
+          v19State.suppressHashTrack = false;
+        }
+        touchLocalUpdatedAt(Date.now());
+        scheduleSync();
+        renderAll();
+        if (state.view === 'analytics' && typeof renderAnalytics === 'function') renderAnalytics();
+        if (typeof v19DecorateQueueCardsForBatch === 'function') v19DecorateQueueCardsForBatch();
+        v19UpdateUndoBtn();
+        showToast(`已撤销：${entry.label}`, 'success', 2200);
+        return true;
+      }
+
+      // ---------- Item-Level Gist Merge (prevents dual-device overwrite) ----------
+      function v19ItemTs(item) {
+        if (!item || typeof item !== 'object') return 0;
+        return Number(item.updatedAt) || Number(item.stats && item.stats.updatedAt) || Number(item.stats && item.stats.fetchedAt) || Number(item.createdAt) || Number(item.addedAt) || 0;
+      }
+
+      function v19MergeStatsObjects(localStats, remoteStats) {
+        if (!localStats) return remoteStats ? clone(remoteStats) : undefined;
+        if (!remoteStats) return clone(localStats);
+        const lTs = Number(localStats.fetchedAt) || Number(localStats.updatedAt) || 0;
+        const rTs = Number(remoteStats.fetchedAt) || Number(remoteStats.updatedAt) || 0;
+        const base = clone(rTs >= lTs ? remoteStats : localStats);
+        const hAll = []
+          .concat(Array.isArray(localStats.history) ? localStats.history : [])
+          .concat(Array.isArray(remoteStats.history) ? remoteStats.history : [])
+          .filter((pt) => pt && Number(pt.ts) > 0)
+          .sort((a, b) => Number(a.ts) - Number(b.ts));
+        if (hAll.length) {
+          const dedup = [];
+          hAll.forEach((pt) => {
+            const last = dedup[dedup.length - 1];
+            if (!last || Number(pt.ts) - Number(last.ts) >= 5 * 60 * 1000) {
+              dedup.push(clone(pt));
+            } else if ((Number(pt.views) || 0) >= (Number(last.views) || 0)) {
+              dedup[dedup.length - 1] = clone(pt);
+            }
+          });
+          base.history = dedup.slice(-24);
+        }
+        return base;
+      }
+
+      function v19MergeById(localArr, remoteArr, tombstoneMap, isPost) {
+        const localMap = new Map();
+        const remoteMap = new Map();
+        (localArr || []).forEach((it) => { if (it && it.id) localMap.set(it.id, it); });
+        (remoteArr || []).forEach((it) => { if (it && it.id) remoteMap.set(it.id, it); });
+
+        const allIds = new Set([...localMap.keys(), ...remoteMap.keys()]);
+        const hasRealLocal = (localArr || []).some((x) => x && !x.isSample);
+        const hasRealRemote = (remoteArr || []).some((x) => x && !x.isSample);
+        const dropSamples = hasRealLocal || hasRealRemote;
+        const merged = [];
+
+        allIds.forEach((id) => {
+          const l = localMap.get(id);
+          const r = remoteMap.get(id);
+          const winnerGuess = (l && r) ? (v19ItemTs(r) >= v19ItemTs(l) ? r : l) : (l || r);
+          if (dropSamples && winnerGuess && winnerGuess.isSample) return;
+          const delTs = Number((tombstoneMap || {})[id]) || 0;
+          const maxItemTs = Math.max(v19ItemTs(l), v19ItemTs(r));
+          if (delTs && delTs > maxItemTs) return;
+
+          if (l && r) {
+            const lTs = v19ItemTs(l);
+            const rTs = v19ItemTs(r);
+            const out = clone(rTs >= lTs ? r : l);
+            if (isPost) {
+              const ms = v19MergeStatsObjects(l.stats, r.stats);
+              if (ms) out.stats = ms;
+            }
+            merged.push(out);
+          } else {
+            merged.push(clone(l || r));
+          }
+        });
+        return merged;
+      }
+
+      function v19MergeRemotePayload(remote) {
+        if (!v19State) return { changedLocal: false, needsPushBack: false };
+        if (!remote || typeof remote !== 'object') return { changedLocal: false, needsPushBack: false };
+        const remoteTs = Number(remote.updatedAt) || Date.parse(remote.exportedAt || '') || 0;
+        const localTs = getLocalUpdatedAt();
+
+        // Merge tombstones
+        const rTb = (remote.deletedIds && typeof remote.deletedIds === 'object') ? remote.deletedIds : {};
+        const mergedTb = { posts: {}, topics: {}, creators: {} };
+        ['posts', 'topics', 'creators'].forEach((bucket) => {
+          const lb = v19State.tombstones[bucket] || {};
+          const rb = rTb[bucket] && typeof rTb[bucket] === 'object' ? rTb[bucket] : {};
+          const keys = new Set([...Object.keys(lb), ...Object.keys(rb)]);
+          keys.forEach((k) => {
+            mergedTb[bucket][k] = Math.max(Number(lb[k]) || 0, Number(rb[k]) || 0);
+          });
+        });
+
+        const mergedPosts = v19MergeById(state.posts, Array.isArray(remote.posts) ? remote.posts : [], mergedTb.posts, true);
+        const mergedTopics = v19MergeById(state.topics, Array.isArray(remote.topics) ? remote.topics : [], mergedTb.topics, false);
+
+        // Merge trackedCreators by lowercase handle
+        const localCreators = typeof radarState !== 'undefined' ? (radarState.creators || []) : [];
+        const remoteCreators = Array.isArray(remote.trackedCreators) ? remote.trackedCreators : [];
+        const cMap = new Map();
+        localCreators.forEach((c) => { if (c && c.handle) cMap.set(c.handle.toLowerCase(), clone(c)); });
+        remoteCreators.forEach((c) => {
+          if (!c || !c.handle) return;
+          const k = c.handle.replace(/^@/, '').trim().toLowerCase();
+          const prev = cMap.get(k);
+          const norm = {
+            handle: c.handle.replace(/^@/, '').trim(),
+            label: String(c.label || '').trim(),
+            tag: String(c.tag || '').trim(),
+            addedAt: Number(c.addedAt) || Date.now(),
+            lastScannedAt: Number(c.lastScannedAt) || 0,
+            postCount: Number(c.postCount) || 0,
+            updatedAt: Number(c.updatedAt) || Number(c.lastScannedAt) || Number(c.addedAt) || 0
+          };
+          if (!prev) {
+            cMap.set(k, norm);
+          } else if (v19ItemTs(norm) >= v19ItemTs(prev)) {
+            cMap.set(k, norm);
+          }
+        });
+        const mergedCreators = [];
+        cMap.forEach((c, k) => {
+          const delTs = Number(mergedTb.creators[k]) || 0;
+          if (delTs && delTs > v19ItemTs(c)) return;
+          mergedCreators.push(c);
+        });
+
+        // Merge customTimes by id || time
+        const ctMap = new Map();
+        (state.customTimes || []).forEach((c) => { if (c && c.time) ctMap.set(c.id || c.time, clone(c)); });
+        (Array.isArray(remote.customTimes) ? remote.customTimes : []).forEach((c) => {
+          if (c && c.time && !ctMap.has(c.id || c.time)) ctMap.set(c.id || c.time, clone(c));
+        });
+        const mergedCustomTimes = Array.from(ctMap.values());
+
+        // Merge optional replyPersonas & footerTemplates if helper modules are loaded
+        let personasChanged = false;
+        if (Array.isArray(remote.replyPersonas) && typeof v19MergeReplyPersonas === 'function') {
+          personasChanged = v19MergeReplyPersonas(remote.replyPersonas);
+        }
+        let footerChanged = false;
+        if (Array.isArray(remote.footerTemplates) && typeof v19MergeFooterTemplates === 'function') {
+          footerChanged = v19MergeFooterTemplates(remote.footerTemplates);
+        }
+
+        const normArr = (arr) => JSON.stringify((arr || []).slice().sort((a, b) => String(a.id || a.handle || a.time).localeCompare(String(b.id || b.handle || b.time))));
+        const changedLocal =
+          normArr(mergedPosts) !== normArr(state.posts) ||
+          normArr(mergedTopics) !== normArr(state.topics) ||
+          normArr(mergedCreators) !== normArr(localCreators) ||
+          normArr(mergedCustomTimes) !== normArr(state.customTimes) ||
+          (remoteTs > localTs && Array.isArray(remote.dailyTimes) && remote.dailyTimes.length > 0 &&
+            JSON.stringify(normalizeDailyTimes(remote.dailyTimes)) !== JSON.stringify(normalizeDailyTimes(state.dailyTimes))) ||
+          (remoteTs > localTs && remote.customLabels && JSON.stringify(remote.customLabels) !== JSON.stringify({
+            moodLabels: state.prefs.moodLabels || null,
+            topicQuickTags: state.prefs.topicQuickTags || null
+          })) ||
+          personasChanged || footerChanged;
+
+        const needsPushBack =
+          normArr(mergedPosts) !== normArr(Array.isArray(remote.posts) ? remote.posts : []) ||
+          normArr(mergedTopics) !== normArr(Array.isArray(remote.topics) ? remote.topics : []) ||
+          normArr(mergedCreators) !== normArr(remoteCreators) ||
+          (localTs > remoteTs);
+
+        v19State.tombstones = mergedTb;
+        v19PruneTombstones();
+        v19SaveTombstones();
+
+        if (changedLocal) {
+          v19SaveAutoSnapshot('云端合并前自动快照', true);
+          v19State.suppressHashTrack = true;
+          try {
+            state.posts = mergedPosts;
+            state.topics = mergedTopics;
+            state.customTimes = mergedCustomTimes;
+            if (remoteTs > localTs && Array.isArray(remote.dailyTimes) && remote.dailyTimes.length) {
+              state.dailyTimes = normalizeDailyTimes(clone(remote.dailyTimes));
+            }
+            if (remoteTs > localTs && remote.customLabels && typeof remote.customLabels === 'object') {
+              if (remote.customLabels.moodLabels) state.prefs.moodLabels = clone(remote.customLabels.moodLabels);
+              if (Array.isArray(remote.customLabels.topicQuickTags) && remote.customLabels.topicQuickTags.length) {
+                state.prefs.topicQuickTags = clone(remote.customLabels.topicQuickTags);
+              }
+            }
+            if (typeof radarState !== 'undefined') {
+              radarState.creators = mergedCreators;
+              saveRadarCreators(false);
+            }
+            writeLocalCache();
+            v19ReindexItemHashes();
+          } finally {
+            v19State.suppressHashTrack = false;
+          }
+          renderAll();
+          if (typeof renderRadarUI === 'function') renderRadarUI();
+          if (state.view === 'analytics' && typeof renderAnalytics === 'function') renderAnalytics();
+          updateTrashBadge();
+        }
+
+        const nextTs = Math.max(localTs, remoteTs, changedLocal || needsPushBack ? Date.now() : 0);
+        if (nextTs) touchLocalUpdatedAt(nextTs);
+        return { changedLocal, needsPushBack };
+      }
+
+      // ---------- Custom FxTwitter / VxTwitter Proxy Rewriter ----------
+      function v19ResolveXApiUrl(rawUrl) {
+        if (!v19State) return rawUrl;
+        const cfg = v19State.proxyCfg;
+        if (!cfg || !cfg.enabled || !cfg.baseUrl) return rawUrl;
+        const base = cfg.baseUrl.replace(/\/+$/, '');
+        if (!/^https?:\/\//i.test(base)) return rawUrl;
+        return `${base}/?url=${encodeURIComponent(rawUrl)}`;
+      }
+
+      async function v19FetchXJson(rawUrl, timeoutMs = 13000) {
+        if (!v19State) return { ok: false, status: 0, data: null };
+        const proxied = v19ResolveXApiUrl(rawUrl);
+        const candidates = proxied !== rawUrl ? [proxied, rawUrl] : [rawUrl];
+        let last = { ok: false, status: 0, data: null };
+        for (let i = 0; i < candidates.length; i++) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+          try {
+            const res = await fetch(candidates[i], {
+              method: 'GET',
+              headers: { 'Accept': 'application/json' },
+              signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) {
+              last = { ok: false, status: res.status, data: null };
+              // Fallback to direct on proxy failures (5xx, 403, 404, 429)
+              if (i === 0 && candidates.length > 1) continue;
+              return last;
+            }
+            const data = await res.json();
+            if (data && typeof data.code === 'number' && data.code >= 400) {
+              last = { ok: false, status: data.code, data };
+              if (i === 0 && candidates.length > 1) continue;
+              return last;
+            }
+            return { ok: true, status: res.status, data };
+          } catch (e) {
+            clearTimeout(timer);
+            last = { ok: false, status: 0, data: null, error: e };
+            if (i === 0 && candidates.length > 1) continue;
+          }
+        }
+        return last;
+      }
+
+      // ---------- .ics Calendar Export (RFC 5545 + VALARM) ----------
+      function v19IcsPad(n) { return String(n).padStart(2, '0'); }
+      function v19ToIcsUtc(ms) {
+        const d = new Date(ms);
+        return d.getUTCFullYear()
+          + v19IcsPad(d.getUTCMonth() + 1)
+          + v19IcsPad(d.getUTCDate()) + 'T'
+          + v19IcsPad(d.getUTCHours())
+          + v19IcsPad(d.getUTCMinutes())
+          + v19IcsPad(d.getUTCSeconds()) + 'Z';
+      }
+      function v19IcsEscape(str) {
+        return String(str || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/\r?\n/g, '\\n')
+          .replace(/,/g, '\\,')
+          .replace(/;/g, '\\;');
+      }
+
+      function v19BuildIcsContent(posts) {
+        const list = (posts || []).filter((p) => p && p.scheduledAt);
+        const nowStamp = v19ToIcsUtc(Date.now());
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//X Post Studio Gemini//CN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'X-WR-CALNAME:X 发帖排期工作台'
+        ];
+        list.forEach((p) => {
+          const mood = getMoodColor(p.color);
+          const startMs = Number(p.scheduledAt) || Date.now();
+          const endMs = startMs + 15 * 60 * 1000;
+          const summary = `[X发帖] ${p.tag || mood.label} (${p.format === 'thread' ? '1/2+2/2' : '单帖'})`;
+          const descParts = [
+            p.part1 ? `1/2:\n${p.part1}` : '',
+            p.part2 ? `2/2:\n${p.part2}` : '',
+            p.memo ? `备注: ${p.memo}` : ''
+          ].filter(Boolean);
+          lines.push(
+            'BEGIN:VEVENT',
+            `UID:xpost-${String(p.id).replace(/[^a-zA-Z0-9_-]/g, '')}@x-post-studio`,
+            `DTSTAMP:${nowStamp}`,
+            `DTSTART:${v19ToIcsUtc(startMs)}`,
+            `DTEND:${v19ToIcsUtc(endMs)}`,
+            `SUMMARY:${v19IcsEscape(summary)}`,
+            `DESCRIPTION:${v19IcsEscape(descParts.join('\n\n'))}`,
+            'BEGIN:VALARM',
+            'TRIGGER:-PT5M',
+            'ACTION:DISPLAY',
+            'DESCRIPTION:5分钟后发帖',
+            'END:VALARM',
+            'BEGIN:VALARM',
+            'TRIGGER:PT0M',
+            'ACTION:DISPLAY',
+            'DESCRIPTION:已到发帖时间，打开工作台一键复制',
+            'END:VALARM',
+            'END:VEVENT'
+          );
+        });
+        lines.push('END:VCALENDAR');
+        return lines.join('\r\n') + '\r\n';
+      }
+
+      function v19ExportPostsToIcs(posts) {
+        const list = (posts && posts.length ? posts : state.posts.filter((p) => p.status === 'pending'))
+          .filter((p) => p && p.scheduledAt)
+          .slice()
+          .sort((a, b) => a.scheduledAt - b.scheduledAt);
+        if (!list.length) {
+          showToast('没有可导出的待发排期', 'warn', 2200);
+          return false;
+        }
+        const ics = v19BuildIcsContent(list);
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `x-post-schedule-${getCSTDateKey(Date.now())}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`已导出 ${list.length} 条排期到系统日历（.ics）`, 'success', 2600);
+        return true;
+      }
+
+      // ---------- Due-Post Webhook Push (Bark / Telegram / Generic) ----------
+      async function v19SendWebhookMessage(title, body, cfgOverride) {
+        const cfg = cfgOverride || v19State.webhookCfg;
+        const text = `${title}\n${body}`;
+        if (cfg.type === 'bark') {
+          if (!cfg.url) throw new Error('请填写 Bark 推送地址');
+          const endpoint = cfg.url.replace(/\/+$/, '');
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ title, body, group: 'X排期', url: location.href })
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+          } catch (e) {
+            // Fallback GET format supported by Bark server
+            const fallbackUrl = `${endpoint}/${encodeURIComponent(title)}/${encodeURIComponent(body)}`;
+            const res2 = await fetch(fallbackUrl, { method: 'GET', mode: 'no-cors' });
+            if (!res2) throw e;
+          }
+          return true;
+        }
+        if (cfg.type === 'telegram') {
+          if (!cfg.tgToken || !cfg.tgChatId) throw new Error('请填写 Telegram Bot Token 与 Chat ID');
+          const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(cfg.tgToken)}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: cfg.tgChatId, text })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return true;
+        }
+        if (!cfg.url) throw new Error('请填写 Webhook URL');
+        const res = await fetch(cfg.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ msg_type: 'text', content: { text }, text, title, body })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return true;
+      }
+
+      async function dispatchDueWebhooks(duePosts) {
+        const cfg = v19State.webhookCfg;
+        if (!cfg || !cfg.enabled || !Array.isArray(duePosts) || !duePosts.length) return;
+        const fresh = duePosts.filter((p) => p && !v19State.webhookNotifiedIds.has(p.id));
+        if (!fresh.length) return;
+        fresh.forEach((p) => v19State.webhookNotifiedIds.add(p.id));
+        const first = fresh[0];
+        const preview = String(first.part1 || '').replace(/\s+/g, ' ').slice(0, 48);
+        const title = fresh.length === 1 ? 'X 发帖到点提醒' : `X 发帖到点提醒（${fresh.length} 条）`;
+        const body = fresh.length === 1
+          ? `${first.tag ? `[${first.tag}] ` : ''}${preview}`
+          : `首条：${first.tag ? `[${first.tag}] ` : ''}${preview}`;
+        try {
+          await v19SendWebhookMessage(title, body, cfg);
+        } catch (e) {}
+      }
+
+      // ---------- Unified Settings Hub Modal ----------
+      function openSettingsHub(initialTab) {
+        let activeTab = initialTab || 'gemini';
+        const snaps = v19LoadSnapshots();
+        const gistOk = typeof isGistSyncConfigured === 'function' && isGistSyncConfigured();
+        const gistLast = (typeof gistSync !== 'undefined' && gistSync.lastSyncAt) ? formatCSTLabel(gistSync.lastSyncAt) : '尚未同步';
+
+        const snapRowsHtml = snaps.length
+          ? snaps.map((s) => `
+              <div class="v19-snap-row">
+                <div class="v19-snap-meta">
+                  <strong>${escapeHtml(s.reason)}</strong>
+                  <span style="color:var(--text-muted);">${formatCSTLabel(s.createdAt)} · ${s.postCount} 条排期 · ${s.topicCount} 条选题</span>
+                </div>
+                <button type="button" class="btn-mini" data-v19-restore-snap="${escapeHtml(s.id)}">恢复此快照</button>
+              </div>
+            `).join('')
+          : '<div class="v19-hint">暂无历史快照，点击「立即新建快照」或发生重要同步/删除前会自动备份。</div>';
+
+        const html = `
+          <div class="v19-settings-wrap">
+            <div class="v19-tabs" role="tablist">
+              <button type="button" class="v19-tab-btn${activeTab === 'gemini' ? ' active' : ''}" data-v19-tab="gemini">✦ Gemini AI</button>
+              <button type="button" class="v19-tab-btn${activeTab === 'sync' ? ' active' : ''}" data-v19-tab="sync">☁ 云同步 & 快照</button>
+              <button type="button" class="v19-tab-btn${activeTab === 'notify' ? ' active' : ''}" data-v19-tab="notify">🔔 强提醒 & 日历</button>
+              <button type="button" class="v19-tab-btn${activeTab === 'perf' ? ' active' : ''}" data-v19-tab="perf">⚡ 代理 & 性能</button>
+            </div>
+
+            <div class="v19-tab-panel${activeTab === 'gemini' ? '' : ' hidden'}" data-v19-panel="gemini">
+              <div class="v19-card">
+                <div class="v19-card-head">
+                  <span class="v19-card-title">Google Gemini 全局密钥配置</span>
+                  <a class="gemini-getkey-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">获取 API Key ↗</a>
+                </div>
+                <div class="v19-hint">此处保存后会与「回帖助手」「选题 AI 写文章」「AI 复盘诊断」「开头钩子/润色」实时双向同步。仅保存在本机浏览器，不会上传到 GitHub Gist。</div>
+                <label class="field-label" style="margin-top:4px;"><span>API Key</span></label>
+                <div class="v19-input-row">
+                  <input type="password" id="v19-gem-key" class="input" autocomplete="off" spellcheck="false" value="${escapeHtml(geminiConfig.apiKey || '')}" placeholder="AIza... 或 AQ...." />
+                  <button type="button" class="btn-mini" id="v19-gem-eye">显示</button>
+                </div>
+                <label class="field-label"><span>模型名称</span></label>
+                <input type="text" id="v19-gem-model" class="input" list="v19-gem-models" value="${escapeHtml(geminiConfig.model || GEMINI_DEFAULT_MODEL)}" />
+                <datalist id="v19-gem-models">
+                  ${(typeof GEMINI_PRESET_MODELS !== 'undefined' ? GEMINI_PRESET_MODELS : []).map((m) => `<option value="${escapeHtml(m)}"></option>`).join('')}
+                </datalist>
+                <label class="field-label"><span>API Base URL</span></label>
+                <input type="url" id="v19-gem-base" class="input" value="${escapeHtml(geminiConfig.baseUrl || GEMINI_DEFAULT_BASE)}" />
+                <div class="v19-row">
+                  <button type="button" class="btn-mini-primary" id="v19-gem-save">保存并同步</button>
+                  <button type="button" class="btn-mini" id="v19-gem-test">测试连通性</button>
+                </div>
+                <div class="v19-status-line" id="v19-gem-status"></div>
+              </div>
+            </div>
+
+            <div class="v19-tab-panel${activeTab === 'sync' ? '' : ' hidden'}" data-v19-panel="sync">
+              <div class="v19-card">
+                <div class="v19-card-head">
+                  <span class="v19-card-title">GitHub Gist 多端云同步</span>
+                  <span class="v19-badge-ok">✓ 已启用条目级智能合并</span>
+                </div>
+                <div class="v19-hint">状态：${gistOk ? `已配对 · 上次同步 ${escapeHtml(gistLast)}` : '未配对（仅本地保存）'}。合并策略按每条记录的 <code>id + updatedAt</code> 与删除墓碑自动合并，避免手机与电脑互相整包覆盖。</div>
+                <div class="v19-row">
+                  <button type="button" class="btn-mini-primary" id="v19-open-gist">打开 Gist 配对设置</button>
+                  <button type="button" class="btn-mini" id="v19-sync-merge-now"${gistOk ? '' : ' disabled'}>立即双向合并同步</button>
+                  <button type="button" class="btn-mini" id="v19-export-json-proxy">导出 JSON 备份</button>
+                  <button type="button" class="btn-mini" id="v19-import-json-proxy">导入 JSON 备份</button>
+                </div>
+              </div>
+              <div class="v19-card">
+                <div class="v19-card-head">
+                  <span class="v19-card-title">本地自动快照（保留最近 ${V19_MAX_SNAPSHOTS} 份）</span>
+                  <button type="button" class="btn-mini" id="v19-snap-create">立即新建快照</button>
+                </div>
+                <div class="v19-snap-list" id="v19-snap-list">${snapRowsHtml}</div>
+              </div>
+            </div>
+
+            <div class="v19-tab-panel${activeTab === 'notify' ? '' : ' hidden'}" data-v19-panel="notify">
+              <div class="v19-card">
+                <div class="v19-card-head">
+                  <span class="v19-card-title">系统日历提醒（.ics 零成本强提醒）</span>
+                </div>
+                <div class="v19-hint">浏览器网页通知在手机锁屏或切后台时可能收不到。导出 .ics 导入 iPhone / Mac / 安卓原生系统日历后，将在发帖前 5 分钟与整点触发系统级闹钟提醒。</div>
+                <div class="v19-row">
+                  <button type="button" class="btn-mini-primary" id="v19-export-ics">📅 导出全部待发排期 (.ics)</button>
+                </div>
+              </div>
+              <div class="v19-card">
+                <div class="v19-card-head">
+                  <span class="v19-card-title">到点 Webhook 推送（可选）</span>
+                </div>
+                <label class="v19-switch-label">
+                  <input type="checkbox" id="v19-wh-enable"${v19State.webhookCfg.enabled ? ' checked' : ''} />
+                  <span>到点自动推送到 Bark / Telegram / 群机器人</span>
+                </label>
+                <div class="v19-hint">仅保存在本机浏览器，不上传云端 Gist。</div>
+                <label class="field-label"><span>推送通道</span></label>
+                <select id="v19-wh-type" class="input">
+                  <option value="bark"${v19State.webhookCfg.type === 'bark' ? ' selected' : ''}>Bark (iOS 强提醒)</option>
+                  <option value="telegram"${v19State.webhookCfg.type === 'telegram' ? ' selected' : ''}>Telegram Bot</option>
+                  <option value="generic"${v19State.webhookCfg.type === 'generic' ? ' selected' : ''}>通用 Webhook（飞书 / 企微 / Discord）</option>
+                </select>
+                <div id="v19-wh-url-wrap" class="${v19State.webhookCfg.type === 'telegram' ? 'hidden' : ''}">
+                  <label class="field-label"><span>推送 URL</span></label>
+                  <input type="url" id="v19-wh-url" class="input" value="${escapeHtml(v19State.webhookCfg.url || '')}" placeholder="https://api.day.app/你的KEY 或 Webhook 地址" />
+                </div>
+                <div id="v19-wh-tg-wrap" class="${v19State.webhookCfg.type === 'telegram' ? '' : 'hidden'}">
+                  <label class="field-label"><span>Bot Token</span></label>
+                  <input type="password" id="v19-wh-tg-token" class="input" value="${escapeHtml(v19State.webhookCfg.tgToken || '')}" placeholder="123456:ABC..." />
+                  <label class="field-label" style="margin-top:6px;"><span>Chat ID</span></label>
+                  <input type="text" id="v19-wh-tg-chat" class="input" value="${escapeHtml(v19State.webhookCfg.tgChatId || '')}" placeholder="你的 Telegram Chat ID" />
+                </div>
+                <div class="v19-row">
+                  <button type="button" class="btn-mini-primary" id="v19-wh-save">保存推送设置</button>
+                  <button type="button" class="btn-mini" id="v19-wh-test">发送测试通知</button>
+                </div>
+                <div class="v19-status-line" id="v19-wh-status"></div>
+              </div>
+            </div>
+
+            <div class="v19-tab-panel${activeTab === 'perf' ? '' : ' hidden'}" data-v19-panel="perf">
+              <div class="v19-card">
+                <div class="v19-card-head">
+                  <span class="v19-card-title">FxTwitter / VxTwitter 自定义代理</span>
+                </div>
+                <label class="v19-switch-label">
+                  <input type="checkbox" id="v19-px-enable"${v19State.proxyCfg.enabled ? ' checked' : ''} />
+                  <span>启用自定义代理转发与缓存（失败自动回退直连）</span>
+                </label>
+                <input type="url" id="v19-px-url" class="input" value="${escapeHtml(v19State.proxyCfg.baseUrl || '')}" placeholder="https://your-worker.your-name.workers.dev" />
+                <div class="v19-row">
+                  <button type="button" class="btn-mini-primary" id="v19-px-save">保存代理设置</button>
+                  <button type="button" class="btn-mini" id="v19-px-copy-worker">复制 Cloudflare Worker 模板</button>
+                </div>
+                <details>
+                  <summary style="font-size:11.5px;color:var(--brand);cursor:pointer;font-weight:700;">查看 25 行 Cloudflare Worker 部署代码</summary>
+                  <pre class="v19-code-box" style="margin-top:6px;">${escapeHtml(CF_WORKER_TEMPLATE)}</pre>
+                </details>
+              </div>
+              <div class="v19-card">
+                <div class="v19-card-head">
+                  <span class="v19-card-title">界面性能与毛玻璃</span>
+                </div>
+                <label class="v19-switch-label">
+                  <input type="checkbox" id="v19-perf-lite"${state.prefs.perfLite ? ' checked' : ''} />
+                  <span>轻量化毛玻璃模式（降低移动端 GPU 负担，保留主卡片质感）</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        `;
+
+        openModal({
+          title: '⚙ 工作台设置中心',
+          html,
+          wide: true,
+          actions: [{ label: '关闭', className: 'btn-secondary' }]
+        });
+
+        setTimeout(() => {
+          // Tab switcher
+          document.querySelectorAll('[data-v19-tab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeTab = btn.dataset.v19Tab;
+              document.querySelectorAll('[data-v19-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+              document.querySelectorAll('[data-v19-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.v19Panel !== activeTab));
+            });
+          });
+
+          // Tab 1: Gemini
+          const gemKeyEl = $('v19-gem-key');
+          const gemModelEl = $('v19-gem-model');
+          const gemBaseEl = $('v19-gem-base');
+          const gemStatusEl = $('v19-gem-status');
+          const setGemStatus = (txt, cls) => {
+            if (!gemStatusEl) return;
+            gemStatusEl.textContent = txt;
+            gemStatusEl.className = 'v19-status-line' + (cls ? ' ' + cls : '');
+          };
+          $('v19-gem-eye')?.addEventListener('click', (e) => {
+            if (!gemKeyEl) return;
+            const show = gemKeyEl.type === 'password';
+            gemKeyEl.type = show ? 'text' : 'password';
+            e.currentTarget.textContent = show ? '隐藏' : '显示';
+          });
+          const saveGemFromHub = () => {
+            geminiConfig.apiKey = (gemKeyEl?.value || '').trim();
+            geminiConfig.model = (gemModelEl?.value || '').trim() || GEMINI_DEFAULT_MODEL;
+            geminiConfig.baseUrl = (gemBaseEl?.value || '').trim() || GEMINI_DEFAULT_BASE;
+            saveGeminiConfig();
+            syncGeminiConfigUI();
+            v19SyncSettingsBadge();
+          };
+          $('v19-gem-save')?.addEventListener('click', () => {
+            saveGemFromHub();
+            setGemStatus('✓ 已保存并与全站 AI 功能同步', 'is-ok');
+            showToast('Gemini 配置已全局同步', 'success', 2000);
+          });
+          $('v19-gem-test')?.addEventListener('click', async () => {
+            saveGemFromHub();
+            if (!geminiConfig.apiKey) { setGemStatus('请先填写 API Key', 'is-err'); return; }
+            setGemStatus('正在测试连通性…', '');
+            try {
+              const { res, parsed } = await fetchGeminiWithFallback(
+                geminiConfig.model,
+                geminiConfig.baseUrl,
+                geminiConfig.apiKey,
+                { contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }] }
+              );
+              if (!res || !res.ok) throw new Error((parsed && parsed.error && parsed.error.message) || ('HTTP ' + (res && res.status)));
+              setGemStatus(`✓ 连通成功（${geminiConfig.model}）`, 'is-ok');
+            } catch (err) {
+              setGemStatus('⚠ 连通失败：' + ((err && err.message) || '网络异常'), 'is-err');
+            }
+          });
+
+          // Tab 2: Sync & Snapshots
+          $('v19-open-gist')?.addEventListener('click', () => { closeModal(); openGistSyncModal(); });
+          $('v19-sync-merge-now')?.addEventListener('click', async () => {
+            if (typeof pullFromGist === 'function') {
+              await pullFromGist(false, false);
+              closeModal();
+            }
+          });
+          $('v19-export-json-proxy')?.addEventListener('click', () => $('btn-export-json')?.click());
+          $('v19-import-json-proxy')?.addEventListener('click', () => { closeModal(); $('btn-import-json')?.click(); });
+          $('v19-snap-create')?.addEventListener('click', () => {
+            v19SaveAutoSnapshot('手动新建快照', true);
+            showToast('已创建本地快照', 'success', 1800);
+            openSettingsHub('sync');
+          });
+          document.querySelectorAll('[data-v19-restore-snap]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (v19RestoreSnapshot(btn.dataset.v19RestoreSnap)) closeModal();
+            });
+          });
+
+          // Tab 3: Calendar & Webhook
+          $('v19-export-ics')?.addEventListener('click', () => v19ExportPostsToIcs());
+          const whType = $('v19-wh-type');
+          whType?.addEventListener('change', () => {
+            const isTg = whType.value === 'telegram';
+            $('v19-wh-url-wrap')?.classList.toggle('hidden', isTg);
+            $('v19-wh-tg-wrap')?.classList.toggle('hidden', !isTg);
+          });
+          const readWhForm = () => ({
+            enabled: !!$('v19-wh-enable')?.checked,
+            type: whType?.value || 'bark',
+            url: ($('v19-wh-url')?.value || '').trim(),
+            tgToken: ($('v19-wh-tg-token')?.value || '').trim(),
+            tgChatId: ($('v19-wh-tg-chat')?.value || '').trim()
+          });
+          const setWhStatus = (txt, cls) => {
+            const el = $('v19-wh-status');
+            if (!el) return;
+            el.textContent = txt;
+            el.className = 'v19-status-line' + (cls ? ' ' + cls : '');
+          };
+          $('v19-wh-save')?.addEventListener('click', () => {
+            v19State.webhookCfg = readWhForm();
+            try { localStorage.setItem(V19_WEBHOOK_KEY, JSON.stringify(v19State.webhookCfg)); } catch (e) {}
+            setWhStatus('✓ 推送设置已保存在本地', 'is-ok');
+            showToast('推送设置已保存', 'success', 1800);
+          });
+          $('v19-wh-test')?.addEventListener('click', async () => {
+            const cfg = readWhForm();
+            v19State.webhookCfg = cfg;
+            try { localStorage.setItem(V19_WEBHOOK_KEY, JSON.stringify(cfg)); } catch (e) {}
+            setWhStatus('正在发送测试通知…', '');
+            try {
+              await v19SendWebhookMessage('X 工作台测试通知', '推送通道连通正常！', cfg);
+              setWhStatus('✓ 测试通知已发送', 'is-ok');
+            } catch (err) {
+              setWhStatus('⚠ 发送失败：' + ((err && err.message) || '请检查地址或跨域策略'), 'is-err');
+            }
+          });
+
+          // Tab 4: Proxy & Perf
+          $('v19-px-save')?.addEventListener('click', () => {
+            v19State.proxyCfg = {
+              enabled: !!$('v19-px-enable')?.checked,
+              baseUrl: ($('v19-px-url')?.value || '').trim()
+            };
+            try { localStorage.setItem(V19_PROXY_KEY, JSON.stringify(v19State.proxyCfg)); } catch (e) {}
+            showToast(v19State.proxyCfg.enabled ? '自定义代理已启用（失败自动回退直连）' : '已切换为直连模式', 'success', 2200);
+          });
+          $('v19-px-copy-worker')?.addEventListener('click', async () => {
+            const ok = await copyText(CF_WORKER_TEMPLATE);
+            showToast(ok ? '已复制 Cloudflare Worker 部署代码' : '复制失败，请展开代码手动复制', ok ? 'success' : 'warn', 2200);
+          });
+          $('v19-perf-lite')?.addEventListener('change', (e) => {
+            state.prefs.perfLite = !!e.target.checked;
+            savePrefs();
+            v19ApplyPerfLite();
+            showToast(state.prefs.perfLite ? '已开启轻量化毛玻璃模式' : '已恢复完整毛玻璃特效', 'success', 1800);
+          });
+        }, 0);
+      }
+
+      // Wire topbar buttons & global Undo shortcut
+      $('btn-settings-hub')?.addEventListener('click', () => openSettingsHub('gemini'));
+      $('btn-undo-action')?.addEventListener('click', () => v19PerformUndo());
+      document.addEventListener('keydown', (e) => {
+        const isUndo = (e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z');
+        if (!isUndo) return;
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable)) return;
+        if (v19State.undoStack.length) {
+          e.preventDefault();
+          v19PerformUndo();
+        }
+      });
+
+      v19LoadConfigs();
+      v19ReindexItemHashes();
+      v19ApplyPerfLite();
+      v19SyncSettingsBadge();
+      setTimeout(() => v19ReindexItemHashes(), 120);
+
+
+      // =====================================================================
+      // V19 AI COMPOSER: Viral Style DNA few-shot, Opening Hooks A/B,
+      //                  JP Polish/Cliffhanger, 30d Duplicate Check & Footers
+      // =====================================================================
+      var V19_FOOTER_TPLS_KEY = 'x_scheduler_footer_tpls_v1';
+      var V19_DEFAULT_FOOTERS = [
+        { id: 'ft_save', label: '引导收藏互动', text: 'この話、あなたならどうしますか？\nあとで見返したい方は「ブックマーク」しておいてください。', updatedAt: 1 },
+        { id: 'ft_empathy', label: '温柔共鸣追问', text: '同じような経験がある方、そっとリプで教えてもらえたら嬉しいです。', updatedAt: 1 },
+        { id: 'ft_follow', label: '故事号关注尾', text: '毎日、心が少し軽くなる実話ベースの物語を綴っています。続きが気になったらフォローもぜひ。', updatedAt: 1 }
+      ];
+
+      function v19LoadFooterTemplates() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(V19_FOOTER_TPLS_KEY) || 'null');
+          if (Array.isArray(saved) && saved.length) return saved;
+        } catch (e) {}
+        return clone(V19_DEFAULT_FOOTERS);
+      }
+
+      function v19SaveFooterTemplates(list) {
+        try { localStorage.setItem(V19_FOOTER_TPLS_KEY, JSON.stringify(list)); } catch (e) {}
+        scheduleSync();
+      }
+
+      function v19MergeFooterTemplates(remoteList) {
+        if (!Array.isArray(remoteList) || !remoteList.length) return false;
+        const local = v19LoadFooterTemplates();
+        const map = new Map(local.map((it) => [it.id, it]));
+        let changed = false;
+        remoteList.forEach((it) => {
+          if (!it || !it.id || !it.text) return;
+          const prev = map.get(it.id);
+          if (!prev || (Number(it.updatedAt) || 0) > (Number(prev.updatedAt) || 0)) {
+            map.set(it.id, {
+              id: String(it.id),
+              label: String(it.label || '常用尾巴').slice(0, 20),
+              text: String(it.text),
+              updatedAt: Number(it.updatedAt) || Date.now()
+            });
+            changed = true;
+          }
+        });
+        if (changed) {
+          try { localStorage.setItem(V19_FOOTER_TPLS_KEY, JSON.stringify(Array.from(map.values()))); } catch (e) {}
+        }
+        return changed;
+      }
+
+      function pickViralStyleSamples(moodKey, limit) {
+        const maxN = limit || 3;
+        const candidates = (state.posts || [])
+          .filter((p) => p && p.status === 'published' && !p.isSample && (p.part1 || '').trim())
+          .map((p) => {
+            const views = Number(p.stats && p.stats.views) || 0;
+            const bookmarks = Number(p.stats && p.stats.bookmarks) || 0;
+            const sameMood = p.color === moodKey;
+            const hotBonus = views >= 10000 ? 1.25 : 1.0;
+            const score = views * (sameMood ? 1.5 : 1.0) * hotBonus;
+            return { p, views, bookmarks, sameMood, score };
+          })
+          .filter((x) => x.views >= 1000)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, maxN);
+        return candidates.map(({ p, views, bookmarks, sameMood }) => ({
+          id: p.id,
+          tag: p.tag || getMoodColor(p.color).label,
+          color: p.color || 'blue',
+          sameMood,
+          views,
+          bookmarks,
+          part1: String(p.part1 || '').trim(),
+          part2: String(p.part2 || '').trim()
+        }));
+      }
+
+      function v19BuildViralDnaPromptBlock(samples) {
+        if (!Array.isArray(samples) || !samples.length) return '';
+        const lines = samples.map((s, i) => [
+          `[Style Ref #${i + 1} · ${s.tag} · ${formatStatNum(s.views)} views]`,
+          `1/2:\n${s.part1.slice(0, 260)}`,
+          s.part2 ? `2/2:\n${s.part2.slice(0, 220)}` : ''
+        ].filter(Boolean).join('\n'));
+        return [
+          "Creator's own top-performing Japanese X style references (study the cadence, line-break rhythm, emotional hook, and conversational tone ONLY — do NOT reuse their plot or facts):",
+          lines.join('\n---\n')
+        ].join('\n\n');
+      }
+
+      function v19RequireGeminiKey() {
+        if (!geminiConfig.apiKey) {
+          if (typeof openSettingsHub === 'function') openSettingsHub('gemini');
+          showToast('请先在设置中心配置 Gemini API Key', 'warn', 2600);
+          return false;
+        }
+        return true;
+      }
+
+      // ---------- 30-Day Bigram Dice Similarity Duplicate Detector ----------
+      function v19TextBigrams(str) {
+        const clean = String(str || '').toLowerCase().replace(/[\s\p{P}\p{S}]/gu, '');
+        const set = new Set();
+        if (clean.length < 2) {
+          if (clean) set.add(clean);
+          return set;
+        }
+        for (let i = 0; i < clean.length - 1; i++) {
+          set.add(clean.slice(i, i + 2));
+        }
+        return set;
+      }
+
+      function v19DiceSim(aStr, bStr) {
+        const a = v19TextBigrams(aStr);
+        const b = v19TextBigrams(bStr);
+        if (!a.size || !b.size) return 0;
+        let inter = 0;
+        a.forEach((g) => { if (b.has(g)) inter++; });
+        return (2 * inter) / (a.size + b.size);
+      }
+
+      var v19DupMatches = [];
+      var v19DupTimer = null;
+
+      function v19RunComposerDupCheck() {
+        const pill = $('composer-dup-pill');
+        if (!pill) return;
+        const p1 = ($('input-part1')?.value || '').trim();
+        const tag = ($('input-tag')?.value || '').trim();
+        const query = (tag ? tag + ' ' : '') + p1;
+        if (query.replace(/\s+/g, '').length < 14) {
+          v19DupMatches = [];
+          pill.classList.add('hidden');
+          return;
+        }
+        const cutoff = Date.now() - 30 * 24 * 3600 * 1000;
+        const matches = [];
+        (state.posts || []).forEach((p) => {
+          if (!p || p.isSample || p.id === state.form.editingId) return;
+          const refTs = Math.max(Number(p.createdAt) || 0, Number(p.scheduledAt) || 0);
+          if (refTs < cutoff) return;
+          const targetText = ((p.tag || '') + ' ' + (p.part1 || '')).trim();
+          const score = v19DiceSim(query, targetText);
+          if (score >= 0.35) {
+            matches.push({ post: p, score });
+          }
+        });
+        matches.sort((a, b) => b.score - a.score);
+        v19DupMatches = matches.slice(0, 5);
+        if (v19DupMatches.length) {
+          const pct = Math.round(v19DupMatches[0].score * 100);
+          pill.textContent = `⚠ 似曾发过 (${pct}%)`;
+          pill.classList.remove('hidden');
+        } else {
+          pill.classList.add('hidden');
+        }
+      }
+
+      function v19OpenDupMatchesModal() {
+        if (!v19DupMatches.length) return;
+        const rows = v19DupMatches.map(({ post, score }) => `
+          <div class="v19-history-item">
+            <div class="v19-card-head">
+              <strong>${escapeHtml(post.tag || getMoodColor(post.color).label)} · ${post.status === 'published' ? '已发布' : '待发布'}</strong>
+              <span class="v19-badge-ok" style="color:#b45309;background:rgba(245,158,11,0.16);border-color:rgba(245,158,11,0.4);">相似度 ${Math.round(score * 100)}%</span>
+            </div>
+            <div class="v19-hint">${formatCSTLabel(post.scheduledAt || post.createdAt)}</div>
+            <div style="font-size:12px;color:var(--text);white-space:pre-wrap;">${escapeHtml(String(post.part1 || '').slice(0, 140))}${String(post.part1 || '').length > 140 ? '…' : ''}</div>
+          </div>
+        `).join('');
+        openModal({
+          title: '⚠ 近 30 天相似主题提醒',
+          html: `<div style="display:flex;flex-direction:column;gap:8px;">${rows}</div>`,
+          actions: [{ label: '知道了', className: 'btn-secondary' }]
+        });
+      }
+
+      // ---------- Composer: 3 Opening Hooks Generator ----------
+      async function v19OpenHooksGenerator() {
+        if (!v19RequireGeminiKey()) return;
+        const p1El = $('input-part1');
+        const p1 = (p1El?.value || '').trim();
+        const tag = ($('input-tag')?.value || '').trim();
+        if (p1.length < 8) {
+          showToast('请先在 1/2 正文输入几句故事内容', 'warn', 2200);
+          p1El?.focus();
+          return;
+        }
+        const btn = $('btn-composer-hooks');
+        if (btn) { btn.disabled = true; btn.textContent = '✦ 生成钩子中…'; }
+        try {
+          const mood = getMoodColor(state.form.color);
+          const body = {
+            systemInstruction: {
+              parts: [{
+                text: 'You are a top Japanese X (Twitter) viral story editor. Generate exactly 3 punchy opening hooks in natural Japanese (1-2 short lines each) for the given post. Styles: 1) "悬念反差", 2) "痛点共鸣", 3) "画面直击". Return valid JSON ONLY.'
+              }]
+            },
+            contents: [{
+              role: 'user',
+              parts: [{ text: `Topic/tag: ${tag}\nMood: ${mood.label}\nDraft 1/2:\n${p1.slice(0, 600)}` }]
+            }],
+            generationConfig: {
+              temperature: 0.9,
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    style: { type: 'STRING' },
+                    hook: { type: 'STRING' },
+                    reason_zh: { type: 'STRING' }
+                  },
+                  required: ['style', 'hook', 'reason_zh']
+                }
+              }
+            }
+          };
+          const { res, parsed } = await fetchGeminiWithFallback(geminiConfig.model, geminiConfig.baseUrl, geminiConfig.apiKey, body);
+          if (!res || !res.ok) throw new Error((parsed && parsed.error && parsed.error.message) || ('HTTP ' + (res && res.status)));
+          const raw = extractGeminiText(parsed);
+          const hooks = JSON.parse(raw);
+          if (!Array.isArray(hooks) || !hooks.length) throw new Error('模型未返回有效钩子');
+
+          const cardsHtml = hooks.slice(0, 3).map((h, i) => `
+            <button type="button" class="v19-hook-card" data-v19-hook-idx="${i}">
+              <div class="v19-card-head">
+                <span class="badge badge-jp">${escapeHtml(h.style || `版本 ${i + 1}`)}</span>
+                <span style="font-size:11px;color:var(--brand);font-weight:700;">点击替换开头 →</span>
+              </div>
+              <div class="v19-hook-text">${escapeHtml(h.hook || '')}</div>
+              <div class="v19-hint">${escapeHtml(h.reason_zh || '')}</div>
+            </button>
+          `).join('');
+
+          openModal({
+            title: '✦ 选择 1/2 开头钩子',
+            html: `<div class="v19-hook-list">${cardsHtml}</div>`,
+            actions: [{ label: '取消', className: 'btn-secondary' }]
+          });
+
+          setTimeout(() => {
+            document.querySelectorAll('[data-v19-hook-idx]').forEach((el) => {
+              el.addEventListener('click', () => {
+                const chosen = hooks[Number(el.dataset.v19HookIdx)];
+                if (!chosen || !chosen.hook || !p1El) return;
+                v19PushUndo('替换开头钩子');
+                const cur = p1El.value;
+                const splitIdx = cur.indexOf('\n\n');
+                let rest = '';
+                if (splitIdx !== -1) {
+                  rest = cur.slice(splitIdx + 2);
+                } else {
+                  const nl = cur.indexOf('\n');
+                  rest = nl !== -1 ? cur.slice(nl + 1) : cur;
+                }
+                p1El.value = chosen.hook.trim() + (rest.trim() ? '\n\n' + rest.trim() : '');
+                p1El.dispatchEvent(new Event('input', { bubbles: true }));
+                closeModal();
+                showToast('已替换开头钩子（支持 Ctrl/Cmd+Z 撤销）', 'success', 2200);
+              });
+            });
+          }, 0);
+        } catch (err) {
+          showToast('生成钩子失败：' + ((err && err.message) || '网络异常'), 'warn', 2800);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '✦ 3个开头钩子'; }
+        }
+      }
+
+      // ---------- Composer: AI Japanese Polish & Cliffhanger ----------
+      async function v19OpenPolishModal() {
+        if (!v19RequireGeminiKey()) return;
+        const p1El = $('input-part1');
+        const p2El = $('input-part2');
+        const p1 = (p1El?.value || '').trim();
+        const p2 = (p2El?.value || '').trim();
+        const isThread = state.form.format === 'thread';
+        if (p1.length < 10) {
+          showToast('请先输入正文内容后再润色', 'warn', 2200);
+          p1El?.focus();
+          return;
+        }
+        const btn = $('btn-composer-polish');
+        if (btn) { btn.disabled = true; btn.textContent = '✦ 润色中…'; }
+        try {
+          const body = {
+            systemInstruction: {
+              parts: [{
+                text: 'You are a native Japanese X (Twitter) storytelling editor. Polish the draft for natural conversational Japanese, crisp mobile line-breaks, and a compelling cliffhanger transition from 1/2 to 2/2 (if thread). Keep the original story plot intact. Return valid JSON ONLY.'
+              }]
+            },
+            contents: [{
+              role: 'user',
+              parts: [{
+                text: [
+                  `Format: ${isThread ? 'thread (1/2 + 2/2)' : 'single post (part2 must be "")'}`,
+                  `Mood: ${getMoodColor(state.form.color).label}`,
+                  `Original 1/2:\n${p1}`,
+                  isThread && p2 ? `Original 2/2:\n${p2}` : ''
+                ].filter(Boolean).join('\n\n')
+              }]
+            }],
+            generationConfig: {
+              temperature: 0.72,
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  part1: { type: 'STRING' },
+                  part2: { type: 'STRING' },
+                  notes_zh: { type: 'STRING' }
+                },
+                required: ['part1', 'part2', 'notes_zh']
+              }
+            }
+          };
+          const { res, parsed } = await fetchGeminiWithFallback(geminiConfig.model, geminiConfig.baseUrl, geminiConfig.apiKey, body);
+          if (!res || !res.ok) throw new Error((parsed && parsed.error && parsed.error.message) || ('HTTP ' + (res && res.status)));
+          const out = JSON.parse(extractGeminiText(parsed));
+          if (!out || !out.part1) throw new Error('模型未返回有效润色结果');
+
+          const diffHtml = `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="v19-hint" style="color:var(--text);"><strong>润色要点：</strong>${escapeHtml(out.notes_zh || '已优化口语自然度、断句节奏与悬念衔接。')}</div>
+              <div class="v19-diff-grid">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">润色前 1/2</div>
+                  <div class="v19-diff-box">${escapeHtml(p1)}</div>
+                </div>
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#059669;margin-bottom:4px;">润色后 1/2</div>
+                  <div class="v19-diff-box is-after">${escapeHtml(out.part1)}</div>
+                </div>
+              </div>
+              ${isThread ? `
+                <div class="v19-diff-grid">
+                  <div>
+                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">润色前 2/2</div>
+                    <div class="v19-diff-box">${escapeHtml(p2 || '（空）')}</div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;font-weight:700;color:#059669;margin-bottom:4px;">润色后 2/2</div>
+                    <div class="v19-diff-box is-after">${escapeHtml(out.part2 || '')}</div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+
+          openModal({
+            title: '✦ 日语润色与悬念对比',
+            html: diffHtml,
+            wide: true,
+            actions: [
+              { label: '放弃', className: 'btn-secondary' },
+              {
+                label: '应用润色',
+                className: 'btn-primary',
+                onClick: () => {
+                  v19PushUndo('应用 AI 润色');
+                  if (p1El) { p1El.value = out.part1; p1El.dispatchEvent(new Event('input', { bubbles: true })); }
+                  if (isThread && p2El && out.part2) { p2El.value = out.part2; p2El.dispatchEvent(new Event('input', { bubbles: true })); }
+                  showToast('已应用 AI 润色（支持 Ctrl/Cmd+Z 撤销）', 'success', 2200);
+                }
+              }
+            ]
+          });
+        } catch (err) {
+          showToast('润色失败：' + ((err && err.message) || '网络异常'), 'warn', 2800);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '✦ 润色/留悬念'; }
+        }
+      }
+
+      // ---------- Composer: 2/2 Footer Templates ----------
+      function v19OpenFooterTemplatesModal() {
+        const list = v19LoadFooterTemplates();
+        const isThread = state.form.format === 'thread';
+        const targetEl = isThread ? $('input-part2') : $('input-part1');
+        const rowsHtml = list.map((tpl) => `
+          <div class="v19-history-item">
+            <div class="v19-card-head">
+              <strong>${escapeHtml(tpl.label)}</strong>
+              <div class="v19-row">
+                <button type="button" class="btn-mini-primary" data-v19-ft-insert="${escapeHtml(tpl.id)}">插入到 ${isThread ? '2/2' : '正文'}</button>
+                <button type="button" class="btn-mini" data-v19-ft-del="${escapeHtml(tpl.id)}">删除</button>
+              </div>
+            </div>
+            <div style="font-size:12px;white-space:pre-wrap;color:var(--text);">${escapeHtml(tpl.text)}</div>
+          </div>
+        `).join('');
+
+        openModal({
+          title: '📌 常用 2/2 尾巴模板',
+          html: `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;flex-direction:column;gap:8px;">${rowsHtml || '<div class="v19-hint">暂无模板</div>'}</div>
+              <div class="v19-card">
+                <div class="v19-card-title">新增自定义尾巴</div>
+                <input type="text" id="v19-ft-new-label" class="input" maxlength="20" placeholder="模板名称（如：互动引导）" />
+                <textarea id="v19-ft-new-text" class="textarea compact" style="min-height:64px;" placeholder="输入日语结尾话术…"></textarea>
+                <div><button type="button" class="btn-mini-primary" id="v19-ft-add">+ 保存模板</button></div>
+              </div>
+            </div>
+          `,
+          wide: true,
+          actions: [{ label: '关闭', className: 'btn-secondary' }]
+        });
+
+        setTimeout(() => {
+          document.querySelectorAll('[data-v19-ft-insert]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const tpl = v19LoadFooterTemplates().find((x) => x.id === btn.dataset.v19FtInsert);
+              if (!tpl || !targetEl) return;
+              const cur = targetEl.value.trimEnd();
+              targetEl.value = cur ? (cur + '\n\n' + tpl.text) : tpl.text;
+              targetEl.dispatchEvent(new Event('input', { bubbles: true }));
+              closeModal();
+              showToast(`已插入「${tpl.label}」`, 'success', 1800);
+            });
+          });
+          document.querySelectorAll('[data-v19-ft-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const next = v19LoadFooterTemplates().filter((x) => x.id !== btn.dataset.v19FtDel);
+              v19SaveFooterTemplates(next);
+              v19OpenFooterTemplatesModal();
+            });
+          });
+          $('v19-ft-add')?.addEventListener('click', () => {
+            const label = ($('v19-ft-new-label')?.value || '').trim();
+            const text = ($('v19-ft-new-text')?.value || '').trim();
+            if (!text) { showToast('请输入尾巴文案', 'warn', 1800); return; }
+            const next = v19LoadFooterTemplates();
+            next.unshift({ id: 'ft_' + Date.now(), label: label || '自定义尾巴', text, updatedAt: Date.now() });
+            v19SaveFooterTemplates(next);
+            v19OpenFooterTemplatesModal();
+          });
+        }, 0);
+      }
+
+      // Wire Composer AI Bar
+      $('btn-composer-hooks')?.addEventListener('click', () => v19OpenHooksGenerator());
+      $('btn-composer-polish')?.addEventListener('click', () => v19OpenPolishModal());
+      $('btn-composer-footer')?.addEventListener('click', () => v19OpenFooterTemplatesModal());
+      $('composer-dup-pill')?.addEventListener('click', () => v19OpenDupMatchesModal());
+
+      var v19ScheduleDup = () => {
+        if (v19DupTimer) clearTimeout(v19DupTimer);
+        v19DupTimer = setTimeout(v19RunComposerDupCheck, 450);
+      };
+      $('input-part1')?.addEventListener('input', v19ScheduleDup);
+      $('input-tag')?.addEventListener('input', v19ScheduleDup);
+
+
+      // =====================================================================
+      // V19 ANALYTICS: AI Weekly/Range Diagnosis Report & Single-Post Curve
+      // =====================================================================
+      var V19_AI_REPORT_KEY = 'x_scheduler_ai_report_v1';
+
+      function v19AppendStatsHistory(prevHistory, point) {
+        const list = Array.isArray(prevHistory)
+          ? prevHistory.filter((pt) => pt && Number(pt.ts) > 0).map((pt) => ({
+              ts: Number(pt.ts),
+              views: Math.max(0, Math.floor(Number(pt.views) || 0)),
+              likes: Math.max(0, Math.floor(Number(pt.likes) || 0)),
+              bookmarks: Math.max(0, Math.floor(Number(pt.bookmarks) || 0)),
+              eng: Math.max(0, Math.floor(Number(pt.eng) || 0))
+            }))
+          : [];
+        const cleanPt = {
+          ts: Number(point.ts) || Date.now(),
+          views: Math.max(0, Math.floor(Number(point.views) || 0)),
+          likes: Math.max(0, Math.floor(Number(point.likes) || 0)),
+          bookmarks: Math.max(0, Math.floor(Number(point.bookmarks) || 0)),
+          eng: Math.max(0, Math.floor(Number(point.eng) || 0))
+        };
+        if (!list.length) return [cleanPt];
+        const last = list[list.length - 1];
+        const elapsed = cleanPt.ts - last.ts;
+        const pctJump = last.views > 0 ? (cleanPt.views - last.views) / last.views : (cleanPt.views > 0 ? 1 : 0);
+        if (elapsed >= 30 * 60 * 1000 || pctJump >= 0.10 || (last.views === 0 && cleanPt.views > 0)) {
+          list.push(cleanPt);
+        } else {
+          list[list.length - 1] = cleanPt;
+        }
+        if (list.length <= 24) return list;
+        // Downsample middle points while preserving first and latest
+        const out = [list[0]];
+        const step = (list.length - 2) / 22;
+        for (let i = 0; i < 22; i++) {
+          out.push(list[1 + Math.floor(i * step)]);
+        }
+        out.push(list[list.length - 1]);
+        return out;
+      }
+
+      function v19FormatElapsedLabel(ms) {
+        const diffMin = Math.max(0, Math.round(ms / 60000));
+        if (diffMin < 60) return `+${diffMin}m`;
+        const h = diffMin / 60;
+        if (h < 48) return `+${h.toFixed(h < 10 ? 1 : 0).replace(/\.0$/, '')}h`;
+        return `+${(h / 24).toFixed(1).replace(/\.0$/, '')}d`;
+      }
+
+      function openPostGrowthCurveModal(post) {
+        if (!post) return;
+        const s = post.stats || {};
+        const rawHist = Array.isArray(s.history) && s.history.length ? s.history.slice().sort((a, b) => a.ts - b.ts) : [];
+        const points = rawHist.length ? rawHist : [{
+          ts: Number(s.fetchedAt) || Date.now(),
+          views: Number(s.views) || 0,
+          likes: Number(s.likes) || 0,
+          bookmarks: Number(s.bookmarks) || 0,
+          eng: postEngTotal(s)
+        }];
+
+        const baseTs = Math.min(Number(post.publishedAt) || Number(post.scheduledAt) || points[0].ts, points[0].ts);
+        const maxViews = Math.max(10, ...points.map((p) => p.views));
+        const maxBm = Math.max(1, ...points.map((p) => p.bookmarks));
+
+        const W = 560, H = 210, padL = 48, padR = 20, padT = 18, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const minTs = points[0].ts;
+        const maxTs = points.length > 1 ? Math.max(points[points.length - 1].ts, minTs + 60000) : minTs + 3600000;
+
+        const xOf = (pt, i) => points.length === 1 ? padL + plotW / 2 : padL + ((pt.ts - minTs) / (maxTs - minTs)) * plotW;
+        const yViews = (v) => padT + plotH - (v / maxViews) * plotH;
+        const yBm = (b) => padT + plotH - (b / maxBm) * (plotH * 0.52);
+
+        const coords = points.map((pt, i) => ({ x: xOf(pt, i), y: yViews(pt.views), yb: yBm(pt.bookmarks), pt }));
+        const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+        const areaPath = coords.length > 1
+          ? `${linePath} L${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`
+          : '';
+
+        let velocity = '🕒 样本积累中';
+        if (points.length >= 2) {
+          const first = points[0], last = points[points.length - 1];
+          const midIdx = Math.floor(points.length / 2);
+          const mid = points[midIdx];
+          const gainTotal = Math.max(1, last.views - first.views);
+          const gainEarly = mid.views - first.views;
+          if (gainEarly / gainTotal >= 0.68) velocity = '⚡ 前期速爆';
+          else if (gainEarly / gainTotal <= 0.40) velocity = '📈 长尾爬坡';
+          else velocity = '📊 稳定推进';
+        }
+
+        const gridLines = [0, 0.25, 0.5, 0.75, 1].map((r) => {
+          const y = padT + plotH * (1 - r);
+          const label = formatStatNum(Math.round(maxViews * r));
+          return `
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-dasharray="3 3" />
+            <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.65">${escapeHtml(label)}</text>
+          `;
+        }).join('');
+
+        const dotsHtml = coords.map((c) => `
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#2f80f5" stroke="#fff" stroke-width="1.5">
+            <title>${v19FormatElapsedLabel(c.pt.ts - baseTs)} · 曝光 ${c.pt.views} · 收藏 ${c.pt.bookmarks}</title>
+          </circle>
+          <circle cx="${c.x.toFixed(1)}" cy="${c.yb.toFixed(1)}" r="2.6" fill="#f59e0b" opacity="0.85">
+            <title>收藏 ${c.pt.bookmarks}</title>
+          </circle>
+        `).join('');
+
+        const xLabels = coords.filter((_, i) => i === 0 || i === coords.length - 1 || i === Math.floor(coords.length / 2))
+          .map((c) => `<text x="${c.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">${escapeHtml(v19FormatElapsedLabel(c.pt.ts - baseTs))}</text>`)
+          .join('');
+
+        const tableRows = points.slice(-10).reverse().map((pt) => `
+          <tr>
+            <td>${escapeHtml(formatCSTLabel(pt.ts))} (${escapeHtml(v19FormatElapsedLabel(pt.ts - baseTs))})</td>
+            <td>${formatStatNum(pt.views)}</td>
+            <td>${formatStatNum(pt.likes)}</td>
+            <td>${formatStatNum(pt.bookmarks)}</td>
+            <td>${formatStatNum(pt.eng)}</td>
+          </tr>
+        `).join('');
+
+        const title = post.tag || String(post.part1 || '').slice(0, 28) || '推文起量曲线';
+        openModal({
+          title: `📈 起量曲线 · ${title}`,
+          html: `
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="v19-row" style="justify-content:space-between;">
+                <span class="v19-badge-ok">${velocity}</span>
+                <span class="v19-hint">蓝线=曝光 · 黄点=收藏 · ${points.length < 2 ? '后台每分钟自动抓数后将自动累积曲线' : `共 ${points.length} 个快照点`}</span>
+              </div>
+              <div class="v19-curve-svg-wrap">
+                <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="推文曝光与收藏起量曲线">
+                  <defs>
+                    <linearGradient id="v19CurveGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2f80f5" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#2f80f5" stop-opacity="0.02"/>
+                    </linearGradient>
+                  </defs>
+                  ${gridLines}
+                  ${areaPath ? `<path d="${areaPath}" fill="url(#v19CurveGrad)" />` : ''}
+                  ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="#2f80f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+                  ${dotsHtml}
+                  ${xLabels}
+                </svg>
+              </div>
+              <div style="max-height:170px;overflow-y:auto;">
+                <table class="v19-curve-table">
+                  <thead><tr><th>快照时间</th><th>曝光</th><th>赞</th><th>藏</th><th>互动</th></tr></thead>
+                  <tbody>${tableRows}</tbody>
+                </table>
+              </div>
+            </div>
+          `,
+          wide: true,
+          actions: [{ label: '关闭', className: 'btn-secondary' }]
+        });
+      }
+
+      // ---------- Analytics AI Weekly / Range Diagnosis ----------
+      function v19LoadAiReportCache() {
+        try { return JSON.parse(localStorage.getItem(V19_AI_REPORT_KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+
+      function v19SaveAiReportCache(range, reportObj) {
+        try {
+          const cache = v19LoadAiReportCache();
+          cache[range] = reportObj;
+          localStorage.setItem(V19_AI_REPORT_KEY, JSON.stringify(cache));
+        } catch (e) {}
+      }
+
+      function v19ReportToMarkdown(rep) {
+        if (!rep) return '';
+        const nw = rep.nextWeekPlan || {};
+        return [
+          `# X 运营 AI 复盘诊断（${rep.rangeLabel || '全部'} · ${formatCSTLabel(rep.createdAt)}）`,
+          '',
+          `> **核心结论**：${rep.tldr || ''}`,
+          '',
+          '## 爆款共性',
+          ...(rep.viralPatterns || []).map((x) => `- ${x}`),
+          '',
+          '## 下滑 / 需改善信号',
+          ...(rep.declineSignals || []).map((x) => `- ${x}`),
+          '',
+          '## 下周排期建议',
+          `- 推荐重点情绪色标：${(nw.recommendedMoods || []).join('、') || '—'}`,
+          `- 最佳发帖时段：${(nw.bestSlots || []).join('、') || '—'}`,
+          ...(nw.concreteActions || []).map((x) => `- ${x}`)
+        ].join('\n');
+      }
+
+      function v19RenderAiReportPanel(rep) {
+        const panel = $('an-ai-report-panel');
+        if (!panel) return;
+        if (!rep) {
+          panel.classList.add('hidden');
+          return;
+        }
+        const nw = rep.nextWeekPlan || {};
+        panel.classList.remove('hidden');
+        panel.innerHTML = `
+          <div class="an-panel-head" style="margin-bottom:10px;">
+            <div>
+              <h3 class="an-panel-title">✦ Gemini AI 复盘诊断</h3>
+              <p class="an-panel-sub">范围：${escapeHtml(rep.rangeLabel || '当前筛选')} · 生成于 ${escapeHtml(formatCSTLabel(rep.createdAt || Date.now()))}</p>
+            </div>
+            <div class="v19-row">
+              <button type="button" class="btn-mini" id="v19-rep-copy">复制 Markdown</button>
+              <button type="button" class="btn-mini-primary" id="v19-rep-rerun">重新诊断</button>
+              <button type="button" class="btn-mini" id="v19-rep-close">收起</button>
+            </div>
+          </div>
+          <div class="v19-report-tldr">${escapeHtml(rep.tldr || '')}</div>
+          <div class="v19-report-grid">
+            <div class="v19-report-card">
+              <h4>🔥 爆款共性</h4>
+              <ul>${(rep.viralPatterns || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('') || '<li>暂无足够样本</li>'}</ul>
+            </div>
+            <div class="v19-report-card">
+              <h4>⚠ 下滑 / 待改善信号</h4>
+              <ul>${(rep.declineSignals || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('') || '<li>暂未发现明显下滑</li>'}</ul>
+            </div>
+            <div class="v19-report-card">
+              <h4>🗓 下周排期建议</h4>
+              <div style="margin-bottom:6px;font-size:11.5px;color:var(--text-muted);">
+                重点色标：<strong>${escapeHtml((nw.recommendedMoods || []).join(' / ') || '—')}</strong><br/>
+                黄金时段：<strong>${escapeHtml((nw.bestSlots || []).join(' / ') || '—')}</strong>
+              </div>
+              <ul>${(nw.concreteActions || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('') || '<li>继续保持稳定更新节奏</li>'}</ul>
+            </div>
+          </div>
+        `;
+        $('v19-rep-copy')?.addEventListener('click', async () => {
+          const ok = await copyText(v19ReportToMarkdown(rep));
+          showToast(ok ? '已复制 Markdown 复盘周报' : '复制失败', ok ? 'success' : 'warn', 2000);
+        });
+        $('v19-rep-rerun')?.addEventListener('click', () => v19RunAnalyticsAiReport());
+        $('v19-rep-close')?.addEventListener('click', () => panel.classList.add('hidden'));
+      }
+
+      async function v19RunAnalyticsAiReport() {
+        if (!v19RequireGeminiKey()) return;
+        const pubPosts = (typeof getFilteredAnalyticsPosts === 'function' ? getFilteredAnalyticsPosts() : [])
+          .filter((p) => p && p.stats && (Number(p.stats.views) > 0 || Number(p.stats.likes) > 0));
+        if (!pubPosts.length) {
+          showToast('当前筛选范围内还没有带数据的已发推文', 'warn', 2400);
+          return;
+        }
+        const btn = $('btn-an-ai-report');
+        if (btn) { btn.disabled = true; btn.textContent = '✦ 诊断分析中…'; }
+        const rangeLabels = { all: '全部已发', '7d': '近 7 天', '30d': '近 30 天', hot: '仅看爆款' };
+        const rangeKey = (typeof analyticsState !== 'undefined' && analyticsState.range) || 'all';
+        const rangeLabel = rangeLabels[rangeKey] || rangeKey;
+
+        try {
+          const summarize = (p) => {
+            const s = p.stats || {};
+            const views = Number(s.views) || 0;
+            const bm = Number(s.bookmarks) || 0;
+            const eng = postEngTotal(s);
+            const hour = getCSTParts(new Date(p.scheduledAt || p.createdAt || Date.now())).h;
+            return {
+              title: p.tag || '(no title)',
+              mood: getMoodColor(p.color).label,
+              hourCST: `${hour}:00`,
+              views,
+              bookmarkRate: views > 0 ? ((bm / views) * 100).toFixed(2) + '%' : '0%',
+              er: views > 0 ? ((eng / views) * 100).toFixed(2) + '%' : '0%',
+              opening: String(p.part1 || '').replace(/\s+/g, ' ').slice(0, 60)
+            };
+          };
+          const sorted = pubPosts.slice().sort((a, b) => (Number(b.stats.views) || 0) - (Number(a.stats.views) || 0));
+          const payload = {
+            range: rangeLabel,
+            count: sorted.length,
+            topPosts: sorted.slice(0, 6).map(summarize),
+            bottomPosts: sorted.slice(-4).map(summarize)
+          };
+
+          const body = {
+            systemInstruction: {
+              parts: [{
+                text: 'You are a sharp Chinese-speaking X (Twitter) growth analyst for a Japanese storytelling account. Analyze the creator performance metrics and return actionable insights in Simplified Chinese. Return valid JSON ONLY.'
+              }]
+            },
+            contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
+            generationConfig: {
+              temperature: 0.6,
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  tldr: { type: 'STRING' },
+                  viralPatterns: { type: 'ARRAY', items: { type: 'STRING' } },
+                  declineSignals: { type: 'ARRAY', items: { type: 'STRING' } },
+                  nextWeekPlan: {
+                    type: 'OBJECT',
+                    properties: {
+                      recommendedMoods: { type: 'ARRAY', items: { type: 'STRING' } },
+                      bestSlots: { type: 'ARRAY', items: { type: 'STRING' } },
+                      concreteActions: { type: 'ARRAY', items: { type: 'STRING' } }
+                    },
+                    required: ['recommendedMoods', 'bestSlots', 'concreteActions']
+                  }
+                },
+                required: ['tldr', 'viralPatterns', 'declineSignals', 'nextWeekPlan']
+              }
+            }
+          };
+          const { res, parsed } = await fetchGeminiWithFallback(geminiConfig.model, geminiConfig.baseUrl, geminiConfig.apiKey, body);
+          if (!res || !res.ok) throw new Error((parsed && parsed.error && parsed.error.message) || ('HTTP ' + (res && res.status)));
+          const rep = JSON.parse(extractGeminiText(parsed));
+          rep.createdAt = Date.now();
+          rep.rangeLabel = rangeLabel;
+          v19SaveAiReportCache(rangeKey, rep);
+          v19RenderAiReportPanel(rep);
+          showToast('AI 复盘诊断已生成', 'success', 2200);
+        } catch (err) {
+          showToast('AI 复盘失败：' + ((err && err.message) || '网络异常'), 'warn', 2800);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '✦ AI 复盘诊断'; }
+        }
+      }
+
+      // Wire Analytics V19 events
+      $('btn-an-ai-report')?.addEventListener('click', () => v19RunAnalyticsAiReport());
+      $('view-analytics')?.addEventListener('click', (e) => {
+        const curveBtn = e.target.closest('[data-an-curve-id]');
+        if (!curveBtn) return;
+        const post = state.posts.find((p) => p.id === curveBtn.dataset.anCurveId);
+        if (post) openPostGrowthCurveModal(post);
+      });
+      // Restore cached report when switching analytics range
+      document.querySelectorAll('[data-an-range]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cached = v19LoadAiReportCache()[btn.dataset.anRange];
+          if (cached) v19RenderAiReportPanel(cached);
+          else $('an-ai-report-panel')?.classList.add('hidden');
+        });
+      });
+      setTimeout(() => {
+        const rk = (typeof analyticsState !== 'undefined' && analyticsState.range) || 'all';
+        const cached = v19LoadAiReportCache()[rk];
+        if (cached && !$('an-ai-report-panel')?.innerHTML.trim()) v19RenderAiReportPanel(cached);
+      }, 260);
+
+
+      // =====================================================================
+      // V19 CALENDAR & BATCH: Smart Mood Tag Stagger, .ics & Queue Multi-Select
+      // =====================================================================
+      var v19Batch = {
+        active: false,
+        selectedIds: new Set()
+      };
+
+      function v19CountMoodConflicts(orderedPosts) {
+        let count = 0;
+        for (let i = 1; i < orderedPosts.length; i++) {
+          const prev = orderedPosts[i - 1].color || 'blue';
+          const cur = orderedPosts[i].color || 'blue';
+          if (prev === cur) count++;
+        }
+        return count;
+      }
+
+      function computeMoodStaggerPlan(pendingPosts) {
+        const sorted = (pendingPosts || []).slice().sort((a, b) => a.scheduledAt - b.scheduledAt);
+        const slots = sorted.map((p) => p.scheduledAt);
+        const conflictsBefore = v19CountMoodConflicts(sorted);
+
+        const buckets = new Map();
+        sorted.forEach((p) => {
+          const k = p.color || 'blue';
+          if (!buckets.has(k)) buckets.set(k, []);
+          buckets.get(k).push(p);
+        });
+
+        const assigned = [];
+        let prevMood = null;
+        for (let i = 0; i < slots.length; i++) {
+          const candidates = [];
+          buckets.forEach((arr, key) => {
+            if (arr.length > 0) candidates.push({ key, arr, firstTs: arr[0].scheduledAt });
+          });
+          if (!candidates.length) break;
+          let eligible = candidates.filter((c) => c.key !== prevMood);
+          if (!eligible.length) eligible = candidates;
+          eligible.sort((a, b) => (b.arr.length - a.arr.length) || (a.firstTs - b.firstTs));
+          const chosen = eligible[0];
+          const post = chosen.arr.shift();
+          assigned.push(post);
+          prevMood = chosen.key;
+        }
+
+        const conflictsAfter = v19CountMoodConflicts(assigned);
+        const mapping = assigned.map((post, i) => ({
+          post,
+          oldScheduledAt: post.scheduledAt,
+          newScheduledAt: slots[i]
+        }));
+        const changedCount = mapping.filter((m) => m.oldScheduledAt !== m.newScheduledAt).length;
+        return { mapping, conflictsBefore, conflictsAfter, changedCount };
+      }
+
+      function openSmartStaggerModal() {
+        const anchor = (state.calendar && state.calendar.anchorMs) || Date.now();
+        const weekStart = getWeekStartCST(anchor);
+        const weekEnd = weekStart + 7 * 24 * 3600 * 1000;
+        const allPending = state.posts.filter((p) => p.status === 'pending').sort((a, b) => a.scheduledAt - b.scheduledAt);
+        const weekPending = allPending.filter((p) => p.scheduledAt >= weekStart && p.scheduledAt < weekEnd);
+
+        if (allPending.length < 2) {
+          showToast('待发排期少于 2 条，无需错峰重排', 'default', 2200);
+          return;
+        }
+
+        let scope = weekPending.length >= 3 ? 'week' : 'all';
+
+        const renderBody = () => {
+          const list = scope === 'week' ? weekPending : allPending;
+          const plan = computeMoodStaggerPlan(list);
+          const rowsHtml = plan.mapping.map((m) => {
+            const mood = getMoodColor(m.post.color);
+            const moved = m.oldScheduledAt !== m.newScheduledAt;
+            return `
+              <div class="v19-stagger-row">
+                <span style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">${escapeHtml(formatCSTLabel(m.newScheduledAt).replace(/^\d+年/, ''))}</span>
+                <span style="display:flex;align-items:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                  <i class="v19-mood-dot" style="background:${mood.hex}"></i>
+                  <strong style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.post.tag || mood.label)}</strong>
+                </span>
+                <span style="font-size:11px;font-weight:700;color:${moved ? 'var(--brand)' : 'var(--text-muted)'};">${moved ? '已调序' : '原位'}</span>
+              </div>
+            `;
+          }).join('');
+          return {
+            plan,
+            html: `
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="segmented" style="margin:0;">
+                  <button type="button" class="seg-btn${scope === 'week' ? ' active' : ''}" data-v19-stag-scope="week">仅本周待发 (${weekPending.length}条)</button>
+                  <button type="button" class="seg-btn${scope === 'all' ? ' active' : ''}" data-v19-stag-scope="all">全部待发 (${allPending.length}条)</button>
+                </div>
+                <div class="v19-card" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+                  <span style="font-size:12.5px;font-weight:700;">同色标连发：<strong>${plan.conflictsBefore}</strong> 处 → <strong style="color:#059669;">${plan.conflictsAfter}</strong> 处</span>
+                  <span class="v19-hint">保留原时间槽，共调整 ${plan.changedCount} 条顺序</span>
+                </div>
+                <div class="v19-stagger-list">${rowsHtml || '<div class="v19-hint">当前范围无待发排期</div>'}</div>
+              </div>
+            `
+          };
+        };
+
+        const launch = () => {
+          const { plan, html } = renderBody();
+          openModal({
+            title: '✦ 智能按标签错峰重排',
+            html,
+            wide: true,
+            actions: [
+              { label: '取消', className: 'btn-secondary' },
+              {
+                label: '确认重排',
+                className: 'btn-primary',
+                onClick: () => {
+                  if (!plan.mapping.length || plan.changedCount === 0) {
+                    showToast('当前顺序已是较优错峰分布', 'default', 2000);
+                    return;
+                  }
+                  v19SaveAutoSnapshot('标签错峰重排前快照', true);
+                  v19PushUndo('日历标签错峰重排');
+                  plan.mapping.forEach((m) => {
+                    const target = state.posts.find((p) => p.id === m.post.id);
+                    if (target) target.scheduledAt = m.newScheduledAt;
+                  });
+                  savePosts();
+                  renderQueue();
+                  renderCalendar();
+                  renderDailyTimeSuggestions();
+                  showToast(`已完成标签错峰（同色标连发 ${plan.conflictsBefore} → ${plan.conflictsAfter}），支持撤销`, 'success', 2800);
+                }
+              }
+            ]
+          });
+          setTimeout(() => {
+            document.querySelectorAll('[data-v19-stag-scope]').forEach((b) => {
+              b.addEventListener('click', () => {
+                scope = b.dataset.v19StagScope;
+                launch();
+              });
+            });
+          }, 0);
+        };
+        launch();
+      }
+
+      // ---------- Floating Batch Action Bar ----------
+      function v19EnsureBatchBar() {
+        let bar = $('batch-action-bar');
+        if (bar) return bar;
+        bar = document.createElement('div');
+        bar.id = 'batch-action-bar';
+        bar.className = 'v19-batch-bar hidden';
+        bar.innerHTML = `
+          <span class="v19-batch-count" id="v19-batch-count">已选 0 条</span>
+          <button type="button" class="btn-mini" id="v19-batch-all">全选当前</button>
+          <button type="button" class="btn-mini" id="v19-batch-plus1d">顺延 +1天</button>
+          <button type="button" class="btn-mini" id="v19-batch-minus1d">提前 -1天</button>
+          <button type="button" class="btn-mini" id="v19-batch-color">改色标</button>
+          <button type="button" class="btn-mini" id="v19-batch-ics">导出 .ics</button>
+          <button type="button" class="btn-mini" id="v19-batch-del" style="color:#dc2626;border-color:rgba(220,38,38,0.35);">批量删除</button>
+          <button type="button" class="btn-mini-primary" id="v19-batch-done">完成</button>
+        `;
+        document.body.appendChild(bar);
+
+        const hideMoodPop = () => { const p = $('v19-batch-mood-pop'); if (p) p.remove(); };
+
+        $('v19-batch-all').addEventListener('click', () => {
+          const cards = Array.from(document.querySelectorAll('#queue-list .post-card[data-card-id]'));
+          const allSelected = cards.length > 0 && cards.every((c) => v19Batch.selectedIds.has(c.dataset.cardId));
+          if (allSelected) {
+            cards.forEach((c) => v19Batch.selectedIds.delete(c.dataset.cardId));
+          } else {
+            cards.forEach((c) => v19Batch.selectedIds.add(c.dataset.cardId));
+          }
+          v19DecorateQueueCardsForBatch();
+        });
+
+        const shiftSelectedDays = (deltaDays) => {
+          const ids = Array.from(v19Batch.selectedIds);
+          if (!ids.length) { showToast('请先勾选至少一条排期', 'warn', 1800); return; }
+          v19PushUndo(deltaDays > 0 ? `批量顺延 +${deltaDays}天` : `批量提前 ${deltaDays}天`);
+          let moved = 0;
+          state.posts.forEach((p) => {
+            if (ids.includes(p.id) && p.status === 'pending') {
+              p.scheduledAt = (Number(p.scheduledAt) || Date.now()) + deltaDays * 86400000;
+              moved++;
+            }
+          });
+          if (!moved) { showToast('选中的条目均为已发状态，未调整时间', 'default', 2000); return; }
+          savePosts();
+          renderQueue();
+          if (state.view === 'calendar') renderCalendar();
+          showToast(`已调整 ${moved} 条待发排期（${deltaDays > 0 ? '+' : ''}${deltaDays}天）`, 'success', 2200);
+        };
+        $('v19-batch-plus1d').addEventListener('click', () => shiftSelectedDays(1));
+        $('v19-batch-minus1d').addEventListener('click', () => shiftSelectedDays(-1));
+
+        $('v19-batch-color').addEventListener('click', () => {
+          if (!v19Batch.selectedIds.size) { showToast('请先勾选至少一条排期', 'warn', 1800); return; }
+          const existing = $('v19-batch-mood-pop');
+          if (existing) { existing.remove(); return; }
+          const pop = document.createElement('div');
+          pop.id = 'v19-batch-mood-pop';
+          pop.className = 'v19-batch-mood-pop';
+          pop.innerHTML = POST_COLORS.map((c) => `
+            <button type="button" class="mood-chip" data-v19-bmood="${c.key}" style="--mood-color:${c.hex}"><i></i>${escapeHtml(c.label)}</button>
+          `).join('');
+          document.body.appendChild(pop);
+          pop.querySelectorAll('[data-v19-bmood]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const key = btn.dataset.v19Bmood;
+              v19PushUndo('批量修改情绪色标');
+              let cnt = 0;
+              state.posts.forEach((p) => {
+                if (v19Batch.selectedIds.has(p.id)) { p.color = key; cnt++; }
+              });
+              savePosts();
+              renderQueue();
+              if (state.view === 'calendar') renderCalendar();
+              hideMoodPop();
+              showToast(`已将 ${cnt} 条排期色标改为「${getMoodColor(key).label}」`, 'success', 2200);
+            });
+          });
+        });
+
+        $('v19-batch-ics').addEventListener('click', () => {
+          const picked = state.posts.filter((p) => v19Batch.selectedIds.has(p.id));
+          v19ExportPostsToIcs(picked.length ? picked : undefined);
+        });
+
+        $('v19-batch-del').addEventListener('click', () => {
+          const ids = Array.from(v19Batch.selectedIds);
+          if (!ids.length) { showToast('请先勾选要删除的排期', 'warn', 1800); return; }
+          v19SaveAutoSnapshot('批量删除前快照', true);
+          v19PushUndo(`批量删除 ${ids.length} 条排期`);
+          const targets = state.posts.filter((p) => ids.includes(p.id));
+          targets.forEach((t) => {
+            moveToTrash('post', t);
+            v19RecordDeleteTombstone('post', t.id);
+          });
+          state.posts = state.posts.filter((p) => !ids.includes(p.id));
+          v19Batch.selectedIds.clear();
+          savePosts();
+          renderQueue();
+          renderDailyTimeSuggestions();
+          if (state.view === 'calendar') renderCalendar();
+          showToast(`已移入回收站 ${targets.length} 条（可点顶栏撤销恢复）`, 'success', 2600);
+        });
+
+        $('v19-batch-done').addEventListener('click', () => {
+          v19Batch.active = false;
+          v19Batch.selectedIds.clear();
+          hideMoodPop();
+          $('btn-queue-batch-toggle')?.classList.remove('active');
+          v19DecorateQueueCardsForBatch();
+        });
+        return bar;
+      }
+
+      function v19DecorateQueueCardsForBatch() {
+        if (!v19Batch) return;
+        const bar = v19EnsureBatchBar();
+        const toggleBtn = $('btn-queue-batch-toggle');
+        if (toggleBtn) toggleBtn.classList.toggle('active', v19Batch.active);
+        bar.classList.toggle('hidden', !v19Batch.active || state.view !== 'queue');
+        if ($('v19-batch-count')) $('v19-batch-count').textContent = `已选 ${v19Batch.selectedIds.size} 条`;
+
+        const cards = document.querySelectorAll('#queue-list .post-card[data-card-id]');
+        cards.forEach((card) => {
+          const id = card.dataset.cardId;
+          const existing = card.querySelector('.v19-batch-check');
+          if (!v19Batch.active) {
+            card.classList.remove('is-batch-mode', 'is-batch-selected');
+            if (existing) existing.remove();
+            return;
+          }
+          const sel = v19Batch.selectedIds.has(id);
+          card.classList.add('is-batch-mode');
+          card.classList.toggle('is-batch-selected', sel);
+          if (!existing) {
+            const chk = document.createElement('button');
+            chk.type = 'button';
+            chk.className = 'v19-batch-check';
+            chk.setAttribute('aria-label', sel ? '取消选中' : '选中此排期');
+            chk.dataset.v19BatchId = id;
+            chk.textContent = sel ? '✓' : '';
+            card.prepend(chk);
+          } else {
+            existing.textContent = sel ? '✓' : '';
+            existing.setAttribute('aria-label', sel ? '取消选中' : '选中此排期');
+          }
+        });
+      }
+
+      // Wire Calendar & Queue Batch buttons
+      $('btn-cal-smart-stagger')?.addEventListener('click', () => openSmartStaggerModal());
+      $('btn-cal-export-ics')?.addEventListener('click', () => v19ExportPostsToIcs());
+      $('btn-queue-batch-toggle')?.addEventListener('click', () => {
+        v19Batch.active = !v19Batch.active;
+        if (!v19Batch.active) {
+          v19Batch.selectedIds.clear();
+          const p = $('v19-batch-mood-pop');
+          if (p) p.remove();
+        }
+        v19DecorateQueueCardsForBatch();
+      });
+      $('queue-list')?.addEventListener('click', (e) => {
+        if (!v19Batch.active) return;
+        const chk = e.target.closest('.v19-batch-check');
+        const card = e.target.closest('.post-card[data-card-id]');
+        if (!card) return;
+        if (!chk && e.target.closest('button, a, input, textarea, select, label')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const id = card.dataset.cardId;
+        if (v19Batch.selectedIds.has(id)) v19Batch.selectedIds.delete(id);
+        else v19Batch.selectedIds.add(id);
+        v19DecorateQueueCardsForBatch();
+      }, true);
+      document.querySelectorAll('[data-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const bar = $('batch-action-bar');
+          if (bar) bar.classList.toggle('hidden', !v19Batch.active || btn.dataset.view !== 'queue');
+        });
+      });
+
+
+      // =====================================================================
+      // V19 REPLY & RADAR: Persona Presets, Reply History/Dedup,
+      //                    Radar Incremental NEW Badges & Engagement Rate
+      // =====================================================================
+      var V19_PERSONAS_KEY = 'x_scheduler_reply_personas_v1';
+      var V19_ACTIVE_PERSONA_KEY = 'x_scheduler_active_persona_v1';
+      var V19_REPLY_HISTORY_KEY = 'x_scheduler_reply_history_v1';
+      var V19_RADAR_META_KEY = 'x_scheduler_radar_meta_v1';
+      var V19_REPLY_HISTORY_MAX = 80;
+
+      var V19_DEFAULT_PERSONAS = [
+        { id: 'default', name: '默认自然', prompt: '', builtIn: true, updatedAt: 1 },
+        { id: 'warm_story', name: '温柔共情故事姐', prompt: 'Adopt a warm, observant, empathetic Japanese everyday-storyteller persona — soft spoken, deeply relatable, never preachy.', builtIn: true, updatedAt: 1 },
+        { id: 'sharp_wit', name: '毒舌清醒吐槽', prompt: 'Adopt a sharp, witty, candid Japanese commenter persona — dry humor, crisp punchline, realistic insight without being rude.', builtIn: true, updatedAt: 1 },
+        { id: 'cheer_fan', name: '元气暖评互动', prompt: 'Adopt a friendly, upbeat Japanese supporter persona — natural exclamation, encouraging reaction that invites the author to reply back.', builtIn: true, updatedAt: 1 }
+      ];
+
+      function v19LoadReplyPersonas() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(V19_PERSONAS_KEY) || 'null');
+          if (Array.isArray(saved) && saved.length) return saved;
+        } catch (e) {}
+        return clone(V19_DEFAULT_PERSONAS);
+      }
+
+      function v19SaveReplyPersonas(list) {
+        try { localStorage.setItem(V19_PERSONAS_KEY, JSON.stringify(list)); } catch (e) {}
+        scheduleSync();
+      }
+
+      function v19GetActivePersonaId() {
+        try { return localStorage.getItem(V19_ACTIVE_PERSONA_KEY) || 'default'; } catch (e) { return 'default'; }
+      }
+
+      function v19SetActivePersonaId(id) {
+        try { localStorage.setItem(V19_ACTIVE_PERSONA_KEY, String(id || 'default')); } catch (e) {}
+      }
+
+      function v19GetActiveReplyPersona() {
+        const list = v19LoadReplyPersonas();
+        const activeId = v19GetActivePersonaId();
+        return list.find((p) => p.id === activeId) || list[0] || V19_DEFAULT_PERSONAS[0];
+      }
+
+      function v19GetActiveReplyPersonaPrompt() {
+        if (!V19_PERSONAS_KEY) return '';
+        const p = v19GetActiveReplyPersona();
+        return (p && p.prompt) ? p.prompt : '';
+      }
+
+      function v19MergeReplyPersonas(remoteList) {
+        if (!Array.isArray(remoteList) || !remoteList.length) return false;
+        const local = v19LoadReplyPersonas();
+        const map = new Map(local.map((p) => [p.id, p]));
+        let changed = false;
+        remoteList.forEach((p) => {
+          if (!p || !p.id || !p.name) return;
+          const prev = map.get(p.id);
+          if (!prev || (Number(p.updatedAt) || 0) > (Number(prev.updatedAt) || 0)) {
+            map.set(p.id, {
+              id: String(p.id),
+              name: String(p.name).slice(0, 20),
+              prompt: String(p.prompt || ''),
+              builtIn: !!p.builtIn,
+              updatedAt: Number(p.updatedAt) || Date.now()
+            });
+            changed = true;
+          }
+        });
+        if (changed) {
+          try { localStorage.setItem(V19_PERSONAS_KEY, JSON.stringify(Array.from(map.values()))); } catch (e) {}
+          v19RenderPersonaBar();
+        }
+        return changed;
+      }
+
+      function v19RenderPersonaBar() {
+        const bar = $('reply-persona-bar');
+        if (!bar) return;
+        const list = v19LoadReplyPersonas();
+        const activeId = v19GetActivePersonaId();
+        bar.innerHTML = list.map((p) => `
+          <button type="button" class="v19-persona-chip${p.id === activeId ? ' active' : ''}" data-v19-persona="${escapeHtml(p.id)}">${escapeHtml(p.name)}</button>
+        `).join('') + `<button type="button" class="v19-persona-chip" id="btn-v19-persona-manage" title="新增或删除自定义人设">+ 自定义</button>`;
+        bar.querySelectorAll('[data-v19-persona]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            v19SetActivePersonaId(btn.dataset.v19Persona);
+            v19RenderPersonaBar();
+          });
+        });
+        $('btn-v19-persona-manage')?.addEventListener('click', () => v19OpenPersonaManagerModal());
+      }
+
+      function v19OpenPersonaManagerModal() {
+        const list = v19LoadReplyPersonas();
+        const rowsHtml = list.map((p) => `
+          <div class="v19-history-item">
+            <div class="v19-card-head">
+              <strong>${escapeHtml(p.name)}${p.builtIn ? ' <span class="v19-hint">(预设)</span>' : ''}</strong>
+              ${p.builtIn ? '' : `<button type="button" class="btn-mini" data-v19-per-del="${escapeHtml(p.id)}">删除</button>`}
+            </div>
+            <div class="v19-hint">${escapeHtml(p.prompt || '无额外人设限制，保持自然贴合原文')}</div>
+          </div>
+        `).join('');
+        openModal({
+          title: '🎭 回帖人设 / 口吻模板',
+          html: `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;flex-direction:column;gap:6px;">${rowsHtml}</div>
+              <div class="v19-card">
+                <div class="v19-card-title">新增自定义人设</div>
+                <input type="text" id="v19-per-name" class="input" maxlength="20" placeholder="人设名称（如：东京独居上班族）" />
+                <textarea id="v19-per-prompt" class="textarea compact" style="min-height:64px;" placeholder="描述说话口吻、语气、习惯用语（中/英文均可，Gemini 会遵循）…"></textarea>
+                <div><button type="button" class="btn-mini-primary" id="v19-per-add">+ 保存人设</button></div>
+              </div>
+            </div>
+          `,
+          wide: true,
+          actions: [{ label: '完成', className: 'btn-secondary' }]
+        });
+        setTimeout(() => {
+          document.querySelectorAll('[data-v19-per-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.v19PerDel;
+              const next = v19LoadReplyPersonas().filter((x) => x.id !== id);
+              v19SaveReplyPersonas(next);
+              if (v19GetActivePersonaId() === id) v19SetActivePersonaId('default');
+              v19RenderPersonaBar();
+              v19OpenPersonaManagerModal();
+            });
+          });
+          $('v19-per-add')?.addEventListener('click', () => {
+            const name = ($('v19-per-name')?.value || '').trim();
+            const prompt = ($('v19-per-prompt')?.value || '').trim();
+            if (!name || !prompt) { showToast('请填写人设名称与口吻描述', 'warn', 1800); return; }
+            const next = v19LoadReplyPersonas();
+            const id = 'per_' + Date.now();
+            next.push({ id, name, prompt, builtIn: false, updatedAt: Date.now() });
+            v19SaveReplyPersonas(next);
+            v19SetActivePersonaId(id);
+            v19RenderPersonaBar();
+            v19OpenPersonaManagerModal();
+          });
+        }, 0);
+      }
+
+      // ---------- Reply History & Duplicate Alert ----------
+      function v19LoadReplyHistory() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(V19_REPLY_HISTORY_KEY) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+
+      function v19SaveReplyHistory(list) {
+        try { localStorage.setItem(V19_REPLY_HISTORY_KEY, JSON.stringify(list.slice(0, V19_REPLY_HISTORY_MAX))); } catch (e) {}
+        v19SyncReplyHistoryBadge();
+      }
+
+      function v19SyncReplyHistoryBadge() {
+        const badge = $('reply-history-count');
+        if (badge) badge.textContent = v19LoadReplyHistory().length;
+      }
+
+      function v19NormSnippetKey(text) {
+        return String(text || '').toLowerCase().replace(/\s+/g, '').slice(0, 40);
+      }
+
+      function v19RecordReplyHistory({ rawUrl, text, copiedText }) {
+        const url = String(rawUrl || '').trim();
+        const parsed = url ? parseXStatusUrl(url) : null;
+        const tweetId = parsed ? parsed.tweetId : '';
+        const snippet = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+        const normKey = v19NormSnippetKey(snippet);
+        if (!tweetId && normKey.length < 10) return;
+
+        const list = v19LoadReplyHistory();
+        const existingIdx = list.findIndex((h) => (tweetId && h.tweetId === tweetId) || (normKey.length >= 10 && h.normKey === normKey));
+        const personaName = (v19GetActiveReplyPersona() || {}).name || '默认自然';
+        if (existingIdx !== -1) {
+          const rec = list[existingIdx];
+          rec.repliedAt = Date.now();
+          rec.personaName = personaName;
+          if (copiedText) rec.copiedText = copiedText;
+          rec.count = (Number(rec.count) || 1) + 1;
+          list.splice(existingIdx, 1);
+          list.unshift(rec);
+        } else {
+          list.unshift({
+            id: 'rh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            tweetId,
+            url: parsed ? parsed.canonicalUrl : url,
+            snippet,
+            normKey,
+            personaName,
+            repliedAt: Date.now(),
+            copiedText: copiedText || '',
+            count: 1
+          });
+        }
+        v19SaveReplyHistory(list);
+      }
+
+      function v19CheckReplyDuplicate(rawUrl, rawText) {
+        const alertEl = $('reply-dup-alert');
+        if (!alertEl) return null;
+        const urlVal = String(rawUrl !== undefined ? rawUrl : ($('reply-url-input')?.value || '')).trim();
+        const txtVal = String(rawText !== undefined ? rawText : ($('reply-post-input')?.value || '')).trim();
+        const parsed = parseXStatusUrl(urlVal) || parseXStatusUrl(txtVal);
+        const tweetId = parsed ? parsed.tweetId : '';
+        const normKey = v19NormSnippetKey(txtVal);
+        const list = v19LoadReplyHistory();
+        const hit = list.find((h) => (tweetId && h.tweetId === tweetId) || (normKey.length >= 12 && h.normKey === normKey));
+        if (!hit) {
+          alertEl.classList.add('hidden');
+          alertEl.innerHTML = '';
+          return null;
+        }
+        const d = getCSTParts(new Date(hit.repliedAt));
+        const timeStr = `${d.m}/${d.d} ${String(d.h).padStart(2, '0')}:${String(d.min).padStart(2, '0')}`;
+        alertEl.classList.remove('hidden');
+        alertEl.innerHTML = `
+          <span>⚠ 你曾在 ${timeStr} 回过这条推文（${escapeHtml(hit.personaName || '默认')}）</span>
+          <button type="button" class="btn-mini" id="btn-v19-view-dup-reply">查看上次回复</button>
+        `;
+        $('btn-v19-view-dup-reply')?.addEventListener('click', () => v19OpenReplyHistoryModal(hit.tweetId || hit.snippet.slice(0, 12)));
+        return hit;
+      }
+
+      function v19OpenReplyHistoryModal(initialQuery) {
+        const draw = (q) => {
+          const all = v19LoadReplyHistory();
+          const kw = String(q || '').trim().toLowerCase();
+          const list = kw ? all.filter((h) =>
+            (h.snippet || '').toLowerCase().includes(kw) ||
+            (h.copiedText || '').toLowerCase().includes(kw) ||
+            (h.tweetId || '').includes(kw)
+          ) : all;
+          const itemsHtml = list.length
+            ? list.map((h) => `
+                <div class="v19-history-item">
+                  <div class="v19-card-head">
+                    <span class="v19-hint">${escapeHtml(formatCSTLabel(h.repliedAt))} · ${escapeHtml(h.personaName || '默认')}</span>
+                    <div class="v19-row">
+                      ${h.copiedText ? `<button type="button" class="btn-mini-primary" data-v19-rh-copy="${escapeHtml(h.id)}">复制上次回复</button>` : ''}
+                      ${h.url ? `<a class="btn-mini" href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">原帖 ↗</a>` : ''}
+                    </div>
+                  </div>
+                  <div class="v19-hint" style="color:var(--text);">原文：${escapeHtml(h.snippet || '（无摘要）')}</div>
+                  ${h.copiedText ? `<div style="font-size:12px;color:var(--brand);font-weight:600;white-space:pre-wrap;">回复：${escapeHtml(h.copiedText)}</div>` : ''}
+                </div>
+              `).join('')
+            : '<div class="v19-hint">暂无匹配的回帖历史记录</div>';
+
+          openModal({
+            title: `🕘 回帖历史记录（${all.length}）`,
+            html: `
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <input type="search" id="v19-rh-search" class="input" value="${escapeHtml(q || '')}" placeholder="搜索原文、回复内容或推文 ID…" />
+                <div style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;">${itemsHtml}</div>
+              </div>
+            `,
+            wide: true,
+            actions: [
+              all.length ? { label: '清空历史', className: 'btn-secondary', onClick: () => { v19SaveReplyHistory([]); showToast('已清空回帖历史', 'default', 1600); } } : null,
+              { label: '关闭', className: 'btn-secondary' }
+            ].filter(Boolean)
+          });
+          setTimeout(() => {
+            document.querySelectorAll('[data-v19-rh-copy]').forEach((btn) => {
+              btn.addEventListener('click', async () => {
+                const hit = v19LoadReplyHistory().find((x) => x.id === btn.dataset.v19RhCopy);
+                if (!hit || !hit.copiedText) return;
+                const ok = await copyText(hit.copiedText);
+                showToast(ok ? '已复制历史回复' : '复制失败', ok ? 'success' : 'warn', 1800);
+              });
+            });
+            const sEl = $('v19-rh-search');
+            sEl?.addEventListener('change', () => draw(sEl.value));
+          }, 0);
+        };
+        draw(initialQuery || '');
+      }
+
+      // ---------- Radar Incremental Discovery & Engagement Rate ----------
+      function v19LoadRadarMeta() {
+        try {
+          const m = JSON.parse(localStorage.getItem(V19_RADAR_META_KEY) || 'null');
+          if (m && typeof m === 'object') {
+            return {
+              seenIds: Array.isArray(m.seenIds) ? m.seenIds : [],
+              lastScanAt: Number(m.lastScanAt) || 0,
+              creatorLastScan: m.creatorLastScan && typeof m.creatorLastScan === 'object' ? m.creatorLastScan : {}
+            };
+          }
+        } catch (e) {}
+        return { seenIds: [], lastScanAt: 0, creatorLastScan: {} };
+      }
+
+      function v19SaveRadarMeta(meta) {
+        try {
+          const clean = {
+            seenIds: Array.from(new Set(meta.seenIds || [])).slice(-800),
+            lastScanAt: Number(meta.lastScanAt) || 0,
+            creatorLastScan: meta.creatorLastScan || {}
+          };
+          localStorage.setItem(V19_RADAR_META_KEY, JSON.stringify(clean));
+        } catch (e) {}
+      }
+
+      function v19CalcRadarER(p) {
+        if (!p) return 0;
+        const v = Number(p.views) || 0;
+        if (v <= 0) return 0;
+        const eng = (Number(p.likes) || 0) + (Number(p.bookmarks) || 0) + (Number(p.retweets) || 0) + (Number(p.replies) || 0);
+        return eng / v;
+      }
+
+      function v19FormatRadarNewMetaUI() {
+        if (!V19_RADAR_META_KEY) return;
+        const meta = v19LoadRadarMeta();
+        const newCount = (typeof radarState !== 'undefined' ? radarState.posts : []).filter((p) => p && p.isNew).length;
+        const cntEl = $('radar-new-count');
+        if (cntEl) cntEl.textContent = newCount > 0 ? `(${newCount})` : '';
+        const scanEl = $('radar-last-scan');
+        if (scanEl) {
+          scanEl.textContent = meta.lastScanAt ? `上次扫描：${formatCSTLabel(meta.lastScanAt)}` : '尚未扫描';
+        }
+        const readBtn = $('btn-radar-mark-seen');
+        if (readBtn) readBtn.classList.toggle('hidden', newCount === 0);
+      }
+
+      function v19MarkAllRadarSeen() {
+        const meta = v19LoadRadarMeta();
+        const set = new Set(meta.seenIds || []);
+        (radarState.posts || []).forEach((p) => {
+          if (p && p.id) {
+            set.add(p.id);
+            p.isNew = false;
+          }
+        });
+        meta.seenIds = Array.from(set);
+        v19SaveRadarMeta(meta);
+        saveRadarCache();
+        renderRadarUI();
+        showToast('已将所有同行爆款标为已读', 'success', 1800);
+      }
+
+      function v19TagRadarScanIncremental(handle, incomingPosts) {
+        const meta = v19LoadRadarMeta();
+        const seenSet = new Set(meta.seenIds || []);
+        // Previously cached non-new posts also count as seen
+        (radarState.posts || []).forEach((p) => {
+          if (p && p.id && !p.isNew) seenSet.add(p.id);
+        });
+        incomingPosts.forEach((p) => {
+          if (p && p.id) {
+            p.isNew = !seenSet.has(p.id);
+          }
+        });
+        meta.lastScanAt = Date.now();
+        if (handle) meta.creatorLastScan[handle.toLowerCase()] = meta.lastScanAt;
+        meta.seenIds = Array.from(seenSet);
+        v19SaveRadarMeta(meta);
+      }
+
+      // Wire Reply Personas, History & Radar meta controls
+      v19RenderPersonaBar();
+      v19SyncReplyHistoryBadge();
+      $('btn-reply-history')?.addEventListener('click', () => v19OpenReplyHistoryModal(''));
+      $('btn-radar-mark-seen')?.addEventListener('click', () => v19MarkAllRadarSeen());
+
+      var v19DupReplyCheck = () => v19CheckReplyDuplicate();
+      $('reply-url-input')?.addEventListener('input', v19DupReplyCheck);
+      $('reply-url-input')?.addEventListener('paste', () => setTimeout(v19DupReplyCheck, 20));
+      $('reply-post-input')?.addEventListener('input', () => setTimeout(v19DupReplyCheck, 20));
+      setTimeout(v19FormatRadarNewMetaUI, 150);
+
+
       // PWA: 注册透传型 Service Worker（不缓存页面，仅用于支持「添加到主屏幕」）
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
       }
     })();

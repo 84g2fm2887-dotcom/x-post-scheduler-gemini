@@ -1,0 +1,26 @@
+{
+  "name": "X 发帖排期工作台 · Gemini 版",
+  "short_name": "X排期工作台",
+  "description": "日语故事号 X 发帖排期、选题雷达、AI 写作/回帖与数据总览工作台",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eaf2ff",
+  "theme_color": "#dcebff",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
