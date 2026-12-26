@@ -8323,7 +8323,9 @@
             }
             if (isGistSyncConfigured()) {
               if (gistSync.gistId) {
-                pullFromGist(false, true);
+                const forcePull = !!gistSync.justPaired;
+                gistSync.justPaired = false;
+                pullFromGist(forcePull, !forcePull);
               } else {
                 pushToGist(true);
               }
@@ -13331,7 +13333,8 @@ send();
         gistId: '',
         lastSyncAt: 0,
         busy: false,
-        pushTimer: null
+        pushTimer: null,
+        justPaired: false
       };
 
       function loadGistConfig() {
@@ -13520,13 +13523,36 @@ send();
           if (parsed && typeof parsed.token === 'string' && parsed.token.trim()) {
             gistSync.token = parsed.token.trim();
             gistSync.gistId = typeof parsed.gistId === 'string' ? parsed.gistId.trim() : '';
+            gistSync.justPaired = true;
             saveGistConfig();
+            if (parsed.gkey && typeof parsed.gkey === 'string' && parsed.gkey.trim()) {
+              geminiConfig.apiKey = parsed.gkey.trim();
+              if (parsed.gmodel && typeof parsed.gmodel === 'string' && parsed.gmodel.trim()) {
+                geminiConfig.model = parsed.gmodel.trim();
+              }
+              if (parsed.gbase && typeof parsed.gbase === 'string' && parsed.gbase.trim()) {
+                geminiConfig.baseUrl = parsed.gbase.trim();
+              }
+              saveGeminiConfig();
+            }
             try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
-            setTimeout(() => showToast('已自动接入免费云同步，正在拉取最新数据…', 'success', 2600), 400);
+            setTimeout(() => showToast(parsed.gkey ? '已自动接入云同步 + Gemini，正在拉取最新数据…' : '已自动接入云同步，正在拉取最新数据…', 'success', 2800), 400);
             return true;
           }
         } catch (e) {}
         return false;
+      }
+
+      function buildDevicePairingLink() {
+        const obj = { token: gistSync.token, gistId: gistSync.gistId };
+        if (geminiConfig.apiKey) {
+          obj.gkey = geminiConfig.apiKey;
+          obj.gmodel = geminiConfig.model;
+          if (geminiConfig.baseUrl && geminiConfig.baseUrl !== GEMINI_DEFAULT_BASE) {
+            obj.gbase = geminiConfig.baseUrl;
+          }
+        }
+        return `${location.origin}${location.pathname}#gsync=${encodeBase64Url(JSON.stringify(obj))}`;
       }
 
       function openGistSyncModal() {
@@ -13580,10 +13606,25 @@ send();
                 gistSync.token = tok;
                 gistSync.gistId = gid;
                 saveGistConfig();
-                if (gid) {
-                  await pullFromGist(true, false);
-                } else {
-                  await pushToGist(false);
+                const ok = gid ? await pullFromGist(true, false) : await pushToGist(false);
+                if (ok && gistSync.gistId) {
+                  setTimeout(() => {
+                    openModal({
+                      title: '云同步已开启！同步到手机',
+                      desc: '你的排期与选题已存入私有云端，之后修改会自动双向同步。点击下方按钮复制「手机一键配对链接」（同时带入 Gemini 配置），发到手机浏览器打开一次即可完成配对：',
+                      actions: [
+                        { label: '稍后再说', className: 'btn-secondary' },
+                        {
+                          label: '复制手机一键配对链接',
+                          className: 'btn-primary',
+                          onClick: async () => {
+                            const copied = await copyText(buildDevicePairingLink());
+                            showToast(copied ? '已复制配对链接！发到手机浏览器打开即可（切勿转发他人）' : '复制失败，可点顶栏云同步再复制', copied ? 'success' : 'warn', 3600);
+                          }
+                        }
+                      ]
+                    });
+                  }, 280);
                 }
               }
             }
@@ -13600,10 +13641,8 @@ send();
             await pushToGist(false);
           });
           $('btn-gist-copy-pair')?.addEventListener('click', async () => {
-            const payload = encodeBase64Url(JSON.stringify({ token: gistSync.token, gistId: gistSync.gistId }));
-            const link = `${location.origin}${location.pathname}#gsync=${payload}`;
-            const ok = await copyText(link);
-            showToast(ok ? '已复制一键同步链接（仅限本人设备使用，切勿转发他人）' : '复制失败，请手动复制 Gist ID', ok ? 'success' : 'warn', 3400);
+            const ok = await copyText(buildDevicePairingLink());
+            showToast(ok ? '已复制手机一键配对链接（含云同步 + Gemini，仅限本人设备使用）' : '复制失败，请手动复制 Gist ID', ok ? 'success' : 'warn', 3600);
           });
           $('btn-gist-disconnect')?.addEventListener('click', () => {
             gistSync.token = '';
@@ -13864,9 +13903,9 @@ send();
       });
 
       // ---- Boot ----
+      loadGeminiConfig();
       loadGistConfig();
       consumeGistHashConfig();
-      loadGeminiConfig();
       consumeGeminiHashKey();
       bindGeminiConfigUI();
       syncGeminiConfigUI();
@@ -13899,8 +13938,13 @@ send();
         }
       }, 1000);
 
-      // Pull remote changes from other devices every 4 seconds + on focus/visibility/online
+      // Pull remote changes from other devices
       setInterval(() => { syncTick(); }, 4000);
+      setInterval(() => {
+        if (sync.standalone && isGistSyncConfigured() && gistSync.gistId && !gistSync.pushTimer && document.visibilityState === 'visible') {
+          pullFromGist(false, true);
+        }
+      }, 15000);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           if (sync.standalone && isGistSyncConfigured() && gistSync.gistId) {
@@ -13910,8 +13954,14 @@ send();
           }
         }
       });
-      window.addEventListener('focus', () => syncTick());
-      window.addEventListener('online', () => syncTick());
+      window.addEventListener('focus', () => {
+        if (sync.standalone && isGistSyncConfigured() && gistSync.gistId && !gistSync.pushTimer) pullFromGist(false, true);
+        else syncTick();
+      });
+      window.addEventListener('online', () => {
+        if (sync.standalone && isGistSyncConfigured() && gistSync.gistId && !gistSync.pushTimer) pullFromGist(false, true);
+        else syncTick();
+      });
       // 兜底通道：Gemini 页面 CSP 拦截跨域请求时，书签会新开本站窗口并用 postMessage 把稿件送进来
       window.addEventListener('message', (e) => {
         const d = e.data;
