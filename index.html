@@ -7425,9 +7425,662 @@
       body::before, body::after { animation: none !important; }
     }
 
+
+    /* =====================================================================
+       V12 FUTURISTIC LAYERED GLASSMORPHISM & CALENDAR DRAG-TO-REORDER
+       12px Gaussian blur + 15% translucent white + 1px glass edge highlight
+       ===================================================================== */
+    :root {
+      --glass-blur: 12px;
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.22);
+      --glass-bg-nested: rgba(255, 255, 255, 0.28);
+      --glass-border: rgba(255, 255, 255, 0.46);
+      --glass-border-strong: rgba(255, 255, 255, 0.72);
+      --glass-rim-top: rgba(255, 255, 255, 0.78);
+      --glass-rim-left: rgba(255, 255, 255, 0.36);
+      --glass-shadow: 0 12px 34px -8px rgba(18, 48, 112, 0.16), 0 2px 8px rgba(18, 48, 112, 0.06);
+      --glass-shadow-float: 0 18px 44px -10px rgba(15, 42, 108, 0.24), 0 4px 12px rgba(15, 42, 108, 0.08);
+      --scroll-y: 0px;
+    }
+
+    html.dark {
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-elevated: rgba(16, 26, 52, 0.42);
+      --glass-bg-nested: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-border-strong: rgba(180, 215, 255, 0.38);
+      --glass-rim-top: rgba(255, 255, 255, 0.28);
+      --glass-rim-left: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.62), 0 2px 10px rgba(0, 0, 0, 0.36);
+      --glass-shadow-float: 0 22px 52px -10px rgba(0, 0, 0, 0.78), 0 4px 14px rgba(0, 0, 0, 0.48);
+    }
+
+    /* Futuristic luminous depth backdrop behind all translucent glass layers */
+    html, body {
+      background-color: #c7dcff;
+      background-image:
+        radial-gradient(960px 680px at 10% -6%, rgba(86, 168, 255, 0.72) 0%, rgba(86, 168, 255, 0) 60%),
+        radial-gradient(880px 620px at 92% 4%, rgba(154, 132, 255, 0.56) 0%, rgba(154, 132, 255, 0) 58%),
+        radial-gradient(820px 600px at 78% 96%, rgba(56, 210, 245, 0.52) 0%, rgba(56, 210, 245, 0) 62%),
+        radial-gradient(760px 580px at 14% 88%, rgba(176, 152, 255, 0.48) 0%, rgba(176, 152, 255, 0) 60%),
+        linear-gradient(155deg, #d7e8ff 0%, #e7efff 46%, #cde5ff 100%);
+      background-attachment: fixed;
+    }
+
+    html.dark,
+    html.dark body {
+      background-color: #030714;
+      background-image:
+        radial-gradient(1000px 680px at 8% -8%, rgba(34, 128, 255, 0.46) 0%, rgba(34, 128, 255, 0) 60%),
+        radial-gradient(860px 620px at 94% 2%, rgba(132, 84, 255, 0.36) 0%, rgba(132, 84, 255, 0) 58%),
+        radial-gradient(840px 580px at 82% 96%, rgba(14, 198, 232, 0.30) 0%, rgba(14, 198, 232, 0) 60%),
+        radial-gradient(720px 540px at 16% 90%, rgba(92, 68, 240, 0.28) 0%, rgba(92, 68, 240, 0) 62%),
+        linear-gradient(165deg, #030712 0%, #071024 48%, #040917 100%);
+      background-attachment: fixed;
+    }
+
+    /* Fixed futuristic grid + parallax floating light orbs */
+    .glass-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glass-grid {
+      position: absolute;
+      inset: -40px;
+      background-image:
+        linear-gradient(to right, rgba(48, 108, 224, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 108, 224, 0.075) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 0.85), transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 0.85), transparent 100%);
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.06), 0);
+      will-change: transform;
+    }
+
+    html.dark .glass-grid {
+      background-image:
+        linear-gradient(to right, rgba(96, 178, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(96, 178, 255, 0.09) 1px, transparent 1px);
+    }
+
+    .glass-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.72;
+      will-change: transform;
+    }
+
+    .glass-orb.orb-1 {
+      width: 440px;
+      height: 440px;
+      top: -90px;
+      left: 6%;
+      background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.62), rgba(99, 102, 241, 0.12) 70%, transparent 100%);
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.14), 0);
+    }
+
+    .glass-orb.orb-2 {
+      width: 500px;
+      height: 500px;
+      top: 18%;
+      right: -80px;
+      background: radial-gradient(circle at 40% 40%, rgba(168, 85, 247, 0.44), rgba(59, 130, 246, 0.14) 70%, transparent 100%);
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.22), 0);
+    }
+
+    .glass-orb.orb-3 {
+      width: 420px;
+      height: 420px;
+      bottom: -80px;
+      left: 34%;
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.46), rgba(96, 165, 250, 0.10) 72%, transparent 100%);
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * 0.10), 0);
+    }
+
+    html.dark .glass-orb { opacity: 0.48; }
+
+    /* Layer 1: Primary Glassmorphism Panels (12px blur + 15% translucent white + 1px reflective border) */
+    .topbar,
+    .panel,
+    .queue-toolbar,
+    .post-card,
+    .empty-state,
+    .cal-day,
+    .calendar-toolbar,
+    .an-toolbar,
+    .an-kpi,
+    .an-panel,
+    .topic-card,
+    .reply-card {
+      background:
+        radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(255, 255, 255, 0.24), transparent 58%),
+        var(--glass-bg) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%) !important;
+      backdrop-filter: blur(var(--glass-blur)) saturate(165%) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow:
+        var(--glass-shadow),
+        inset 0 1px 0 var(--glass-rim-top),
+        inset 1px 0 0 var(--glass-rim-left) !important;
+    }
+
+    html.dark .topbar,
+    html.dark .panel,
+    html.dark .queue-toolbar,
+    html.dark .post-card,
+    html.dark .empty-state,
+    html.dark .cal-day,
+    html.dark .calendar-toolbar,
+    html.dark .an-toolbar,
+    html.dark .an-kpi,
+    html.dark .an-panel,
+    html.dark .topic-card,
+    html.dark .reply-card {
+      background:
+        radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(96, 165, 250, 0.14), transparent 58%),
+        var(--glass-bg) !important;
+    }
+
+    html.dark .module-tab {
+      color: rgba(226, 236, 255, 0.86);
+    }
+
+    html.dark .module-tab.active {
+      color: #ffffff;
+    }
+
+    html.dark .cal-nav-btn,
+    html.dark .btn-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #e5eefc;
+    }
+
+    .cal-legend {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+
+    .cal-legend > span,
+    .cal-mood-legend,
+    .cal-mood-legend > span {
+      white-space: nowrap;
+    }
+
+    .cal-mood-legend {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Preserving today column glowing prism edge */
+    .cal-day.is-today {
+      border-color: rgba(59, 130, 246, 0.68) !important;
+      box-shadow:
+        0 0 0 1px rgba(96, 165, 250, 0.35),
+        var(--glass-shadow),
+        inset 0 1px 0 var(--glass-rim-top) !important;
+    }
+
+    html.dark .cal-day.is-today {
+      border-color: rgba(96, 165, 250, 0.62) !important;
+    }
+
+    .cal-day-head {
+      background: rgba(255, 255, 255, 0.18) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.34) !important;
+    }
+
+    .cal-day.is-today .cal-day-head {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.20), rgba(139, 92, 246, 0.14)) !important;
+    }
+
+    html.dark .cal-day-head {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    /* Layer 3: Floating Sticky Glass HUD Bars (background content blurs & glides underneath on scroll) */
+    .subnav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 35;
+      padding: 8px 10px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(185%) !important;
+      backdrop-filter: blur(12px) saturate(185%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.50) !important;
+      box-shadow:
+        0 8px 26px -6px rgba(15, 42, 108, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.80),
+        inset 1px 0 0 rgba(255, 255, 255, 0.36);
+      transition: box-shadow 0.26s ease, border-color 0.26s ease, background 0.26s ease;
+    }
+
+    html.dark .subnav-bar {
+      background: rgba(14, 22, 44, 0.38) !important;
+      border-color: rgba(255, 255, 255, 0.20) !important;
+      box-shadow:
+        0 10px 30px -6px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    html.is-scrolled .subnav-bar {
+      background: rgba(255, 255, 255, 0.28) !important;
+      border-color: rgba(255, 255, 255, 0.76) !important;
+      box-shadow:
+        var(--glass-shadow-float),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 1px 0 0 rgba(255, 255, 255, 0.45);
+    }
+
+    html.dark.is-scrolled .subnav-bar {
+      background: rgba(12, 20, 42, 0.56) !important;
+      border-color: rgba(160, 206, 255, 0.38) !important;
+    }
+
+    .module-nav {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.38) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      backdrop-filter: blur(12px) !important;
+    }
+
+    html.dark .module-nav {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    .subnav-stat-pill,
+    .gemini-quick-pill {
+      background: rgba(255, 255, 255, 0.20) !important;
+      border: 1px solid rgba(255, 255, 255, 0.46) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      backdrop-filter: blur(12px) !important;
+    }
+
+    html.dark .subnav-stat-pill,
+    html.dark .gemini-quick-pill {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+
+    @media (min-width: 768px) {
+      .calendar-toolbar,
+      .queue-toolbar,
+      .an-toolbar {
+        position: sticky;
+        top: 82px;
+        z-index: 25;
+        transition: box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+      }
+      html.is-scrolled .calendar-toolbar,
+      html.is-scrolled .queue-toolbar,
+      html.is-scrolled .an-toolbar {
+        background: rgba(255, 255, 255, 0.28) !important;
+        border-color: rgba(255, 255, 255, 0.72) !important;
+        box-shadow:
+          var(--glass-shadow-float),
+          inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+      }
+      html.dark.is-scrolled .calendar-toolbar,
+      html.dark.is-scrolled .queue-toolbar,
+      html.dark.is-scrolled .an-toolbar {
+        background: rgba(12, 20, 42, 0.54) !important;
+        border-color: rgba(160, 206, 255, 0.36) !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .workspace-grid .composer-pane {
+        top: 82px;
+        max-height: calc(100vh - 96px);
+      }
+      #post-form .form-actions,
+      #topic-form .form-actions {
+        background: rgba(255, 255, 255, 0.18) !important;
+        -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
+        backdrop-filter: blur(12px) saturate(180%) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+      }
+      html.dark #post-form .form-actions,
+      html.dark #topic-form .form-actions {
+        background: rgba(10, 18, 36, 0.54) !important;
+        border-top-color: rgba(255, 255, 255, 0.16) !important;
+      }
+    }
+
+    /* Layer 4: Elevated Glass Modals & Inputs (readable yet authentically translucent) */
+    .modal {
+      background: rgba(255, 255, 255, 0.58) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
+      backdrop-filter: blur(12px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.68) !important;
+      box-shadow:
+        0 26px 64px -12px rgba(15, 38, 96, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    }
+
+    html.dark .modal {
+      background: rgba(12, 20, 42, 0.72) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
+    }
+
+    .input,
+    .textarea,
+    .select,
+    .dt-trigger {
+      background: rgba(255, 255, 255, 0.34) !important;
+      border: 1px solid rgba(255, 255, 255, 0.52) !important;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    html.dark .input,
+    html.dark .textarea,
+    html.dark .select,
+    html.dark .dt-trigger {
+      background: rgba(10, 18, 36, 0.46) !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+
+    .post-part,
+    .card-stats {
+      background: rgba(255, 255, 255, 0.22) !important;
+      border: 1px solid rgba(255, 255, 255, 0.42) !important;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    html.dark .post-part,
+    html.dark .card-stats {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    /* =====================================================================
+       CALENDAR CARDS: STACKED GLASS LAYER + TAG ATTRIBUTE BADGE + DRAG UX
+       ===================================================================== */
+    .cal-drag-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand);
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      white-space: nowrap;
+    }
+
+    html.dark .cal-drag-hint {
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(147, 197, 253, 0.30);
+    }
+
+    .cal-post {
+      position: relative;
+      gap: 4px;
+      padding: 7px 8px 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.24) !important;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.50) !important;
+      border-left: 3px solid var(--mood-color, var(--brand)) !important;
+      box-shadow:
+        0 4px 12px -4px rgba(18, 48, 112, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.2s ease, border-color 0.18s ease, opacity 0.18s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html.dark .cal-post {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      border-left: 3px solid var(--mood-color, var(--brand)) !important;
+      box-shadow:
+        0 6px 16px -4px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .cal-post.is-pending {
+      cursor: grab;
+    }
+
+    .cal-post.is-pending:hover {
+      transform: translateY(-1.5px);
+      background: rgba(255, 255, 255, 0.36) !important;
+      border-color: rgba(255, 255, 255, 0.78) !important;
+      border-left-color: var(--mood-color, var(--brand)) !important;
+      box-shadow:
+        0 10px 22px -6px rgba(18, 48, 112, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    html.dark .cal-post.is-pending:hover {
+      background: rgba(255, 255, 255, 0.15) !important;
+      border-color: rgba(255, 255, 255, 0.30) !important;
+      border-left-color: var(--mood-color, var(--brand)) !important;
+    }
+
+    .cal-post.is-published {
+      opacity: 0.72;
+      background: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .cal-post.is-conflict {
+      box-shadow:
+        0 0 0 1px rgba(245, 158, 11, 0.55),
+        0 4px 12px -4px rgba(245, 158, 11, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+    }
+
+    .cal-post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .cal-post-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .cal-drag-grip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: var(--text-muted);
+      opacity: 0.52;
+      padding: 2px 2px 2px 0;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+
+    .cal-post.is-pending:hover .cal-drag-grip {
+      opacity: 1;
+      color: var(--brand);
+    }
+
+    .cal-post-mood-tag {
+      display: inline-flex;
+      align-items: center;
+      max-width: 78px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      background: color-mix(in srgb, var(--mood-color, #2f80f5) 16%, rgba(255, 255, 255, 0.45));
+      border: 1px solid color-mix(in srgb, var(--mood-color, #2f80f5) 36%, rgba(255, 255, 255, 0.35));
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex-shrink: 1;
+    }
+
+    html.dark .cal-post-mood-tag {
+      color: #f1f5f9;
+      background: color-mix(in srgb, var(--mood-color, #2f80f5) 28%, rgba(15, 23, 42, 0.5));
+      border-color: color-mix(in srgb, var(--mood-color, #2f80f5) 48%, rgba(255, 255, 255, 0.12));
+    }
+
+    /* Drag & Drop live feedback */
+    body.cal-is-dragging,
+    body.cal-is-dragging * {
+      cursor: grabbing !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+
+    .cal-post.is-dragging-source {
+      opacity: 0.28 !important;
+      transform: scale(0.97) !important;
+      border-style: dashed !important;
+      box-shadow: none !important;
+    }
+
+    .cal-day.is-drop-target {
+      border-color: rgba(59, 130, 246, 0.78) !important;
+      box-shadow:
+        0 0 0 2px rgba(59, 130, 246, 0.28),
+        0 18px 42px -8px rgba(37, 99, 235, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+
+    .cal-drop-indicator {
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6, #a855f7);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.75);
+      margin: -2px 2px;
+      position: relative;
+      pointer-events: none;
+      animation: dropPulse 1s ease-in-out infinite;
+    }
+
+    .cal-drop-indicator::before,
+    .cal-drop-indicator::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3b82f6;
+      border: 1.5px solid #ffffff;
+      transform: translateY(-50%);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+    }
+
+    .cal-drop-indicator::before { left: -2px; }
+    .cal-drop-indicator::after { right: -2px; }
+
+    @keyframes dropPulse {
+      0%, 100% { opacity: 0.88; transform: scaleX(0.985); }
+      50% { opacity: 1; transform: scaleX(1); }
+    }
+
+    .cal-slot.is-slot-drop {
+      border-style: solid !important;
+      border-color: #3b82f6 !important;
+      background: rgba(59, 130, 246, 0.24) !important;
+      color: var(--brand) !important;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    .cal-drag-ghost {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      margin: 0 !important;
+      opacity: 0.94 !important;
+      background: rgba(255, 255, 255, 0.42) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(190%) !important;
+      backdrop-filter: blur(12px) saturate(190%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      border-left: 3px solid var(--mood-color, var(--brand)) !important;
+      box-shadow:
+        0 22px 48px -8px rgba(15, 42, 112, 0.34),
+        0 0 0 1px color-mix(in srgb, var(--mood-color, #3b82f6) 45%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      will-change: transform;
+    }
+
+    html.dark .cal-drag-ghost {
+      background: rgba(18, 30, 58, 0.72) !important;
+      border-color: rgba(180, 218, 255, 0.55) !important;
+    }
+
+    @keyframes calDropFlash {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mood-color, #3b82f6) 65%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.9); transform: scale(1.02); }
+      45% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--mood-color, #3b82f6) 24%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.9); transform: scale(1); }
+      100% { box-shadow: 0 4px 12px -4px rgba(18, 48, 112, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65); transform: scale(1); }
+    }
+
+    .cal-post.is-just-dropped {
+      animation: calDropFlash 0.68s var(--ease-out-expo) both;
+    }
+
+    @media (max-width: 900px) {
+      .cal-post {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+      .cal-post-mood-tag { max-width: 120px; }
+    }
+
+    @media (max-width: 640px) {
+      .subnav-bar {
+        top: 6px;
+        padding: 6px 8px;
+        border-radius: 16px;
+      }
+      .cal-drag-hint {
+        font-size: 10.5px;
+        padding: 2px 7px;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="glass-atmosphere" aria-hidden="true">
+    <div class="glass-grid"></div>
+    <div class="glass-orb orb-1"></div>
+    <div class="glass-orb orb-2"></div>
+    <div class="glass-orb orb-3"></div>
+  </div>
   <div class="app-shell">
     <!-- Top Bar: Brand + Live CST/JST Clocks + Controls -->
     <header class="topbar">
@@ -7750,6 +8403,7 @@
           <span><i class="cal-dot pending"></i>待发</span>
           <span><i class="cal-dot published"></i>已发</span>
           <span><i class="cal-dot free"></i>可排时间点</span>
+          <span class="cal-drag-hint">↕ 拖拽待发卡片调顺序 / 跨天改期</span>
           <span class="cal-mood-legend">
             <span><i style="background:#ef4444"></i>反杀报应</span>
             <span><i style="background:#a855f7"></i>下头清醒</span>
@@ -9853,9 +10507,13 @@
             const title = post.tag || String(post.part1 || '').split('\n').find((l) => l.trim()) || '（无标题）';
             const mood = getMoodColor(post.color);
             const moodLabel = post.color ? ` · ${mood.emoji} ${mood.label}` : '';
+            const justDropped = state.calendar.lastMovedId === post.id;
             return `
-              <button type="button" class="cal-post ${isPub ? 'is-published' : 'is-pending'}${conflict ? ' is-conflict' : ''}" data-cal-post="${escapeHtml(post.id)}"${post.color ? ` data-mood="${mood.key}"` : ''} style="--mood-color:${mood.hex}" title="${escapeHtml(title)}${escapeHtml(moodLabel)} · 点击查看/编辑">
-                <span class="cal-post-time"><i class="cal-mood-dot" style="background:${mood.hex}"></i>${time}</span>
+              <button type="button" class="cal-post ${isPub ? 'is-published' : 'is-pending'}${conflict ? ' is-conflict' : ''}${justDropped ? ' is-just-dropped' : ''}" data-cal-post="${escapeHtml(post.id)}" data-cal-day="${key}" data-cal-status="${isPub ? 'published' : 'pending'}"${post.color ? ` data-mood="${mood.key}"` : ''} style="--mood-color:${mood.hex}" title="${escapeHtml(title)}${escapeHtml(moodLabel)} · ${isPub ? '点击查看/编辑' : '按住拖拽调顺序或跨天，点击编辑'}">
+                <span class="cal-post-head">
+                  <span class="cal-post-time">${!isPub ? '<span class="cal-drag-grip" aria-hidden="true">⋮⋮</span>' : ''}<i class="cal-mood-dot" style="background:${mood.hex}"></i><span>${time}</span></span>
+                  <span class="cal-post-mood-tag" style="--mood-color:${mood.hex}">${escapeHtml(mood.label)}</span>
+                </span>
                 <span class="cal-post-title">${escapeHtml(title)}</span>
                 ${conflict ? '<span class="cal-post-warn">⚠ 间隔&lt;90分</span>' : ''}
               </button>
@@ -9869,7 +10527,7 @@
             : '';
           const countText = pending.length ? `${pending.length} 待发` : (dayPosts.length ? '已发完' : '空');
           return `
-            <section class="cal-day${isToday ? ' is-today' : ''}${dayPosts.length === 0 ? ' is-empty-day' : ''}" style="--stagger:${i}">
+            <section class="cal-day${isToday ? ' is-today' : ''}${dayPosts.length === 0 ? ' is-empty-day' : ''}" data-cal-day="${key}" style="--stagger:${i}">
               <header class="cal-day-head">
                 <div class="cal-day-top">
                   <span class="cal-day-name">${CAL_WEEKDAYS[i]}${isToday ? '<span class="cal-today-tag">今天</span>' : ''}</span>
@@ -9877,7 +10535,7 @@
                 </div>
                 <span class="cal-day-count">${countText}</span>
               </header>
-              <div class="cal-day-body">
+              <div class="cal-day-body" data-cal-day="${key}">
                 ${postsHtml || '<div class="cal-day-empty">暂无排期</div>'}
                 ${slotsHtml}
               </div>
@@ -9921,6 +10579,7 @@
           renderCalendar();
           return;
         }
+        if (Date.now() < calSuppressClickUntil) return;
         const postBtn = e.target.closest('[data-cal-post]');
         if (postBtn) {
           const post = state.posts.find((p) => p.id === postBtn.dataset.calPost);
@@ -15911,6 +16570,361 @@ send();
         });
         syncBackTop();
       }
+
+      let calSuppressClickUntil = 0;
+
+      // ---- V12: Scroll-Under-Glass Depth & Parallax Engine ----
+      (function initGlassScrollDepth() {
+        let rafId = null;
+        const root = document.documentElement;
+        const apply = () => {
+          rafId = null;
+          const y = window.scrollY || window.pageYOffset || 0;
+          root.classList.toggle('is-scrolled', y > 18);
+          root.style.setProperty('--scroll-y', `${Math.min(y, 2400).toFixed(1)}px`);
+        };
+        const onScroll = () => {
+          if (rafId) return;
+          rafId = requestAnimationFrame(apply);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        apply();
+      })();
+
+      // ---- V12: Calendar Pointer Drag-to-Reorder (Desktop + Mobile Touch) ----
+      (function initCalendarDragAndDrop() {
+        const calView = $('view-calendar');
+        if (!calView) return;
+
+        let active = null;
+        let autoScrollRaf = null;
+        const dropIndicator = document.createElement('div');
+        dropIndicator.className = 'cal-drop-indicator';
+
+        function clearDropVisuals() {
+          calView.querySelectorAll('.cal-day.is-drop-target').forEach((el) => el.classList.remove('is-drop-target'));
+          calView.querySelectorAll('.cal-slot.is-slot-drop').forEach((el) => el.classList.remove('is-slot-drop'));
+          if (dropIndicator.parentNode) dropIndicator.parentNode.removeChild(dropIndicator);
+        }
+
+        function stopAutoScroll() {
+          if (autoScrollRaf) {
+            cancelAnimationFrame(autoScrollRaf);
+            autoScrollRaf = null;
+          }
+        }
+
+        function tickAutoScroll() {
+          if (!active || !active.dragging) {
+            autoScrollRaf = null;
+            return;
+          }
+          const y = active.lastY;
+          const h = window.innerHeight;
+          let delta = 0;
+          if (y < 96) delta = -Math.max(4, Math.round((96 - y) * 0.22));
+          else if (y > h - 80) delta = Math.max(4, Math.round((y - (h - 80)) * 0.22));
+          if (delta !== 0) {
+            window.scrollBy(0, delta);
+            updateDropTarget(active.lastX, active.lastY);
+          }
+          autoScrollRaf = requestAnimationFrame(tickAutoScroll);
+        }
+
+        function startDragging(e) {
+          if (!active || active.dragging) return;
+          active.dragging = true;
+          clearTimeout(active.holdTimer);
+
+          const src = active.el;
+          const rect = src.getBoundingClientRect();
+          const ghost = src.cloneNode(true);
+          ghost.classList.add('cal-drag-ghost');
+          ghost.classList.remove('is-just-dropped');
+          ghost.style.width = `${rect.width}px`;
+          ghost.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0) scale(1.03) rotate(-0.8deg)`;
+          document.body.appendChild(ghost);
+
+          active.ghost = ghost;
+          active.offsetX = active.startX - rect.left;
+          active.offsetY = active.startY - rect.top;
+          src.classList.add('is-dragging-source');
+          document.body.classList.add('cal-is-dragging');
+          if (navigator.vibrate) { try { navigator.vibrate(14); } catch (_) {} }
+
+          updateGhostPos(e.clientX, e.clientY);
+          updateDropTarget(e.clientX, e.clientY);
+          if (!autoScrollRaf) autoScrollRaf = requestAnimationFrame(tickAutoScroll);
+        }
+
+        function updateGhostPos(clientX, clientY) {
+          if (!active || !active.ghost) return;
+          const gx = clientX - active.offsetX;
+          const gy = clientY - active.offsetY;
+          active.ghost.style.transform = `translate3d(${gx}px, ${gy}px, 0) scale(1.03) rotate(-0.8deg)`;
+        }
+
+        function updateDropTarget(clientX, clientY) {
+          if (!active || !active.dragging) return;
+          clearDropVisuals();
+          active.target = null;
+
+          const hit = document.elementFromPoint(clientX, clientY);
+          if (!hit) return;
+
+          // Priority 1: Dropping directly onto a free time slot button
+          const slotBtn = hit.closest && hit.closest('.cal-slot[data-cal-slot]');
+          if (slotBtn && calView.contains(slotBtn)) {
+            slotBtn.classList.add('is-slot-drop');
+            const daySec = slotBtn.closest('.cal-day[data-cal-day]');
+            if (daySec) daySec.classList.add('is-drop-target');
+            active.target = { kind: 'slot', slotVal: slotBtn.dataset.calSlot };
+            return;
+          }
+
+          // Priority 2: Dropping inside a day column (same-day reorder or cross-day placement)
+          const daySec = hit.closest && hit.closest('.cal-day[data-cal-day]');
+          if (!daySec || !calView.contains(daySec)) return;
+          daySec.classList.add('is-drop-target');
+
+          const body = daySec.querySelector('.cal-day-body');
+          if (!body) return;
+          const targetDayKey = daySec.dataset.calDay;
+          const siblings = Array.from(body.querySelectorAll('.cal-post.is-pending')).filter(
+            (el) => el.dataset.calPost !== active.postId
+          );
+
+          let insertIdx = siblings.length;
+          let beforeEl = null;
+          for (let i = 0; i < siblings.length; i++) {
+            const r = siblings[i].getBoundingClientRect();
+            const mid = r.top + r.height / 2;
+            if (clientY < mid) {
+              insertIdx = i;
+              beforeEl = siblings[i];
+              break;
+            }
+          }
+
+          if (beforeEl) {
+            body.insertBefore(dropIndicator, beforeEl);
+          } else {
+            const freeBlock = body.querySelector('.cal-free');
+            if (freeBlock) body.insertBefore(dropIndicator, freeBlock);
+            else body.appendChild(dropIndicator);
+          }
+
+          active.target = { kind: 'day', dayKey: targetDayKey, insertIdx };
+        }
+
+        function formatMDTime(ms) {
+          const c = getCSTParts(new Date(ms));
+          return `${c.m}月${c.d}日 ${pad(c.hh)}:${pad(c.mm)}`;
+        }
+
+        function formatHHMM(ms) {
+          const c = getCSTParts(new Date(ms));
+          return `${pad(c.hh)}:${pad(c.mm)}`;
+        }
+
+        function clearPostNotifyFlags(ids) {
+          ids.forEach((id) => {
+            state.notifiedIds.delete(id);
+            state.dueCopied.delete(id + ':1');
+            state.dueCopied.delete(id + ':2');
+          });
+        }
+
+        function commitDrop(postId, sourceDayKey, target) {
+          const dragPost = state.posts.find((p) => p.id === postId);
+          if (!dragPost || dragPost.status === 'published' || !target) return;
+
+          if (target.kind === 'slot') {
+            const newMs = parseCSTLocal(target.slotVal);
+            if (!Number.isFinite(newMs) || newMs === dragPost.scheduledAt) return;
+            dragPost.scheduledAt = newMs;
+            clearPostNotifyFlags([dragPost.id]);
+            state.calendar.lastMovedId = dragPost.id;
+            savePosts();
+            renderCalendar();
+            renderQueue();
+            if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
+            showToast(`已移至 ${formatMDTime(newMs)}`, 'success', 2400);
+            setTimeout(() => { if (state.calendar.lastMovedId === dragPost.id) state.calendar.lastMovedId = null; }, 900);
+            return;
+          }
+
+          if (target.kind === 'day') {
+            const targetDayKey = target.dayKey;
+            if (targetDayKey === sourceDayKey) {
+              // Same-day reorder: preserve exact chronological time slots, swap article order cleanly
+              const dayPending = state.posts
+                .filter((p) => p.status !== 'published' && getCSTDateKey(p.scheduledAt) === targetDayKey)
+                .sort((a, b) => a.scheduledAt - b.scheduledAt);
+              if (dayPending.length < 2) return;
+              const slots = dayPending.map((p) => p.scheduledAt);
+              const others = dayPending.filter((p) => p.id !== dragPost.id);
+              const idx = Math.max(0, Math.min(others.length, target.insertIdx));
+              const reordered = others.slice();
+              reordered.splice(idx, 0, dragPost);
+
+              const changed = reordered.some((p, i) => p.id !== dayPending[i].id);
+              if (!changed) return;
+
+              const changedIds = [];
+              reordered.forEach((p, i) => {
+                if (p.scheduledAt !== slots[i]) {
+                  p.scheduledAt = slots[i];
+                  changedIds.push(p.id);
+                }
+              });
+              clearPostNotifyFlags(changedIds);
+              state.calendar.lastMovedId = dragPost.id;
+              savePosts();
+              renderCalendar();
+              renderQueue();
+              if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
+              showToast(`已调整发布顺序 → ${formatHHMM(dragPost.scheduledAt)}`, 'success', 2400);
+              setTimeout(() => { if (state.calendar.lastMovedId === dragPost.id) state.calendar.lastMovedId = null; }, 900);
+            } else {
+              // Cross-day move: assign an available slot on targetDayKey, then place at target insertIdx
+              const targetAll = state.posts
+                .filter((p) => getCSTDateKey(p.scheduledAt) === targetDayKey)
+                .sort((a, b) => a.scheduledAt - b.scheduledAt);
+              const targetPending = targetAll.filter((p) => p.status !== 'published');
+              const occupiedHHMM = new Set(targetAll.map((p) => formatHHMM(p.scheduledAt)));
+              const origHHMM = formatHHMM(dragPost.scheduledAt);
+              const suggestions = normalizeDailyTimes(state.dailyTimes).map((s) => s.time);
+
+              let chosenHHMM = !occupiedHHMM.has(origHHMM)
+                ? origHHMM
+                : (suggestions.find((t) => !occupiedHHMM.has(t)) || null);
+              let newSlotMs;
+              if (chosenHHMM) {
+                newSlotMs = parseCSTLocal(`${targetDayKey}T${chosenHHMM}`);
+              } else if (targetAll.length) {
+                const lastMs = targetAll[targetAll.length - 1].scheduledAt;
+                const dayEndMs = parseCSTLocal(`${targetDayKey}T23:55`);
+                newSlotMs = Math.min(dayEndMs, lastMs + 30 * 60 * 1000);
+              } else {
+                newSlotMs = parseCSTLocal(`${targetDayKey}T${suggestions[0] || '08:00'}`);
+              }
+              if (!Number.isFinite(newSlotMs)) return;
+
+              const slots = targetPending.map((p) => p.scheduledAt).concat([newSlotMs]).sort((a, b) => a - b);
+              const idx = Math.max(0, Math.min(targetPending.length, target.insertIdx));
+              const reordered = targetPending.slice();
+              reordered.splice(idx, 0, dragPost);
+
+              const changedIds = [dragPost.id];
+              reordered.forEach((p, i) => {
+                if (p.scheduledAt !== slots[i]) {
+                  p.scheduledAt = slots[i];
+                  changedIds.push(p.id);
+                }
+              });
+              clearPostNotifyFlags(changedIds);
+              state.calendar.lastMovedId = dragPost.id;
+              savePosts();
+              renderCalendar();
+              renderQueue();
+              if (typeof renderAnalytics === 'function' && state.view === 'analytics') renderAnalytics();
+              showToast(`已跨天移至 ${formatMDTime(dragPost.scheduledAt)}`, 'success', 2600);
+              setTimeout(() => { if (state.calendar.lastMovedId === dragPost.id) state.calendar.lastMovedId = null; }, 900);
+            }
+          }
+        }
+
+        function cleanup(commit) {
+          if (!active) return;
+          const { postId, sourceDayKey, dragging, target, el, ghost, holdTimer } = active;
+          clearTimeout(holdTimer);
+          stopAutoScroll();
+          clearDropVisuals();
+          if (el) el.classList.remove('is-dragging-source');
+          if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+          document.body.classList.remove('cal-is-dragging');
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerCancel);
+          active = null;
+
+          if (dragging) {
+            calSuppressClickUntil = Date.now() + 320;
+            if (commit && target) commitDrop(postId, sourceDayKey, target);
+          }
+        }
+
+        function onPointerMove(e) {
+          if (!active || e.pointerId !== active.pointerId) return;
+          active.lastX = e.clientX;
+          active.lastY = e.clientY;
+          const dist = Math.hypot(e.clientX - active.startX, e.clientY - active.startY);
+          if (!active.dragging) {
+            if (active.isTouch && !active.fromGrip) {
+              if (dist > 8) {
+                // User is scrolling vertically on touch before hold elapsed -> cancel drag
+                cleanup(false);
+              }
+              return;
+            }
+            if (dist > (active.fromGrip ? 4 : 6)) {
+              startDragging(e);
+            }
+            return;
+          }
+          e.preventDefault();
+          updateGhostPos(e.clientX, e.clientY);
+          updateDropTarget(e.clientX, e.clientY);
+        }
+
+        function onPointerUp(e) {
+          if (!active || e.pointerId !== active.pointerId) return;
+          cleanup(true);
+        }
+
+        function onPointerCancel(e) {
+          if (!active || e.pointerId !== active.pointerId) return;
+          cleanup(false);
+        }
+
+        calView.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          const postBtn = e.target.closest('.cal-post.is-pending[data-cal-post]');
+          if (!postBtn || !calView.contains(postBtn)) return;
+
+          const isTouch = e.pointerType === 'touch';
+          const fromGrip = !!e.target.closest('.cal-drag-grip');
+          active = {
+            pointerId: e.pointerId,
+            el: postBtn,
+            postId: postBtn.dataset.calPost,
+            sourceDayKey: postBtn.dataset.calDay,
+            startX: e.clientX,
+            startY: e.clientY,
+            lastX: e.clientX,
+            lastY: e.clientY,
+            isTouch,
+            fromGrip,
+            dragging: false,
+            ghost: null,
+            target: null,
+            holdTimer: null
+          };
+
+          if (isTouch && !fromGrip) {
+            active.holdTimer = setTimeout(() => {
+              if (active && !active.dragging) {
+                startDragging({ clientX: active.lastX, clientY: active.lastY });
+              }
+            }, 220);
+          }
+
+          window.addEventListener('pointermove', onPointerMove, { passive: false });
+          window.addEventListener('pointerup', onPointerUp);
+          window.addEventListener('pointercancel', onPointerCancel);
+        });
+      })();
 
       // PWA: 注册透传型 Service Worker（不缓存页面，仅用于支持「添加到主屏幕」）
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
