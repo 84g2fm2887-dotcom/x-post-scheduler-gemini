@@ -8806,6 +8806,229 @@
         justify-content: center;
       }
     }
+
+    /* V16: Clean Scannable Top Posts Leaderboard Table */
+    .an-rank-table {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      overflow: hidden;
+    }
+
+    html.dark .an-rank-table {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .an-rank-thead,
+    .an-rank-row {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) 96px 64px 26px;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+    }
+
+    .an-rank-thead {
+      height: 32px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.36);
+      letter-spacing: 0.02em;
+    }
+
+    html.dark .an-rank-thead {
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .an-rank-thead .col-r { text-align: right; }
+    .an-rank-thead .col-c { text-align: center; }
+
+    .an-rank-row {
+      padding-top: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      transition: background 0.16s ease;
+    }
+
+    .an-rank-row:last-child {
+      border-bottom: none;
+    }
+
+    .an-rank-row:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    html.dark .an-rank-row {
+      border-bottom-color: rgba(255, 255, 255, 0.09);
+    }
+
+    html.dark .an-rank-row:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .an-rank-row .an-rank-no {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      font-size: 11.5px;
+    }
+
+    .an-rank-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .an-rank-main-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.35;
+    }
+
+    .an-rank-sub {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .an-rank-mood-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .an-rank-mood-inline i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .an-rank-sep {
+      opacity: 0.45;
+    }
+
+    .an-rank-metric-col {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .an-rank-hero {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .an-rank-hero-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #059669;
+      line-height: 1.2;
+    }
+
+    html.dark .an-rank-hero-sub {
+      color: #6ee7b7;
+    }
+
+    .an-rank-rating-col {
+      display: flex;
+      justify-content: center;
+    }
+
+    .an-rank-rating-col .auto-rating-pill {
+      padding: 2px 7px;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    .an-rank-ext {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      transition: all 0.16s ease;
+    }
+
+    .an-rank-ext:hover {
+      color: var(--brand);
+      border-color: var(--brand);
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    html.dark .an-rank-ext {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #94a3b8;
+    }
+
+    html.dark .an-rank-ext:hover {
+      color: #93c5fd;
+      border-color: rgba(147, 197, 253, 0.45);
+    }
+
+    .an-rank-ext.is-empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .an-rank-thead {
+        display: none;
+      }
+      .an-rank-row {
+        grid-template-columns: 22px minmax(0, 1fr) auto 24px;
+        gap: 8px;
+        padding: 10px 10px;
+      }
+      .an-rank-rating-col {
+        display: none;
+      }
+      .an-rank-hero {
+        font-size: 13px;
+      }
+      .an-rank-sub .an-mob-rating {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .an-rank-sub .an-mob-rating {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -17158,38 +17381,57 @@ send();
           if (!sorted.length) {
             rankEl.innerHTML = `<div class="an-empty-box" style="margin:auto 0;">绑定推文链接并拉取数据后，将自动生成 Top 爆款内容榜。</div>`;
           } else {
-            rankEl.innerHTML = sorted.map((p, idx) => {
+            const sortColLabel = analyticsState.sort === 'er' ? '互动率' : (analyticsState.sort === 'bookmarks' ? '收藏数' : '曝光量');
+            const rowsHtml = sorted.map((p, idx) => {
               const s = p.stats || {};
               const mood = getMoodColor(p.color);
               const title = p.tag || String(p.part1 || '').split('\n').find((l) => l.trim()) || '（无标题）';
               const er = postEngRate(s).toFixed(2);
               const ar = getPostAutoRating(s);
               const rankCls = idx < 3 ? `top-${idx + 1}` : '';
+              const heroVal = analyticsState.sort === 'er'
+                ? `${er}%`
+                : (analyticsState.sort === 'bookmarks' ? `${formatStatNum(s.bookmarks)} 藏` : formatStatNum(s.views));
+              const heroSub = analyticsState.sort === 'er'
+                ? `曝光 ${formatStatNum(s.views)}`
+                : `ER ${er}%`;
               return `
-                <div class="an-rank-item">
+                <div class="an-rank-row">
                   <span class="an-rank-no ${rankCls}">${idx + 1}</span>
-                  <div class="an-rank-body">
-                    <div class="an-rank-title-row">
-                      <div class="an-rank-title-left">
-                        <span class="an-rank-title">${escapeHtml(title)}</span>
-                        <span class="mood-tag" style="--mood-color:${mood.hex}"><i></i>${escapeHtml(mood.label)}</span>
-                      </div>
-                      ${ar ? `<span class="auto-rating-pill r-${ar}">${autoRatingText(ar)}</span>` : ''}
-                    </div>
-                    <div class="an-rank-stats">
-                      <span>曝光 ${formatStatNum(s.views)}</span>
-                      <span>赞 ${formatStatNum(s.likes)}</span>
-                      <span>转 ${formatStatNum(s.retweets)}</span>
-                      <span>藏 ${formatStatNum(s.bookmarks)}</span>
-                      <span class="an-rank-stats-end">
-                        <span class="an-er-pill">ER ${er}%</span>
-                        ${s.url ? `<a class="review-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">原帖 ↗</a>` : ''}
-                      </span>
+                  <div class="an-rank-main">
+                    <div class="an-rank-main-title" title="${escapeHtml(title)}">${escapeHtml(title)}</div>
+                    <div class="an-rank-sub">
+                      <span class="an-rank-mood-inline"><i style="background:${mood.hex}"></i>${escapeHtml(mood.label)}</span>
+                      <span class="an-rank-sep">·</span>
+                      <span>赞 ${formatStatNum(s.likes)} · 转 ${formatStatNum(s.retweets)} · 藏 ${formatStatNum(s.bookmarks)}</span>
+                      ${ar ? `<span class="an-mob-rating"><span class="an-rank-sep" style="margin-right:5px;">·</span>${autoRatingText(ar)}</span>` : ''}
                     </div>
                   </div>
+                  <div class="an-rank-metric-col">
+                    <span class="an-rank-hero">${heroVal}</span>
+                    <span class="an-rank-hero-sub">${heroSub}</span>
+                  </div>
+                  <div class="an-rank-rating-col">
+                    ${ar ? `<span class="auto-rating-pill r-${ar}">${autoRatingText(ar)}</span>` : '<span style="color:var(--text-muted);font-size:11px;">-</span>'}
+                  </div>
+                  ${s.url
+                    ? `<a class="an-rank-ext" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="打开原帖" aria-label="打开原帖"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>`
+                    : '<span class="an-rank-ext is-empty" aria-hidden="true"></span>'}
                 </div>
               `;
             }).join('');
+            rankEl.innerHTML = `
+              <div class="an-rank-table">
+                <div class="an-rank-thead" aria-hidden="true">
+                  <span>#</span>
+                  <span>标题与互动结构</span>
+                  <span class="col-r">${sortColLabel}</span>
+                  <span class="col-c">评级</span>
+                  <span></span>
+                </div>
+                ${rowsHtml}
+              </div>
+            `;
           }
         }
       }
