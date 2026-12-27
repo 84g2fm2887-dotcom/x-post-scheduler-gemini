@@ -10687,6 +10687,70 @@ html.dark .v19-cal-mood-opt.active {
   color: var(--mood-color, var(--brand));
 }
 
+/* =====================================================================
+   V24 GOOGLE SHEETS BRIDGE INBOX
+   ===================================================================== */
+#btn-pull-inbox {
+  border-color: rgba(59, 130, 246, 0.34);
+  color: var(--brand);
+  background: rgba(59, 130, 246, 0.10);
+}
+
+#btn-pull-inbox:hover {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.52);
+}
+
+html.dark #btn-pull-inbox {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(147, 197, 253, 0.32);
+}
+
+html.dark #btn-pull-inbox:hover {
+  background: rgba(59, 130, 246, 0.28);
+  border-color: rgba(147, 197, 253, 0.48);
+}
+
+@keyframes v24InboxPulse {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.55; transform: translateY(1.5px); }
+}
+
+#btn-pull-inbox.is-loading {
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+#btn-pull-inbox.is-loading svg {
+  animation: v24InboxPulse 0.9s ease-in-out infinite;
+}
+
+.cal-post-mood-tag.is-unset {
+  color: #475569;
+  background: rgba(148, 163, 184, 0.18);
+  border-color: rgba(100, 116, 139, 0.28);
+}
+
+html.dark .cal-post-mood-tag.is-unset {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.16);
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+@media (max-width: 640px) {
+  .header-actions {
+    justify-content: flex-start !important;
+  }
+
+  #btn-pull-inbox {
+    display: inline-flex !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    gap: 4px !important;
+  }
+}
+
 
   </style>
 </head>
@@ -10756,6 +10820,10 @@ html.dark .v19-cal-mood-opt.active {
           <span>最近删除</span>
           <span class="trash-count hidden" id="trash-count">0</span>
         </button>
+        <button type="button" class="icon-btn" id="btn-pull-inbox" title="从 Google 表格中转收件箱拉取新稿（可在设置中配置地址）" aria-label="拉取新稿">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+          <span id="pull-inbox-label">拉取新稿</span>
+        </button>
         <button type="button" class="icon-btn" id="btn-import-json" title="从 JSON 备份文件导入排期与选题">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>导入备份</span>
@@ -10769,7 +10837,7 @@ html.dark .v19-cal-mood-opt.active {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
           <span>撤销</span>
         </button>
-        <button type="button" class="icon-btn" id="btn-settings-hub" title="设置中心（Gemini Key · 云同步与快照 · .ics/推送 · 代理与性能）" aria-label="设置中心">
+        <button type="button" class="icon-btn" id="btn-settings-hub" title="设置中心（Gemini Key · 云同步/中转收件箱 · .ics/推送 · 代理与性能）" aria-label="设置中心">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>设置</span>
         </button>
@@ -13262,13 +13330,16 @@ https://x.com/yyy/status/..."></textarea>
             const conflict = !isPub && pending.some((q) => q.id !== post.id && Math.abs(q.scheduledAt - post.scheduledAt) < COOLDOWN_MS);
             const title = post.tag || String(post.part1 || '').split('\n').find((l) => l.trim()) || '（无标题）';
             const mood = getMoodColor(post.color);
-            const moodLabel = post.color ? ` · ${mood.emoji} ${mood.label}` : '';
+            const hasMood = POST_COLORS.some((c) => c.key === post.color);
+            const moodHex = hasMood ? mood.hex : '#64748b';
+            const moodLabel = hasMood ? ` · ${mood.emoji} ${mood.label}` : ' · 未设标签';
+            const moodPillText = hasMood ? mood.label : '未设标签';
             const justDropped = state.calendar.lastMovedId === post.id;
             return `
-              <button type="button" class="cal-post ${isPub ? 'is-published' : 'is-pending'}${conflict ? ' is-conflict' : ''}${justDropped ? ' is-just-dropped' : ''}" data-cal-post="${escapeHtml(post.id)}" data-cal-day="${key}" data-cal-status="${isPub ? 'published' : 'pending'}"${post.color ? ` data-mood="${mood.key}"` : ''} style="--mood-color:${mood.hex}" title="${escapeHtml(title)}${escapeHtml(moodLabel)} · ${isPub ? '点击查看/编辑' : '按住拖拽调顺序或跨天，点击编辑'}">
+              <button type="button" class="cal-post ${isPub ? 'is-published' : 'is-pending'}${conflict ? ' is-conflict' : ''}${justDropped ? ' is-just-dropped' : ''}" data-cal-post="${escapeHtml(post.id)}" data-cal-day="${key}" data-cal-status="${isPub ? 'published' : 'pending'}"${hasMood ? ` data-mood="${mood.key}"` : ''} style="--mood-color:${moodHex}" title="${escapeHtml(title)}${escapeHtml(moodLabel)} · ${isPub ? '点击查看/编辑' : '按住拖拽调顺序或跨天，点击编辑'}">
                 <span class="cal-post-head">
-                  <span class="cal-post-time">${!isPub ? '<span class="cal-drag-grip" aria-hidden="true">⋮⋮</span>' : ''}<i class="cal-mood-dot" style="background:${mood.hex}"></i><span>${time}</span></span>
-                  <span class="cal-post-mood-tag" data-cal-mood-pick="${escapeHtml(post.id)}" style="--mood-color:${mood.hex}" title="单击更改标签">${escapeHtml(mood.label)}</span>
+                  <span class="cal-post-time">${!isPub ? '<span class="cal-drag-grip" aria-hidden="true">⋮⋮</span>' : ''}<i class="cal-mood-dot" style="background:${moodHex}"></i><span>${time}</span></span>
+                  <span class="cal-post-mood-tag${hasMood ? '' : ' is-unset'}" data-cal-mood-pick="${escapeHtml(post.id)}" style="--mood-color:${moodHex}" title="单击更改标签">${escapeHtml(moodPillText)}</span>
                 </span>
                 <span class="cal-post-title">${escapeHtml(title)}</span>
                 ${conflict ? '<span class="cal-post-warn">⚠ 间隔&lt;90分</span>' : ''}
@@ -16379,6 +16450,9 @@ send();
             state.prefs.topicQuickTags = clone(data.customLabels.topicQuickTags);
           }
         }
+        if (typeof data.inboxUrl === 'string' && (mode === 'replace' || data.inboxUrl.trim()) && typeof v24SetInboxUrl === 'function') {
+          v24SetInboxUrl(data.inboxUrl, false);
+        }
         writeLocalCache();
         if (typeof v19ReindexItemHashes === 'function') v19ReindexItemHashes();
         renderAll();
@@ -18201,7 +18275,8 @@ send();
           trackedCreators: typeof radarState !== 'undefined' ? radarState.creators : [],
           deletedIds: typeof v19State !== 'undefined' ? v19State.tombstones : undefined,
           replyPersonas: typeof v19LoadReplyPersonas === 'function' ? v19LoadReplyPersonas() : undefined,
-          footerTemplates: typeof v19LoadFooterTemplates === 'function' ? v19LoadFooterTemplates() : undefined
+          footerTemplates: typeof v19LoadFooterTemplates === 'function' ? v19LoadFooterTemplates() : undefined,
+          inboxUrl: typeof v24GetInboxUrl === 'function' ? v24GetInboxUrl() : ((state.prefs && state.prefs.inboxUrl) || '')
         };
       }
 
@@ -21542,6 +21617,9 @@ ${topic.snippet}` : ''
       var V19_SNAPSHOTS_KEY = 'x_scheduler_auto_snapshots_v1';
       var V19_PROXY_KEY = 'x_scheduler_proxy_cfg_v1';
       var V19_WEBHOOK_KEY = 'x_scheduler_webhook_cfg_v1';
+      var V24_INBOX_URL_KEY = 'x_scheduler_inbox_url_v1';
+      var v24InboxPulling = false;
+      var V24_APPS_SCRIPT_TEMPLATE = "/**\n * X 发帖排期工作台 · Google 表格中转收件箱（只读 Web App）\n *\n * 部署步骤（5 步即可完成）：\n * 1. 打开存放新稿的 Google 表格（默认读取名为 Inbox 或 Posts 的工作表，不存在则读取第 1 个工作表）。\n *    第 1 行为表头，推荐列名：\n *    id | title | tag | format | part1 | part2 | note | scheduledAt | createdAt\n *    （也兼容 memo 作为 note 别名，不区分大小写；可按需省略可选列。）\n * 2. 点击顶部菜单：扩展程序 → Apps Script，清空默认代码并粘贴本文件全部内容，保存。\n * 3. 点击右上角：部署 → 新建部署 → 类型选择「Web 应用」。\n * 4. 「执行身份」选「我」，「谁可以访问」选「所有人」，点击「部署」并完成授权。\n * 5. 复制生成的 Web App URL（以 /exec 结尾），粘贴到工作台：\n *    「设置 → 云同步 & 快照 → 中转收件箱 JSON 地址」，保存后点击顶部「拉取新稿」即可。\n *\n * 可选参数：在 URL 后追加 ?sheet=工作表名 可指定读取的工作表。\n */\n\nfunction doGet(e) {\n  try {\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var reqSheet = e && e.parameter && e.parameter.sheet ? String(e.parameter.sheet).trim() : '';\n    var sheet = null;\n    if (reqSheet) {\n      sheet = ss.getSheetByName(reqSheet);\n    } else {\n      sheet = ss.getSheetByName('Inbox') || ss.getSheetByName('Posts') || ss.getSheets()[0];\n    }\n\n    if (!sheet || sheet.getLastRow() < 2) {\n      return jsonOutput_({ posts: [] });\n    }\n\n    var values = sheet.getDataRange().getValues();\n    var headers = values[0].map(function (h) {\n      return String(h == null ? '' : h).trim().toLowerCase();\n    });\n\n    function colIndex_(names) {\n      for (var i = 0; i < names.length; i++) {\n        var idx = headers.indexOf(names[i].toLowerCase());\n        if (idx !== -1) return idx;\n      }\n      return -1;\n    }\n\n    function cellStr_(row, idx) {\n      if (idx === -1 || idx >= row.length) return '';\n      var val = row[idx];\n      if (val === null || val === undefined) return '';\n      if (Object.prototype.toString.call(val) === '[object Date]') {\n        return isNaN(val.getTime()) ? '' : val.toISOString();\n      }\n      return String(val);\n    }\n\n    var idxId = colIndex_(['id']);\n    var idxTitle = colIndex_(['title']);\n    var idxTag = colIndex_(['tag']);\n    var idxFormat = colIndex_(['format']);\n    var idxPart1 = colIndex_(['part1']);\n    var idxPart2 = colIndex_(['part2']);\n    var idxNote = colIndex_(['note', 'memo']);\n    var idxScheduledAt = colIndex_(['scheduledAt', 'scheduled_at']);\n    var idxCreatedAt = colIndex_(['createdAt', 'created_at']);\n\n    var posts = [];\n    for (var r = 1; r < values.length; r++) {\n      var row = values[r];\n      var part1 = cellStr_(row, idxPart1);\n      var part2 = cellStr_(row, idxPart2);\n      var title = cellStr_(row, idxTitle).trim();\n      if (!part1.trim() && !part2.trim() && !title) {\n        continue;\n      }\n      var formatRaw = cellStr_(row, idxFormat).trim();\n      posts.push({\n        id: cellStr_(row, idxId).trim(),\n        title: title,\n        tag: cellStr_(row, idxTag).trim(),\n        format: formatRaw || 'thread',\n        part1: part1,\n        part2: part2,\n        note: cellStr_(row, idxNote).trim(),\n        scheduledAt: cellStr_(row, idxScheduledAt).trim(),\n        createdAt: cellStr_(row, idxCreatedAt).trim()\n      });\n    }\n\n    return jsonOutput_({ posts: posts });\n  } catch (err) {\n    return jsonOutput_({ error: String(err), posts: [] });\n  }\n}\n\nfunction jsonOutput_(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}";
       var V19_TOMBSTONE_TTL_MS = 30 * 24 * 3600 * 1000;
       var V19_MAX_SNAPSHOTS = 5;
       var V19_AUTO_SNAP_THROTTLE_MS = 15 * 60 * 1000;
@@ -21556,7 +21634,8 @@ ${topic.snippet}` : ''
         lastAutoSnapAt: 0,
         suppressHashTrack: false,
         proxyCfg: { enabled: false, baseUrl: '' },
-        webhookCfg: { enabled: false, type: 'bark', url: '', tgToken: '', tgChatId: '' }
+        webhookCfg: { enabled: false, type: 'bark', url: '', tgToken: '', tgChatId: '' },
+        inboxUrl: ''
       };
 
       var CF_WORKER_TEMPLATE = `export default {
@@ -21634,6 +21713,14 @@ function withCors(res) {
               tgToken: String(wh.tgToken || '').trim(),
               tgChatId: String(wh.tgChatId || '').trim()
             };
+          }
+        } catch (e) {}
+        try {
+          const savedInbox = localStorage.getItem(V24_INBOX_URL_KEY);
+          if (typeof savedInbox === 'string' && savedInbox.trim()) {
+            v19State.inboxUrl = savedInbox.trim();
+          } else if (state && state.prefs && typeof state.prefs.inboxUrl === 'string' && state.prefs.inboxUrl.trim()) {
+            v19State.inboxUrl = state.prefs.inboxUrl.trim();
           }
         } catch (e) {}
       }
@@ -21797,7 +21884,8 @@ function withCors(res) {
               moodLabels: state.prefs.moodLabels ? clone(state.prefs.moodLabels) : null,
               topicQuickTags: state.prefs.topicQuickTags ? clone(state.prefs.topicQuickTags) : null
             },
-            trackedCreators: typeof radarState !== 'undefined' ? clone(radarState.creators || []) : []
+            trackedCreators: typeof radarState !== 'undefined' ? clone(radarState.creators || []) : [],
+            inboxUrl: typeof v24GetInboxUrl === 'function' ? v24GetInboxUrl() : ''
           };
           list.unshift({
             id: 'snap_' + now + '_' + Math.random().toString(36).slice(2, 6),
@@ -22038,6 +22126,10 @@ function withCors(res) {
           footerChanged = v19MergeFooterTemplates(remote.footerTemplates);
         }
 
+        const remoteInboxUrl = typeof remote.inboxUrl === 'string' ? remote.inboxUrl.trim() : null;
+        const localInboxUrl = typeof v24GetInboxUrl === 'function' ? v24GetInboxUrl() : '';
+        const shouldAdoptInboxUrl = remoteInboxUrl !== null && remoteInboxUrl !== localInboxUrl && ((!localInboxUrl && !!remoteInboxUrl) || remoteTs > localTs);
+
         const normArr = (arr) => JSON.stringify((arr || []).slice().sort((a, b) => String(a.id || a.handle || a.time).localeCompare(String(b.id || b.handle || b.time))));
         const changedLocal =
           normArr(mergedPosts) !== normArr(state.posts) ||
@@ -22050,6 +22142,7 @@ function withCors(res) {
             moodLabels: state.prefs.moodLabels || null,
             topicQuickTags: state.prefs.topicQuickTags || null
           })) ||
+          shouldAdoptInboxUrl ||
           personasChanged || footerChanged;
 
         const needsPushBack =
@@ -22081,6 +22174,9 @@ function withCors(res) {
             if (typeof radarState !== 'undefined') {
               radarState.creators = mergedCreators;
               saveRadarCreators(false);
+            }
+            if (shouldAdoptInboxUrl && typeof v24SetInboxUrl === 'function') {
+              v24SetInboxUrl(remoteInboxUrl, false);
             }
             writeLocalCache();
             v19ReindexItemHashes();
@@ -22292,6 +22388,299 @@ function withCors(res) {
         } catch (e) {}
       }
 
+
+      // =====================================================================
+      // V24: Google Sheets Bridge Inbox Pull & Auto-Slot Scheduler
+      // =====================================================================
+      function v24GetInboxUrl() {
+        try {
+          if (v19State && typeof v19State.inboxUrl === 'string' && v19State.inboxUrl.trim()) {
+            return v19State.inboxUrl.trim();
+          }
+          const stored = localStorage.getItem(V24_INBOX_URL_KEY);
+          if (stored && stored.trim()) return stored.trim();
+          if (state && state.prefs && typeof state.prefs.inboxUrl === 'string') {
+            return state.prefs.inboxUrl.trim();
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      function v24SetInboxUrl(rawUrl, triggerSync) {
+        const clean = String(rawUrl || '').trim();
+        if (v19State) v19State.inboxUrl = clean;
+        try {
+          if (clean) localStorage.setItem(V24_INBOX_URL_KEY, clean);
+          else localStorage.removeItem(V24_INBOX_URL_KEY);
+        } catch (e) {}
+        if (state && state.prefs) {
+          state.prefs.inboxUrl = clean;
+          if (triggerSync !== false) savePrefs();
+          else try { localStorage.setItem(PREFS_KEY, JSON.stringify(state.prefs)); } catch (e) {}
+        }
+        return clean;
+      }
+
+      function v24ValidateInboxUrl(rawUrl) {
+        const clean = String(rawUrl || '').trim();
+        if (!clean) return { ok: false, error: '地址为空' };
+        let parsed;
+        try { parsed = new URL(clean); } catch (e) {
+          return { ok: false, error: 'URL 格式不正确，请以 https:// 开头' };
+        }
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+          return { ok: false, error: '仅支持 https:// 或 http:// 地址' };
+        }
+        return { ok: true, url: parsed.toString() };
+      }
+
+      function v24HashString(str) {
+        let h = 2166136261;
+        const s = String(str || '');
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      function v24BuildExternalPostId(extId) {
+        const s = String(extId || '').trim();
+        if (/^[a-zA-Z0-9_-]{1,64}$/.test(s)) return 'inbox_' + s;
+        return 'inbox_' + v24HashString(s);
+      }
+
+      function v24MatchMoodColor(rawTag) {
+        if (typeof syncCustomTagLabels === 'function') syncCustomTagLabels();
+        const clean = String(rawTag || '').replace(/^[\s#🔴🟣🟡🔵•·]+/, '').trim();
+        if (!clean) return '';
+        const lower = clean.toLowerCase();
+        const found = (typeof POST_COLORS !== 'undefined' ? POST_COLORS : []).find((c) => {
+          const lbl = String(c.label || '').trim().toLowerCase();
+          const key = String(c.key || '').trim().toLowerCase();
+          return (lbl && lbl === lower) || (key && key === lower);
+        });
+        return found ? found.key : '';
+      }
+
+      function v24ParseTimestamp(val) {
+        if (val === null || val === undefined || val === '') return NaN;
+        if (typeof val === 'number' && Number.isFinite(val)) {
+          return val < 1e12 ? Math.round(val * 1000) : Math.round(val);
+        }
+        const s = String(val).trim();
+        if (!s) return NaN;
+        if (/^\d+(\.\d+)?$/.test(s)) {
+          const num = Number(s);
+          if (Number.isFinite(num) && num > 0) {
+            return num < 1e12 ? Math.round(num * 1000) : Math.round(num);
+          }
+        }
+        const localMatch = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::\d{2})?$/.exec(s);
+        if (localMatch && typeof parseCSTLocal === 'function') {
+          return parseCSTLocal(`${localMatch[1]}-${localMatch[2]}-${localMatch[3]}T${localMatch[4]}:${localMatch[5]}`);
+        }
+        const parsed = Date.parse(s);
+        return Number.isFinite(parsed) ? parsed : NaN;
+      }
+
+      function v24PickNextFreeSlot(pendingMsList, occupiedMsList, nowMs) {
+        const minNow = nowMs + 5 * 60 * 1000;
+        const cooldown = typeof COOLDOWN_MS === 'number' ? COOLDOWN_MS : (90 * 60 * 1000);
+        const nowCST = getCSTParts(new Date(nowMs));
+        const slots = (typeof normalizeDailyTimes === 'function' ? normalizeDailyTimes(state.dailyTimes) : [])
+          .map((x) => String(x && x.time || ''))
+          .filter((t) => /^\d{2}:\d{2}$/.test(t))
+          .sort();
+        const fallbackSlots = ['08:00', '09:30', '11:00', '12:30', '14:00', '15:30', '17:00', '18:30', '20:00', '21:30', '22:30'];
+        const useSlots = slots.length ? slots : fallbackSlots;
+
+        for (let dayOffset = 0; dayOffset <= 14; dayOffset++) {
+          for (let i = 0; i < useSlots.length; i++) {
+            const parts = useSlots[i].split(':');
+            const hh = Number(parts[0]);
+            const mm = Number(parts[1]);
+            const candMs = Date.UTC(nowCST.y, nowCST.m - 1, nowCST.d + dayOffset, hh - 8, mm, 0, 0);
+            if (candMs <= minNow) continue;
+            if (pendingMsList.some((t) => Math.abs(candMs - t) < cooldown)) continue;
+            if (occupiedMsList.some((t) => Math.abs(candMs - t) < 15 * 60 * 1000)) continue;
+            return candMs;
+          }
+        }
+        const maxPending = pendingMsList.length ? Math.max.apply(null, pendingMsList) : nowMs;
+        const rawFallback = Math.max(nowMs + 15 * 60 * 1000, maxPending + cooldown);
+        const step = 30 * 60 * 1000;
+        return Math.ceil(rawFallback / step) * step;
+      }
+
+      async function v24PullInboxPosts(opts) {
+        if (v24InboxPulling) return { ok: false, reason: 'busy' };
+        const rawUrl = (opts && typeof opts.url === 'string') ? opts.url.trim() : v24GetInboxUrl();
+        if (!rawUrl) {
+          showToast('请先在「设置 → 云同步 & 快照」填写中转收件箱 JSON 地址', 'warn', 4500, {
+            label: '去设置',
+            onClick: () => {
+              openSettingsHub('sync');
+              setTimeout(() => $('v24-inbox-url')?.focus(), 80);
+            }
+          });
+          return { ok: false, reason: 'missing_url' };
+        }
+        const check = v24ValidateInboxUrl(rawUrl);
+        if (!check.ok) {
+          showToast('拉取失败：' + check.error, 'warn', 3600);
+          return { ok: false, reason: 'bad_url' };
+        }
+
+        v24InboxPulling = true;
+        const btn = $('btn-pull-inbox');
+        const lbl = $('pull-inbox-label');
+        const origText = lbl ? lbl.textContent : '拉取新稿';
+        if (btn) {
+          btn.classList.add('is-loading');
+          btn.disabled = true;
+        }
+        if (lbl) lbl.textContent = '拉取中…';
+
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 15000);
+          let res;
+          try {
+            // Keep GET as a CORS simple request (no custom headers) for Apps Script compatibility
+            res = await fetch(check.url, { method: 'GET', redirect: 'follow', signal: ctrl.signal });
+          } catch (err) {
+            clearTimeout(timer);
+            if (err && err.name === 'AbortError') {
+              showToast('拉取超时（15 秒），请检查网络或中转接口响应速度', 'warn', 4200);
+              return { ok: false, reason: 'timeout' };
+            }
+            showToast('拉取失败：网络异常或跨域受限（CORS），请确认 Apps Script 已部署为「所有人可访问」的 Web App', 'warn', 4800);
+            return { ok: false, reason: 'network' };
+          }
+          clearTimeout(timer);
+
+          if (!res.ok) {
+            showToast(`拉取失败：接口返回 HTTP ${res.status}，请检查地址与访问权限`, 'warn', 4200);
+            return { ok: false, reason: 'http_' + res.status };
+          }
+
+          const rawText = await res.text();
+          const trimmedText = String(rawText || '').trim();
+          const ct = String(res.headers && res.headers.get ? (res.headers.get('content-type') || '') : '').toLowerCase();
+          if (trimmedText.startsWith('<') || (ct.includes('text/html') && !trimmedText.startsWith('[') && !trimmedText.startsWith('{'))) {
+            showToast('拉取失败：接口返回了网页而非 JSON（请确认 Apps Script 部署权限为「所有人」且 URL 以 /exec 结尾）', 'warn', 5000);
+            return { ok: false, reason: 'html_response' };
+          }
+
+          let parsed;
+          try {
+            parsed = JSON.parse(trimmedText);
+          } catch (e) {
+            showToast('拉取失败：返回内容不是合法的 JSON 格式', 'warn', 4200);
+            return { ok: false, reason: 'bad_json' };
+          }
+
+          let rawItems = null;
+          if (Array.isArray(parsed)) rawItems = parsed;
+          else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.posts)) rawItems = parsed.posts;
+          if (!rawItems) {
+            showToast('拉取失败：JSON 格式异常，需返回数组 [...] 或 { posts: [...] }', 'warn', 4500);
+            return { ok: false, reason: 'bad_shape' };
+          }
+
+          const existingIds = new Set();
+          const pendingMsList = [];
+          const occupiedMsList = [];
+          (state.posts || []).forEach((p) => {
+            if (!p) return;
+            if (p.id) existingIds.add(String(p.id));
+            if (p.externalId) existingIds.add(String(p.externalId));
+            const ms = Number(p.scheduledAt);
+            if (Number.isFinite(ms)) {
+              occupiedMsList.push(ms);
+              if (p.status !== 'published') pendingMsList.push(ms);
+            }
+          });
+
+          const seenBatch = new Set();
+          const addedPosts = [];
+          let skippedCount = 0;
+          const now = Date.now();
+
+          rawItems.forEach((raw) => {
+            if (!raw || typeof raw !== 'object') return;
+            const part1 = String(raw.part1 == null ? '' : raw.part1).replace(/\r\n/g, '\n');
+            const part2 = String(raw.part2 == null ? '' : raw.part2).replace(/\r\n/g, '\n');
+            const title = String(raw.title == null ? '' : raw.title).trim();
+            if (!part1.trim() && !part2.trim() && !title) return;
+
+            const note = String(raw.note != null ? raw.note : (raw.memo != null ? raw.memo : '')).trim();
+            const rawFmt = String(raw.format || '').trim().toLowerCase();
+            const format = (rawFmt === 'single' || rawFmt === '单帖') ? 'single' : 'thread';
+            const extId = String(raw.id == null ? '' : raw.id).trim() || ('auto_' + v24HashString(title + '\n' + part1 + '\n' + part2));
+            const internalId = v24BuildExternalPostId(extId);
+
+            if (existingIds.has(extId) || existingIds.has(internalId) || seenBatch.has(extId)) {
+              skippedCount++;
+              return;
+            }
+            seenBatch.add(extId);
+            existingIds.add(extId);
+            existingIds.add(internalId);
+
+            const color = v24MatchMoodColor(raw.tag);
+            let schedMs = v24ParseTimestamp(raw.scheduledAt);
+            if (!Number.isFinite(schedMs)) {
+              schedMs = v24PickNextFreeSlot(pendingMsList, occupiedMsList, now);
+            }
+            pendingMsList.push(schedMs);
+            occupiedMsList.push(schedMs);
+
+            const createdMs = v24ParseTimestamp(raw.createdAt);
+            addedPosts.push({
+              id: internalId,
+              externalId: extId,
+              format,
+              tag: title,
+              color,
+              part1,
+              part2: format === 'thread' ? part2 : '',
+              scheduledAt: schedMs,
+              memo: note,
+              status: 'pending',
+              isSample: false,
+              createdAt: Number.isFinite(createdMs) ? createdMs : now,
+              updatedAt: now
+            });
+          });
+
+          if (addedPosts.length > 0) {
+            if (typeof v19PushUndo === 'function') v19PushUndo('拉取中转收件箱新稿');
+            addedPosts.forEach((np) => state.posts.push(np));
+            savePosts();
+            if (sync.standalone && typeof isGistSyncConfigured === 'function' && isGistSyncConfigured() && !gistSync.busy && typeof pushToGist === 'function') {
+              if (gistSync.pushTimer) { clearTimeout(gistSync.pushTimer); gistSync.pushTimer = null; }
+              pushToGist(true);
+            }
+            if (typeof keepSavedPostVisible === 'function') keepSavedPostVisible(addedPosts[0]);
+            renderAll();
+            if (state.view === 'analytics' && typeof renderAnalytics === 'function') renderAnalytics();
+            if (typeof v19DecorateQueueCardsForBatch === 'function') v19DecorateQueueCardsForBatch();
+          }
+
+          showToast(`新增 ${addedPosts.length} 条新稿，跳过 ${skippedCount} 条已导入`, addedPosts.length > 0 ? 'success' : 'default', 3400);
+          return { ok: true, added: addedPosts.length, skipped: skippedCount };
+        } finally {
+          v24InboxPulling = false;
+          if (btn) {
+            btn.classList.remove('is-loading');
+            btn.disabled = false;
+          }
+          if (lbl) lbl.textContent = origText;
+        }
+      }
+
       // ---------- Unified Settings Hub Modal ----------
       function openSettingsHub(initialTab) {
         let activeTab = initialTab || 'gemini';
@@ -22360,6 +22749,25 @@ function withCors(res) {
                   <button type="button" class="btn-mini" id="v19-export-json-proxy">导出 JSON 备份</button>
                   <button type="button" class="btn-mini" id="v19-import-json-proxy">导入 JSON 备份</button>
                 </div>
+              </div>
+              <div class="v19-card">
+                <div class="v19-card-head">
+                  <span class="v19-card-title">Google 表格中转收件箱（拉取新稿）</span>
+                  ${v24GetInboxUrl() ? '<span class="v19-badge-ok">✓ 已配置</span>' : ''}
+                </div>
+                <label class="field-label" for="v24-inbox-url"><span>中转收件箱 JSON 地址（Google Apps Script Web App URL）</span></label>
+                <input type="url" id="v24-inbox-url" class="input" autocomplete="off" spellcheck="false" value="${escapeHtml(v24GetInboxUrl())}" placeholder="https://script.google.com/macros/s/.../exec" />
+                <div class="v19-hint">填写 Google 表格 Apps Script 部署后的 Web App URL（只读 GET 返回 JSON）。保存在本地并可随私有 Gist 同步。</div>
+                <div class="v19-row">
+                  <button type="button" class="btn-mini-primary" id="v24-inbox-save">保存地址</button>
+                  <button type="button" class="btn-mini" id="v24-inbox-pull-now">保存并拉取新稿</button>
+                  <button type="button" class="btn-mini" id="v24-inbox-copy-gs">复制 Apps Script 代码</button>
+                </div>
+                <div class="v19-status-line" id="v24-inbox-status"></div>
+                <details>
+                  <summary style="font-size:11.5px;color:var(--brand);cursor:pointer;font-weight:700;">查看 Google 表格只读 doGet() 脚本模板</summary>
+                  <pre class="v19-code-box" style="margin-top:6px;">${escapeHtml(V24_APPS_SCRIPT_TEMPLATE)}</pre>
+                </details>
               </div>
               <div class="v19-card">
                 <div class="v19-card-head">
@@ -22519,6 +22927,46 @@ function withCors(res) {
           });
           $('v19-export-json-proxy')?.addEventListener('click', () => $('btn-export-json')?.click());
           $('v19-import-json-proxy')?.addEventListener('click', () => { closeModal(); $('btn-import-json')?.click(); });
+          const inboxInputEl = $('v24-inbox-url');
+          const inboxStatusEl = $('v24-inbox-status');
+          const setInboxStatus = (txt, cls) => {
+            if (!inboxStatusEl) return;
+            inboxStatusEl.textContent = txt;
+            inboxStatusEl.className = 'v19-status-line' + (cls ? ' ' + cls : '');
+          };
+          const saveInboxFromHub = () => {
+            const val = (inboxInputEl?.value || '').trim();
+            if (val) {
+              const chk = v24ValidateInboxUrl(val);
+              if (!chk.ok) {
+                setInboxStatus('⚠ ' + chk.error, 'is-err');
+                return { ok: false, url: '' };
+              }
+            }
+            v24SetInboxUrl(val, true);
+            return { ok: true, url: val };
+          };
+          $('v24-inbox-save')?.addEventListener('click', () => {
+            const r = saveInboxFromHub();
+            if (!r.ok) return;
+            setInboxStatus(r.url ? '✓ 地址已保存，点击顶部「拉取新稿」即可导入' : '已清空中转收件箱地址', 'is-ok');
+            showToast(r.url ? '中转收件箱地址已保存' : '已清空中转收件箱地址', 'success', 2000);
+          });
+          $('v24-inbox-pull-now')?.addEventListener('click', () => {
+            const r = saveInboxFromHub();
+            if (!r.ok) return;
+            if (!r.url) {
+              setInboxStatus('⚠ 请先填写中转收件箱 JSON 地址', 'is-err');
+              inboxInputEl?.focus();
+              return;
+            }
+            closeModal();
+            v24PullInboxPosts({ url: r.url });
+          });
+          $('v24-inbox-copy-gs')?.addEventListener('click', async () => {
+            const ok = await copyText(V24_APPS_SCRIPT_TEMPLATE);
+            showToast(ok ? '已复制 Apps Script 代码' : '复制失败，请展开代码手动复制', ok ? 'success' : 'warn', 2200);
+          });
           $('v19-snap-create')?.addEventListener('click', () => {
             v19SaveAutoSnapshot('手动新建快照', true);
             showToast('已创建本地快照', 'success', 1800);
@@ -22593,6 +23041,7 @@ function withCors(res) {
       }
 
       // Wire topbar buttons & global Undo shortcut
+      $('btn-pull-inbox')?.addEventListener('click', () => v24PullInboxPosts());
       $('btn-settings-hub')?.addEventListener('click', () => openSettingsHub('gemini'));
       $('btn-undo-action')?.addEventListener('click', () => v19PerformUndo());
       document.addEventListener('keydown', (e) => {
