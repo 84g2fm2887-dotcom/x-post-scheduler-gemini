@@ -10161,8 +10161,7 @@ html.dark .an-scale-switch {
   background: rgba(255, 255, 255, 0.24);
   border: 1px solid rgba(255, 255, 255, 0.56);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 
 html.dark .an-trend-wrap.is-v19-chart {
@@ -10285,6 +10284,9 @@ html.dark .v19-scale-note {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
 }
 
 .v19-plot-inner {
@@ -10581,7 +10583,7 @@ html.dark .v19-insp-ext {
     width: 32px;
   }
   .v19-plot-inner {
-    min-width: 500px;
+    min-width: max(100%, calc(var(--v19-bar-count, 12) * 44px));
   }
   .v19-bar-fill {
     width: min(22px, 72%);
@@ -18746,7 +18748,7 @@ send();
           if (quietUI) {
             patchCardStatsInPlace(post);
           }
-          if (state.view === 'analytics' && typeof renderAnalytics === 'function') {
+          if ((changed || !quietUI) && state.view === 'analytics' && typeof renderAnalytics === 'function') {
             renderAnalytics();
           }
           if (!silent) {
@@ -23495,17 +23497,62 @@ function withCors(res) {
         `;
       }
 
+      var v19TrendScrollState = { left: 0, touched: false, touching: false, lastSig: '', deferTimer: null };
+
       function v19RenderTrendChart(trendEl, inspEl, series, getVal) {
         if (!trendEl || !Array.isArray(series) || !series.length) return;
         v19SyncScaleSwitchUI();
         trendEl.classList.add('is-v19-chart');
+
+        var prevScrollEl = trendEl.querySelector('.v19-plot-scroll');
+        if (prevScrollEl) {
+          v19TrendScrollState.left = prevScrollEl.scrollLeft;
+        }
+
+        var metricKey = (typeof analyticsState !== 'undefined' && analyticsState.metric) || 'views';
+        var activePostPre = series.find((p) => p.id === analyticsState.selectedId) || series[series.length - 1];
+        var sig = JSON.stringify([
+          metricKey,
+          v19TrendScale,
+          series.map((p) => {
+            var st = p.stats || {};
+            return [
+              p.id,
+              getVal(p),
+              p.color || '',
+              p.scheduledAt || 0,
+              p.tag || '',
+              Number(st.views) || 0,
+              Number(st.likes) || 0,
+              Number(st.retweets) || 0,
+              Number(st.bookmarks) || 0,
+              Number(st.replies) || 0
+            ];
+          })
+        ]);
+
+        if (prevScrollEl && v19TrendScrollState.lastSig === sig) {
+          trendEl.querySelectorAll('[data-v19-bar-id]').forEach((el) => {
+            el.classList.toggle('is-selected', !!(activePostPre && el.dataset.v19BarId === activePostPre.id));
+          });
+          v19RenderTrendInspector(inspEl, activePostPre);
+          return;
+        }
+
+        if (prevScrollEl && v19TrendScrollState.touching) {
+          clearTimeout(v19TrendScrollState.deferTimer);
+          v19TrendScrollState.deferTimer = setTimeout(() => {
+            if (state.view === 'analytics' && typeof renderAnalytics === 'function') renderAnalytics();
+          }, 350);
+          return;
+        }
+        v19TrendScrollState.lastSig = sig;
 
         var vals = series.map(getVal);
         var maxVal = Math.max(1, ...vals);
         var sumVal = vals.reduce((a, b) => a + b, 0);
         var avgVal = Math.round(sumVal / vals.length);
         var medVal = v19Median(vals);
-        var metricKey = (typeof analyticsState !== 'undefined' && analyticsState.metric) || 'views';
         var niceMax = v19NiceCeil(maxVal * 1.12);
         var useLog = (v19TrendScale === 'smart') && (maxVal / Math.max(1, medVal) >= 4);
         var logK = Math.max(8, Math.round(medVal / 10));
@@ -23636,7 +23683,7 @@ function withCors(res) {
           <div class="v19-chart-body">
             <div class="v19-y-axis" aria-hidden="true">${yTicksHtml}</div>
             <div class="v19-plot-scroll">
-              <div class="v19-plot-inner">
+              <div class="v19-plot-inner" style="--v19-bar-count:${series.length}">
                 <div class="v19-plot-stage">
                   ${gridHtml}
                   ${curvePath ? `
@@ -23660,6 +23707,33 @@ function withCors(res) {
             </div>
           </div>
         `;
+
+        var newScrollEl = trendEl.querySelector('.v19-plot-scroll');
+        if (newScrollEl) {
+          var restoreScroll = () => {
+            if (!newScrollEl.isConnected || v19TrendScrollState.touching) return;
+            var maxL = Math.max(0, newScrollEl.scrollWidth - newScrollEl.clientWidth);
+            var targetL = Math.max(0, Math.min(v19TrendScrollState.left, maxL));
+            newScrollEl.scrollLeft = targetL;
+          };
+          restoreScroll();
+          requestAnimationFrame(restoreScroll);
+          newScrollEl.addEventListener('scroll', () => {
+            v19TrendScrollState.left = newScrollEl.scrollLeft;
+            v19TrendScrollState.touched = true;
+          }, { passive: true });
+          var onTouchStart = () => { v19TrendScrollState.touching = true; };
+          var onTouchEnd = () => {
+            v19TrendScrollState.touching = false;
+            v19TrendScrollState.left = newScrollEl.scrollLeft;
+          };
+          newScrollEl.addEventListener('touchstart', onTouchStart, { passive: true });
+          newScrollEl.addEventListener('touchend', onTouchEnd, { passive: true });
+          newScrollEl.addEventListener('touchcancel', onTouchEnd, { passive: true });
+          newScrollEl.addEventListener('pointerdown', onTouchStart, { passive: true });
+          newScrollEl.addEventListener('pointerup', onTouchEnd, { passive: true });
+          newScrollEl.addEventListener('pointercancel', onTouchEnd, { passive: true });
+        }
 
         v19RenderTrendInspector(inspEl, activePost);
 
