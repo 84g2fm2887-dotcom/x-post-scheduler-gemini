@@ -948,20 +948,20 @@
       color: #ffffff;
     }
 
-    /* 当前表单发布时间正好是这个时间点（还没排期）：浅色描边提示 */
+    /* 当前表单发布时间正好是这个时间点（该日期还没排期）：保持中性灰色，不抢高亮 */
     .custom-time-chip.is-selected:not(.is-scheduled) {
-      background: var(--brand-soft);
-      border-color: var(--brand);
-      box-shadow: inset 0 0 0 1px var(--brand);
+      background: var(--surface);
+      border-color: rgba(100, 116, 139, 0.45);
+      box-shadow: none;
     }
 
     .custom-time-chip.is-selected:not(.is-scheduled) .custom-time-apply {
-      color: var(--brand);
+      color: var(--text);
     }
 
     .custom-time-chip.is-selected:not(.is-scheduled) .custom-time-apply span {
-      color: var(--brand);
-      opacity: 0.85;
+      color: var(--text-secondary);
+      opacity: 0.9;
     }
 
     .custom-time-chip.is-editing {
@@ -1021,7 +1021,6 @@
       color: var(--red);
     }
 
-    .custom-time-chip.is-selected .custom-time-apply::after,
     .custom-time-chip.is-scheduled .custom-time-apply::after {
       content: '✓';
       font-size: 11px;
@@ -2835,14 +2834,17 @@
     }
 
     html.dark .custom-time-chip.is-selected:not(.is-scheduled) {
-      background: rgba(40, 84, 170, 0.42);
-      border-color: rgba(91, 157, 255, 0.65);
-      box-shadow: inset 0 0 0 1px rgba(91, 157, 255, 0.35);
+      background: var(--surface);
+      border-color: rgba(148, 163, 184, 0.42);
+      box-shadow: none;
     }
 
-    html.dark .custom-time-chip.is-selected:not(.is-scheduled) .custom-time-apply,
+    html.dark .custom-time-chip.is-selected:not(.is-scheduled) .custom-time-apply {
+      color: var(--text);
+    }
+
     html.dark .custom-time-chip.is-selected:not(.is-scheduled) .custom-time-apply span {
-      color: #8fbaff;
+      color: var(--text-secondary);
     }
 
     html.dark .acct-pill.active {
@@ -11471,32 +11473,6 @@ https://x.com/yyy/status/..."></textarea>
       <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
     </div>
     <div class="dt-days" id="dt-days"></div>
-
-    <div class="dt-time-section">
-      <div class="dt-time-head">
-        <span class="dt-time-title">发布时间</span>
-        <span class="dt-time-selected" id="dt-time-selected">--:--</span>
-      </div>
-      <div class="dt-time-cols">
-        <div class="dt-time-col-wrap">
-          <span class="dt-col-label">时</span>
-          <div class="dt-time-col" id="dt-hours" role="listbox" aria-label="小时"></div>
-        </div>
-        <div class="dt-time-colon">:</div>
-        <div class="dt-time-col-wrap">
-          <span class="dt-col-label">分</span>
-          <div class="dt-time-col" id="dt-minutes" role="listbox" aria-label="分钟"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="dt-foot">
-      <div class="dt-summary" id="dt-summary"></div>
-      <div class="dt-foot-actions">
-        <button type="button" class="btn-secondary" id="dt-cancel">取消</button>
-        <button type="button" class="btn-primary" id="dt-confirm">确定</button>
-      </div>
-    </div>
   </div>
 
   <!-- In-page Confirmation Modal (No native alert/confirm) -->
@@ -12084,6 +12060,9 @@ https://x.com/yyy/status/..."></textarea>
       }
 
       function renderDtTimeColumns() {
+        const hCol = $('dt-hours');
+        const mCol = $('dt-minutes');
+        if (!hCol || !mCol) return;
         const hours = [];
         for (let h = 0; h < 24; h++) {
           hours.push(`<button type="button" class="dt-time-item${h === dtState.hh ? ' selected' : ''}" data-dt-hour="${h}" role="option">${pad(h)}</button>`);
@@ -12092,8 +12071,8 @@ https://x.com/yyy/status/..."></textarea>
         for (let m = 0; m < 60; m++) {
           mins.push(`<button type="button" class="dt-time-item${m === dtState.mm ? ' selected' : ''}" data-dt-min="${m}" role="option">${pad(m)}</button>`);
         }
-        $('dt-hours').innerHTML = hours.join('');
-        $('dt-minutes').innerHTML = mins.join('');
+        hCol.innerHTML = hours.join('');
+        mCol.innerHTML = mins.join('');
       }
 
       // While a click / wheel-driven smooth scroll is running, ignore scroll events
@@ -12186,16 +12165,20 @@ https://x.com/yyy/status/..."></textarea>
       }
 
       function renderDtTimeSelection() {
-        $('dt-time-selected').textContent = `${pad(dtState.hh)}:${pad(dtState.mm)}`;
+        const selEl = $('dt-time-selected');
+        if (selEl) selEl.textContent = `${pad(dtState.hh)}:${pad(dtState.mm)}`;
         document.querySelectorAll('[data-dt-hour]').forEach((b) => {
           b.classList.toggle('selected', Number(b.dataset.dtHour) === dtState.hh);
         });
         document.querySelectorAll('[data-dt-min]').forEach((b) => {
           b.classList.toggle('selected', Number(b.dataset.dtMin) === dtState.mm);
         });
-        const ms = dtDraftMs();
-        const tokyo = formatInTZ(ms, 'Asia/Tokyo', true);
-        $('dt-summary').innerHTML = `已选 <strong>${dtState.y}年${dtState.m}月${dtState.d}日 ${pad(dtState.hh)}:${pad(dtState.mm)}</strong>（北京时间）<br>对应东京时间 ${tokyo} JST`;
+        const sumEl = $('dt-summary');
+        if (sumEl) {
+          const ms = dtDraftMs();
+          const tokyo = formatInTZ(ms, 'Asia/Tokyo', true);
+          sumEl.innerHTML = `已选 <strong>${dtState.y}年${dtState.m}月${dtState.d}日 ${pad(dtState.hh)}:${pad(dtState.mm)}</strong>（北京时间）<br>对应东京时间 ${tokyo} JST`;
+        }
       }
 
       function positionDtPopover() {
@@ -12244,10 +12227,12 @@ https://x.com/yyy/status/..."></textarea>
         $('dt-backdrop').classList.add('open');
         positionDtPopover();
         $('dt-popover').scrollTop = 0;
-        requestAnimationFrame(() => {
-          scrollDtColumn('dt-hours');
-          scrollDtColumn('dt-minutes');
-        });
+        if ($('dt-hours') && $('dt-minutes')) {
+          requestAnimationFrame(() => {
+            scrollDtColumn('dt-hours');
+            scrollDtColumn('dt-minutes');
+          });
+        }
       }
 
       function closeDtPicker() {
@@ -12273,9 +12258,9 @@ https://x.com/yyy/status/..."></textarea>
           if (dtState.open) closeDtPicker();
           else openDtPicker();
         });
-        $('dt-backdrop').addEventListener('click', closeDtPicker);
-        $('dt-cancel').addEventListener('click', closeDtPicker);
-        $('dt-confirm').addEventListener('click', applyDtDraft);
+        $('dt-backdrop')?.addEventListener('click', closeDtPicker);
+        $('dt-cancel')?.addEventListener('click', closeDtPicker);
+        $('dt-confirm')?.addEventListener('click', applyDtDraft);
 
         $('dt-prev-month').addEventListener('click', () => {
           dtState.viewM -= 1;
@@ -12308,6 +12293,7 @@ https://x.com/yyy/status/..."></textarea>
             renderDtCalendar();
             renderDtQuickChips();
             renderDtTimeSelection();
+            if (!$('dt-hours')) applyDtDraft();
             return;
           }
           if (e.target.closest('#dt-now-btn')) {
@@ -12323,10 +12309,14 @@ https://x.com/yyy/status/..."></textarea>
             renderDtQuickChips();
             renderDtTimeColumns();
             renderDtTimeSelection();
-            requestAnimationFrame(() => {
-              scrollDtColumn('dt-hours');
-              scrollDtColumn('dt-minutes');
-            });
+            if (!$('dt-hours')) {
+              applyDtDraft();
+            } else {
+              requestAnimationFrame(() => {
+                scrollDtColumn('dt-hours');
+                scrollDtColumn('dt-minutes');
+              });
+            }
           }
         });
 
@@ -12342,9 +12332,10 @@ https://x.com/yyy/status/..."></textarea>
           renderDtCalendar();
           renderDtQuickChips();
           renderDtTimeSelection();
+          if (!$('dt-hours')) applyDtDraft();
         });
 
-        $('dt-hours').addEventListener('click', (e) => {
+        $('dt-hours')?.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-dt-hour]');
           if (!btn) return;
           dtState.hh = Number(btn.dataset.dtHour);
@@ -12352,7 +12343,7 @@ https://x.com/yyy/status/..."></textarea>
           scrollDtColumn('dt-hours', true);
         });
 
-        $('dt-minutes').addEventListener('click', (e) => {
+        $('dt-minutes')?.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-dt-min]');
           if (!btn) return;
           dtState.mm = Number(btn.dataset.dtMin);
@@ -13416,13 +13407,20 @@ https://x.com/yyy/status/..."></textarea>
         return m ? m[1] : '';
       }
 
-      // 队列里有待发/已排期帖子的时间点（HH:mm，北京时间）；加入队列后对应建议时间持续高亮
-      function getScheduledTimeHHMMSet() {
+      function getSelectedDateKey() {
+        const m = /^(\d{4}-\d{2}-\d{2})/.exec(($('input-datetime') && $('input-datetime').value) || '');
+        return m ? m[1] : getCSTDateKey(Date.now());
+      }
+
+      // 绑定上方当前所选日期（北京时间 YYYY-MM-DD）：仅该日期已安排（待发或已发）的时间点高亮并打勾
+      function getScheduledTimeHHMMSet(dateKey) {
+        const targetKey = dateKey || getSelectedDateKey();
         const set = new Set();
         (state.posts || []).forEach((p) => {
-          if (!p || p.status === 'published') return;
+          if (!p) return;
           const ms = Number(p.scheduledAt);
           if (!Number.isFinite(ms)) return;
+          if (getCSTDateKey(ms) !== targetKey) return;
           const parts = getCSTParts(new Date(ms));
           set.add(`${pad(parts.hh)}:${pad(parts.mm)}`);
         });
@@ -13445,7 +13443,7 @@ https://x.com/yyy/status/..."></textarea>
             const slotLabel = chip.querySelector('.ct-slot');
             const lbl = slotLabel ? slotLabel.textContent : '';
             const baseTitle = taken
-              ? `队列里已有 ${t} 的排期 · 单击仍可填入 · 双击修改这个时间`
+              ? `该日期已有 ${t} 的排期 · 单击仍可填入 · 双击修改这个时间`
               : `单击填入 ${t}${lbl ? `（${lbl}）` : ''} · 双击修改这个时间${on ? ' · 已选用' : ''}`;
             btn.title = isTop ? `★ 数据推荐时段：已发帖在这个时间点的平均互动分最高 · ${baseTitle}` : baseTitle;
           }
@@ -13475,7 +13473,7 @@ https://x.com/yyy/status/..."></textarea>
           const taken = scheduled.has(s.time);
           const isTop = topSlots.has(s.time);
           const baseTitle = taken
-            ? `队列里已有 ${s.time} 的排期 · 单击仍可填入 · 双击修改这个时间`
+            ? `该日期已有 ${s.time} 的排期 · 单击仍可填入 · 双击修改这个时间`
             : `单击填入 ${s.time}（${s.label}）· 双击修改这个时间${on ? ' · 已选用' : ''}`;
           const title = isTop ? `★ 数据推荐时段：已发帖在这个时间点的平均互动分最高 · ${baseTitle}` : baseTitle;
           return `
@@ -13552,11 +13550,15 @@ https://x.com/yyy/status/..."></textarea>
           suggestClickTimer = null;
           if (dailyEditId) return;
           const prev = $('input-datetime').value;
-          const { targetMs, isTomorrow } = getNextOccurrenceCST(hhmm);
-          $('input-datetime').value = toCSTDateTimeLocalValue(new Date(targetMs));
+          const dateKey = getSelectedDateKey();
+          $('input-datetime').value = `${dateKey}T${hhmm}`;
           updateTimezonePreview();
           lastSuggestFill = { id: btn.dataset.suggestId || '', prev, at: Date.now() };
-          showToast(`已填入${isTomorrow ? '明天' : '今天'} ${hhmm}（北京时间）`);
+          const todayKey = getCSTDateKey(Date.now());
+          const tomKey = getCSTDateKey(Date.now() + 86400000);
+          const afterKey = getCSTDateKey(Date.now() + 2 * 86400000);
+          const dateLbl = dateKey === todayKey ? '今天' : (dateKey === tomKey ? '明天' : (dateKey === afterKey ? '后天' : dateKey.slice(5).replace('-', '月') + '日'));
+          showToast(`已填入 ${dateLbl} ${hhmm}（北京时间）`);
         }, 240);
       });
 
