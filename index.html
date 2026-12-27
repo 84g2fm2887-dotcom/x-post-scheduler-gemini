@@ -10588,6 +10588,102 @@ html.dark .v19-insp-ext {
   }
 }
 
+/* =====================================================================
+   V21 CALENDAR INLINE MOOD TAG PICKER
+   ===================================================================== */
+.cal-post-mood-tag[data-cal-mood-pick] {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.cal-post-mood-tag[data-cal-mood-pick]:hover {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--mood-color, #2f80f5) 34%, transparent);
+}
+
+@keyframes v19PopIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.v19-cal-mood-pop {
+  position: fixed;
+  z-index: 1300;
+  min-width: 144px;
+  padding: 6px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px) saturate(165%);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: v19PopIn 0.14s ease;
+}
+
+html.dark .v19-cal-mood-pop {
+  background: rgba(15, 23, 42, 0.90);
+  border-color: rgba(148, 163, 184, 0.30);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.v19-cal-mood-head {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 2px 8px 3px;
+  letter-spacing: 0.02em;
+}
+
+.v19-cal-mood-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.v19-cal-mood-opt:hover {
+  background: color-mix(in srgb, var(--mood-color, #2f80f5) 14%, transparent);
+  border-color: color-mix(in srgb, var(--mood-color, #2f80f5) 28%, transparent);
+}
+
+.v19-cal-mood-opt.active {
+  background: color-mix(in srgb, var(--mood-color, #2f80f5) 18%, rgba(255, 255, 255, 0.35));
+  border-color: color-mix(in srgb, var(--mood-color, #2f80f5) 38%, transparent);
+}
+
+html.dark .v19-cal-mood-opt.active {
+  background: color-mix(in srgb, var(--mood-color, #2f80f5) 24%, rgba(15, 23, 42, 0.45));
+}
+
+.v19-cal-mood-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.v19-cal-mood-chk {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mood-color, var(--brand));
+}
+
+
   </style>
 </head>
 <body>
@@ -13179,7 +13275,7 @@ https://x.com/yyy/status/..."></textarea>
               <button type="button" class="cal-post ${isPub ? 'is-published' : 'is-pending'}${conflict ? ' is-conflict' : ''}${justDropped ? ' is-just-dropped' : ''}" data-cal-post="${escapeHtml(post.id)}" data-cal-day="${key}" data-cal-status="${isPub ? 'published' : 'pending'}"${post.color ? ` data-mood="${mood.key}"` : ''} style="--mood-color:${mood.hex}" title="${escapeHtml(title)}${escapeHtml(moodLabel)} · ${isPub ? '点击查看/编辑' : '按住拖拽调顺序或跨天，点击编辑'}">
                 <span class="cal-post-head">
                   <span class="cal-post-time">${!isPub ? '<span class="cal-drag-grip" aria-hidden="true">⋮⋮</span>' : ''}<i class="cal-mood-dot" style="background:${mood.hex}"></i><span>${time}</span></span>
-                  <span class="cal-post-mood-tag" style="--mood-color:${mood.hex}">${escapeHtml(mood.label)}</span>
+                  <span class="cal-post-mood-tag" data-cal-mood-pick="${escapeHtml(post.id)}" style="--mood-color:${mood.hex}" title="单击更改标签">${escapeHtml(mood.label)}</span>
                 </span>
                 <span class="cal-post-title">${escapeHtml(title)}</span>
                 ${conflict ? '<span class="cal-post-warn">⚠ 间隔&lt;90分</span>' : ''}
@@ -13247,6 +13343,7 @@ https://x.com/yyy/status/..."></textarea>
           return;
         }
         if (Date.now() < calSuppressClickUntil) return;
+        if (e.target.closest('[data-cal-mood-pick]')) return;
         const postBtn = e.target.closest('[data-cal-post]');
         if (postBtn) {
           const post = state.posts.find((p) => p.id === postBtn.dataset.calPost);
@@ -19860,6 +19957,7 @@ send();
 
         calView.addEventListener('pointerdown', (e) => {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (e.target.closest('[data-cal-mood-pick]')) return;
           const postBtn = e.target.closest('.cal-post.is-pending[data-cal-post]');
           if (!postBtn || !calView.contains(postBtn)) return;
 
@@ -23933,6 +24031,118 @@ function withCors(res) {
           if (bar) bar.classList.toggle('hidden', !v19Batch.active || btn.dataset.view !== 'queue');
         });
       });
+
+      // =====================================================================
+      // V21 CALENDAR INLINE MOOD TAG PICKER
+      // Click any .cal-post-mood-tag to change that card's mood tag directly
+      // =====================================================================
+      var v19CalMoodPop = { el: null, postId: null };
+
+      function closeCalMoodPopover() {
+        var existing = $('cal-mood-popover');
+        if (existing) existing.remove();
+        if (v19CalMoodPop) {
+          v19CalMoodPop.el = null;
+          v19CalMoodPop.postId = null;
+        }
+      }
+
+      function openCalMoodPopover(anchorEl, postId) {
+        if (!anchorEl || !postId || !v19CalMoodPop) return;
+        if (v19CalMoodPop.el && v19CalMoodPop.postId === postId) {
+          closeCalMoodPopover();
+          return;
+        }
+        closeCalMoodPopover();
+
+        var post = (state.posts || []).find((p) => p.id === postId);
+        if (!post) return;
+        var curKey = post.color || 'blue';
+
+        var pop = document.createElement('div');
+        pop.id = 'cal-mood-popover';
+        pop.className = 'v19-cal-mood-pop';
+        pop.setAttribute('role', 'menu');
+        pop.setAttribute('aria-label', '更改标签');
+
+        var optsHtml = POST_COLORS.map((c) => {
+          var m = getMoodColor(c.key);
+          var isCur = curKey === c.key;
+          return `
+            <button type="button" class="v19-cal-mood-opt${isCur ? ' active' : ''}" data-v19-cal-mood="${escapeHtml(c.key)}" role="menuitemradio" aria-checked="${isCur ? 'true' : 'false'}" style="--mood-color:${m.hex}">
+              <i class="v19-cal-mood-dot" style="background:${m.hex}"></i>
+              <span>${escapeHtml(m.label)}</span>
+              ${isCur ? '<span class="v19-cal-mood-chk" aria-hidden="true">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        pop.innerHTML = `<div class="v19-cal-mood-head">更改标签</div>${optsHtml}`;
+        document.body.appendChild(pop);
+
+        // Position cleanly below tag, right-aligned, clamped within viewport
+        var rect = anchorEl.getBoundingClientRect();
+        var popW = pop.offsetWidth || 148;
+        var popH = pop.offsetHeight || 156;
+        var left = rect.right - popW;
+        if (left < 8) left = rect.left;
+        left = Math.max(8, Math.min(left, window.innerWidth - popW - 8));
+        var top = rect.bottom + 6;
+        if (top + popH + 8 > window.innerHeight) {
+          top = Math.max(8, rect.top - popH - 6);
+        }
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.top = Math.round(top) + 'px';
+
+        v19CalMoodPop.el = pop;
+        v19CalMoodPop.postId = postId;
+
+        pop.querySelectorAll('[data-v19-cal-mood]').forEach((optBtn) => {
+          optBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            var nextKey = optBtn.dataset.v19CalMood;
+            var target = (state.posts || []).find((p) => p.id === postId);
+            if (target && (target.color || 'blue') !== nextKey) {
+              if (typeof v19PushUndo === 'function') v19PushUndo('更改日历卡片标签');
+              target.color = nextKey;
+              savePosts();
+              renderCalendar();
+              renderQueue();
+              if (state.view === 'analytics' && typeof renderAnalytics === 'function') renderAnalytics();
+              showToast(`已将标签更改为「${getMoodColor(nextKey).label}」`, 'success', 1800);
+            }
+            closeCalMoodPopover();
+          });
+        });
+      }
+
+      // Capture-phase click so clicking the mood pill never triggers card edit
+      $('view-calendar')?.addEventListener('click', (e) => {
+        var tagEl = e.target.closest('[data-cal-mood-pick]');
+        if (!tagEl) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openCalMoodPopover(tagEl, tagEl.dataset.calMoodPick);
+      }, true);
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!v19CalMoodPop || !v19CalMoodPop.el) return;
+        if (e.target.closest('#cal-mood-popover') || e.target.closest('[data-cal-mood-pick]')) return;
+        closeCalMoodPopover();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && v19CalMoodPop && v19CalMoodPop.el) closeCalMoodPopover();
+      });
+
+      window.addEventListener('resize', () => {
+        if (v19CalMoodPop && v19CalMoodPop.el) closeCalMoodPopover();
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        if (v19CalMoodPop && v19CalMoodPop.el) closeCalMoodPopover();
+      }, { passive: true });
+
 
 
       // =====================================================================
