@@ -11333,6 +11333,39 @@ html.dark .cal-post-mood-tag.is-unset {
 }
 
 
+/* V26: Remove article card hover sheen/flash/lift/spotlight */
+.post-card::after,
+.post-card:hover::after,
+html.dark .post-card::after,
+html.dark .post-card:hover::after {
+  content: none !important;
+  display: none !important;
+}
+
+.post-card,
+.post-card:hover,
+html.dark .post-card,
+html.dark .post-card:hover,
+.topic-card,
+.topic-card:hover,
+html.dark .topic-card,
+html.dark .topic-card:hover,
+.draft-card:hover,
+html.dark .draft-card:hover {
+  transform: none !important;
+  background-image: none !important;
+}
+
+.post-card,
+.topic-card {
+  background: var(--glass-bg) !important;
+}
+
+html.dark .post-card,
+html.dark .topic-card {
+  background: var(--glass-bg) !important;
+}
+
   </style>
 </head>
 <body>
@@ -18893,7 +18926,7 @@ send();
         const update = () => {
           rafId = null;
           if (!lastEvt) return;
-          const card = lastEvt.target && lastEvt.target.closest && lastEvt.target.closest('.topbar, .panel, .queue-toolbar, .post-card, .cal-day');
+          const card = lastEvt.target && lastEvt.target.closest && lastEvt.target.closest('.topbar, .panel, .queue-toolbar, .cal-day');
           if (!card) return;
           const rect = card.getBoundingClientRect();
           card.style.setProperty('--mx', (lastEvt.clientX - rect.left).toFixed(1) + 'px');
