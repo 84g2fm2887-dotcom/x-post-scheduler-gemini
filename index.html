@@ -10690,6 +10690,587 @@ html.dark .v19-cal-mood-opt.active {
 /* =====================================================================
    V24 GOOGLE SHEETS BRIDGE INBOX
    ===================================================================== */
+
+/* =====================================================================
+   V25 DRAFTS LIBRARY + JA->ZH TRANSLATION + SETTINGS BUTTON POLISH
+   ===================================================================== */
+.v19-card .btn-mini,
+.drafts-view .btn-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 178, 224, 0.42);
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.v19-card .btn-mini:hover:not(:disabled),
+.drafts-view .btn-mini:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(59, 130, 246, 0.42);
+  color: var(--brand);
+}
+
+.v19-card .btn-mini-primary,
+.drafts-view .btn-mini-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.v19-card .btn-mini-primary:hover:not(:disabled),
+.drafts-view .btn-mini-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.v19-card .btn-mini:disabled,
+.v19-card .btn-mini-primary:disabled,
+.drafts-view .btn-mini:disabled,
+.drafts-view .btn-mini-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+html.dark .v19-card .btn-mini,
+html.dark .drafts-view .btn-mini {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+}
+
+html.dark .v19-card .btn-mini:hover:not(:disabled),
+html.dark .drafts-view .btn-mini:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(147, 197, 253, 0.42);
+  color: #93c5fd;
+}
+
+/* ---------- Drafts Library View ---------- */
+.drafts-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.drafts-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px) saturate(165%);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+html.dark .drafts-toolbar {
+  background: rgba(15, 23, 42, 0.48);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.drafts-toolbar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.drafts-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.drafts-title-group h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+}
+
+.drafts-summary {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.drafts-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drafts-search-input {
+  width: 210px;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 6px 11px !important;
+  font-size: 12.5px !important;
+  border-radius: 10px !important;
+}
+
+.drafts-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.drafts-color-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.drafts-color-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--mood-color, #64748b);
+  flex-shrink: 0;
+}
+
+.drafts-color-pill .tab-count {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.14);
+}
+
+.drafts-color-pill:hover {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+}
+
+.drafts-color-pill.active {
+  color: #fff;
+  background: var(--mood-color, var(--brand));
+  border-color: transparent;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--mood-color, #2563eb) 36%, transparent);
+}
+
+.drafts-color-pill.active i {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.drafts-color-pill.active .tab-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+html.dark .drafts-color-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+}
+
+html.dark .drafts-color-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.drafts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.drafts-grid .empty-state {
+  grid-column: 1 / -1;
+}
+
+.draft-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px) saturate(165%);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  border-left: 3.5px solid var(--mood-color, rgba(100, 116, 139, 0.45));
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  min-width: 0;
+}
+
+html.dark .draft-card {
+  background: rgba(15, 23, 42, 0.48);
+  border-color: rgba(148, 163, 184, 0.20);
+  border-left-color: var(--mood-color, rgba(148, 163, 184, 0.5));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.draft-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.draft-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.draft-card-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+  word-break: break-word;
+}
+
+.draft-format-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.14);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.draft-mood-unset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #475569;
+  background: rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(100, 116, 139, 0.28);
+}
+
+html.dark .draft-mood-unset {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.16);
+  border-color: rgba(148, 163, 184, 0.30);
+}
+
+.draft-card-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.draft-note {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+html.dark .draft-note {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.draft-note a {
+  color: var(--brand);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.draft-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.draft-actions-left,
+.draft-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.draft-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.draft-edit-colors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.draft-edit-color-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  cursor: pointer;
+}
+
+.draft-edit-color-btn i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--mood-color, #64748b);
+}
+
+.draft-edit-color-btn.active {
+  background: color-mix(in srgb, var(--mood-color, #2563eb) 18%, rgba(255, 255, 255, 0.8));
+  border-color: var(--mood-color, #2563eb);
+  color: var(--text);
+}
+
+html.dark .draft-edit-color-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #cbd5e1;
+}
+
+html.dark .draft-edit-color-btn.active {
+  background: color-mix(in srgb, var(--mood-color, #3b82f6) 28%, rgba(15, 23, 42, 0.65));
+  color: #fff;
+}
+
+/* ---------- JA->ZH Translation Reference Box ---------- */
+.v25-trans-btn.is-active {
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  color: var(--brand) !important;
+  background: rgba(59, 130, 246, 0.12) !important;
+}
+
+.v25-trans-btn.is-loading {
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.v25-trans-box {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(241, 247, 255, 0.72);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  text-align: left;
+}
+
+html.dark .v25-trans-box {
+  background: rgba(30, 41, 59, 0.62);
+  border-color: rgba(147, 197, 253, 0.22);
+}
+
+.v25-trans-box.is-error {
+  background: rgba(254, 242, 242, 0.78);
+  border-color: rgba(239, 68, 68, 0.30);
+}
+
+html.dark .v25-trans-box.is-error {
+  background: rgba(127, 29, 29, 0.26);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+.v25-trans-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.v25-trans-box.is-error .v25-trans-head {
+  color: #dc2626;
+}
+
+html.dark .v25-trans-box.is-error .v25-trans-head {
+  color: #fca5a5;
+}
+
+.v25-trans-src {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+html.dark .v25-trans-src {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.20);
+}
+
+.v25-trans-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.v25-trans-err-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+html.dark .v25-trans-err-row {
+  color: #fecaca;
+}
+
+.v25-trans-retry {
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  background: rgba(255, 255, 255, 0.80);
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark .v25-trans-retry {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+}
+
+/* ---------- Move-to-Queue Modal Quick Slots ---------- */
+.v25-sched-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.v25-slot-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: rgba(59, 130, 246, 0.08);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.v25-slot-chip:hover {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.v25-slot-chip.active {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+#btn-drafts-pull-inbox.is-loading {
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .module-nav {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  .module-tab {
+    flex: 0 0 auto !important;
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  .drafts-toolbar {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .drafts-search-input {
+    width: 100%;
+    flex: 1 1 100%;
+    font-size: 15px !important;
+  }
+
+  .drafts-toolbar-actions {
+    width: 100%;
+  }
+
+  .draft-card {
+    padding: 13px 12px;
+    border-radius: 16px;
+  }
+}
+
 #btn-pull-inbox {
   border-color: rgba(59, 130, 246, 0.34);
   color: var(--brand);
@@ -10820,7 +11401,7 @@ html.dark .cal-post-mood-tag.is-unset {
           <span>最近删除</span>
           <span class="trash-count hidden" id="trash-count">0</span>
         </button>
-        <button type="button" class="icon-btn" id="btn-pull-inbox" title="从 Google 表格中转收件箱拉取新稿（可在设置中配置地址）" aria-label="拉取新稿">
+        <button type="button" class="icon-btn" id="btn-pull-inbox" title="从 Google 表格中转收件箱拉取新稿到草稿库（可在设置中配置地址）" aria-label="拉取新稿">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
           <span id="pull-inbox-label">拉取新稿</span>
         </button>
@@ -10837,7 +11418,7 @@ html.dark .cal-post-mood-tag.is-unset {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
           <span>撤销</span>
         </button>
-        <button type="button" class="icon-btn" id="btn-settings-hub" title="设置中心（Gemini Key · 云同步/中转收件箱 · .ics/推送 · 代理与性能）" aria-label="设置中心">
+        <button type="button" class="icon-btn" id="btn-settings-hub" title="设置中心（Gemini Key · 云同步/中转收件箱 · .ics/推送 · 翻译/代理与性能）" aria-label="设置中心">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>设置</span>
         </button>
@@ -10866,6 +11447,11 @@ html.dark .cal-post-mood-tag.is-unset {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
           <span>选题库</span>
           <span class="module-badge" id="nav-topics-count">0</span>
+        </button>
+        <button type="button" class="module-tab" data-view="drafts" id="tab-view-drafts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>草稿库</span>
+          <span class="module-badge" id="nav-drafts-count">0</span>
         </button>
         <button type="button" class="module-tab" data-view="replies" id="tab-view-replies">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
@@ -11269,6 +11855,28 @@ https://x.com/yyy/status/..."></textarea>
       </section>
     </main>
 
+
+    <!-- VIEW 2B: DRAFTS LIBRARY (草稿库) -->
+    <main class="drafts-view hidden" id="view-drafts" aria-label="草稿库">
+      <div class="drafts-toolbar">
+        <div class="drafts-toolbar-head">
+          <div class="drafts-title-group">
+            <h2>草稿库</h2>
+            <span class="drafts-summary" id="drafts-summary">0 条草稿 · 拉取的新稿先进入这里审核、翻译与编辑</span>
+          </div>
+          <div class="drafts-toolbar-actions">
+            <input type="search" id="drafts-search" class="input drafts-search-input" placeholder="搜索标题、正文或备注…" aria-label="搜索草稿" />
+            <button type="button" class="btn-mini" id="btn-draft-new">+ 新建草稿</button>
+            <button type="button" class="btn-mini-primary" id="btn-drafts-pull-inbox" title="从 Google 表格中转收件箱拉取新稿到草稿库">
+              <span id="drafts-pull-label">拉取新稿</span>
+            </button>
+          </div>
+        </div>
+        <div class="drafts-filter-row" id="drafts-color-filters" role="group" aria-label="按 4 色标签筛选草稿"></div>
+      </div>
+      <div class="drafts-grid" id="drafts-list"></div>
+    </main>
+
     <!-- VIEW 3: AI REPLY ASSISTANT (回帖助手) -->
     <main class="workspace-grid hidden" id="view-replies">
       <div class="pane-scroll composer-pane">
@@ -11568,6 +12176,7 @@ https://x.com/yyy/status/..."></textarea>
 
       const STORAGE_KEY = 'x_scheduler_posts_v1';
       const TOPICS_KEY = 'x_scheduler_topics_v1';
+      const DRAFTS_KEY = 'x_scheduler_drafts_v1';
       const CUSTOM_TIMES_KEY = 'x_scheduler_custom_times_v1';
       const DAILY_TIMES_KEY = 'x_scheduler_daily_times_v1';
       const PREFS_KEY = 'x_scheduler_prefs_v1';
@@ -11603,6 +12212,7 @@ https://x.com/yyy/status/..."></textarea>
         view: 'queue', // 'queue' | 'topics'
         posts: [],
         topics: [],
+        drafts: [],
         customTimes: [], // [{ id, time: 'HH:mm', label: '' }]
         dailyTimes: [], // [{ id, time: 'HH:mm', label: '' }] 每日发帖时间建议（可双击修改）
         trash: [], // 最近删除：[{ id, kind: 'post' | 'topic', item, deletedAt }]，保留 7 天
@@ -11639,6 +12249,11 @@ https://x.com/yyy/status/..."></textarea>
           tag: 'ALL',
           q: ''
         },
+        draftFilters: {
+          color: 'ALL',
+          q: ''
+        },
+        draftEditingId: null,
         notifiedIds: new Set(),
         dueCopied: new Set(),
         expandedPostParts: new Set(),
@@ -12623,6 +13238,20 @@ https://x.com/yyy/status/..."></textarea>
         } catch (e) {}
 
         try {
+          const rawDrafts = localStorage.getItem(DRAFTS_KEY);
+          if (rawDrafts !== null) {
+            hasLocal = true;
+            const parsed = JSON.parse(rawDrafts);
+            if (Array.isArray(parsed)) {
+              state.drafts = parsed
+                .filter((d) => d && typeof d === 'object' && d.id)
+                .map((d) => (typeof v25NormalizeDraft === 'function' ? v25NormalizeDraft(d) : d))
+                .filter(Boolean);
+            }
+          }
+        } catch (e) {}
+
+        try {
           const rawTrash = localStorage.getItem(TRASH_KEY);
           if (rawTrash !== null) {
             const parsed = JSON.parse(rawTrash);
@@ -12639,6 +13268,7 @@ https://x.com/yyy/status/..."></textarea>
       function writeLocalCache() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.posts)); } catch (e) {}
         try { localStorage.setItem(TOPICS_KEY, JSON.stringify(state.topics)); } catch (e) {}
+        try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(state.drafts || [])); } catch (e) {}
         try { localStorage.setItem(CUSTOM_TIMES_KEY, JSON.stringify(state.customTimes)); } catch (e) {}
         try { localStorage.setItem(DAILY_TIMES_KEY, JSON.stringify(normalizeDailyTimes(state.dailyTimes))); } catch (e) {}
         try { localStorage.setItem(TRASH_KEY, JSON.stringify(state.trash)); } catch (e) {}
@@ -12654,6 +13284,7 @@ https://x.com/yyy/status/..."></textarea>
         renderDailyTimeSuggestions();
         renderQueue();
         renderTopics();
+        if (typeof renderDrafts === 'function') renderDrafts();
         if (typeof syncAutoFetchUI === 'function') syncAutoFetchUI();
         if (state.view === 'analytics' && typeof renderAnalytics === 'function') renderAnalytics();
         renderCalendar();
@@ -12720,6 +13351,12 @@ https://x.com/yyy/status/..."></textarea>
       function saveTopics() {
         if (typeof v19SyncOnSaveTopics === 'function') v19SyncOnSaveTopics();
         try { localStorage.setItem(TOPICS_KEY, JSON.stringify(state.topics)); } catch (e) {}
+        scheduleSync();
+      }
+
+      function saveDrafts() {
+        if (typeof v19SyncOnSaveDrafts === 'function') v19SyncOnSaveDrafts();
+        try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(state.drafts || [])); } catch (e) {}
         scheduleSync();
       }
 
@@ -13254,13 +13891,18 @@ https://x.com/yyy/status/..."></textarea>
         $('tab-view-queue').classList.toggle('active', view === 'queue');
         $('tab-view-calendar').classList.toggle('active', view === 'calendar');
         $('tab-view-topics').classList.toggle('active', view === 'topics');
+        $('tab-view-drafts')?.classList.toggle('active', view === 'drafts');
         $('tab-view-replies').classList.toggle('active', view === 'replies');
         $('tab-view-analytics')?.classList.toggle('active', view === 'analytics');
         $('view-queue').classList.toggle('hidden', view !== 'queue');
         $('view-calendar').classList.toggle('hidden', view !== 'calendar');
         $('view-topics').classList.toggle('hidden', view !== 'topics');
+        $('view-drafts')?.classList.toggle('hidden', view !== 'drafts');
         $('view-replies').classList.toggle('hidden', view !== 'replies');
         $('view-analytics')?.classList.toggle('hidden', view !== 'analytics');
+        if (window.innerWidth <= 640) {
+          $('tab-view-' + view)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
         updateModuleNavIndicator(!!(opts && opts.silent));
         if (changed && !(opts && opts.silent)) {
           const activeMain = $('view-' + view);
@@ -13270,6 +13912,9 @@ https://x.com/yyy/status/..."></textarea>
         if (view === 'topics') {
           initTopicContentExpand();
           if (changed) pulseListEntrance($('topics-list'));
+        } else if (view === 'drafts') {
+          if (typeof renderDrafts === 'function') renderDrafts();
+          if (changed) pulseListEntrance($('drafts-list'));
         } else if (view === 'queue') {
           initPostContentExpand();
           if (changed) pulseListEntrance($('queue-list'));
@@ -14483,6 +15128,7 @@ https://x.com/yyy/status/..."></textarea>
                   <span>${expanded ? '收起' : '展开全文'}</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
+                ${typeof v25RenderTransBoxHtml === 'function' ? v25RenderTransBoxHtml('post', p, idx) : ''}
               </div>
             `;
           };
@@ -14594,6 +15240,7 @@ https://x.com/yyy/status/..."></textarea>
                 <div class="meta-group">
                   ${isPub ? `<button type="button" class="btn-card" data-action="stats" data-id="${escapeHtml(p.id)}">${p.stats && p.stats.url ? '推文/效果' : (hasPostStats(p.stats) ? '绑定/改效果' : '绑定推文')}</button>` : ''}
                   <button type="button" class="btn-card publish${nextTarget === 'publish' ? ' is-next' : ''}" data-action="toggle-status" data-id="${escapeHtml(p.id)}">${isPub ? '撤回待发' : '标记已发'}</button>
+                  <button type="button" class="btn-card v25-trans-btn${typeof v25TransOpen !== 'undefined' && v25TransOpen.has('post:' + p.id) ? ' is-active' : ''}${typeof v25TransLoading !== 'undefined' && v25TransLoading.has('post:' + p.id) ? ' is-loading' : ''}" data-action="translate" data-id="${escapeHtml(p.id)}">${typeof v25TransLoading !== 'undefined' && v25TransLoading.has('post:' + p.id) ? '翻译中…' : (typeof v25TransOpen !== 'undefined' && v25TransOpen.has('post:' + p.id) ? '收起译文' : '翻译')}</button>
                   <button type="button" class="btn-card" data-action="edit" data-id="${escapeHtml(p.id)}">编辑</button>
                   <button type="button" class="btn-card danger" data-action="delete" data-id="${escapeHtml(p.id)}">删除</button>
                 </div>
@@ -14816,6 +15463,10 @@ https://x.com/yyy/status/..."></textarea>
           } else {
             showToast('已撤回至待发队列');
           }
+        } else if (action === 'translate') {
+          if (typeof v25ToggleItemTranslation === 'function') v25ToggleItemTranslation('post', post, false);
+        } else if (action === 'translate-retry') {
+          if (typeof v25ToggleItemTranslation === 'function') v25ToggleItemTranslation('post', post, true);
         } else if (action === 'edit') {
           startEditPost(post);
         } else if (action === 'delete') {
@@ -16409,6 +17060,7 @@ send();
         if (!data || typeof data !== 'object') return false;
         const incomingPosts = Array.isArray(data.posts) ? data.posts : [];
         const incomingTopics = Array.isArray(data.topics) ? data.topics : [];
+        const incomingDrafts = Array.isArray(data.drafts) ? data.drafts : null;
         const incomingCustomTimes = Array.isArray(data.customTimes) ? data.customTimes : null;
         const incomingDailyTimes = Array.isArray(data.dailyTimes) ? data.dailyTimes : null;
         const incomingTrash = Array.isArray(data.trash) ? data.trash : [];
@@ -16430,12 +17082,30 @@ send();
             incomingCustomTimes.forEach((c) => { if (c && c.time) ctMap.set(c.id || c.time, c); });
             state.customTimes = Array.from(ctMap.values());
           }
+          if (incomingDrafts) {
+            const tbDrafts = (data.deletedIds && data.deletedIds.drafts) || {};
+            const curTbDrafts = (typeof v19State !== 'undefined' && v19State.tombstones && v19State.tombstones.drafts) || {};
+            const dMap = new Map((state.drafts || []).filter((d) => d && d.id).map((d) => [d.id, d]));
+            incomingDrafts.forEach((rawD) => {
+              const d = typeof v25NormalizeDraft === 'function' ? v25NormalizeDraft(rawD) : rawD;
+              if (!d || !d.id) return;
+              const delTs = Math.max(Number(tbDrafts[d.id]) || 0, Number(curTbDrafts[d.id]) || 0, Number(d.externalId && tbDrafts[d.externalId]) || 0, Number(d.externalId && curTbDrafts[d.externalId]) || 0);
+              const dTs = Number(d.updatedAt) || Number(d.createdAt) || 0;
+              if (delTs && delTs > dTs) return;
+              const prev = dMap.get(d.id);
+              if (!prev || dTs >= (Number(prev.updatedAt) || Number(prev.createdAt) || 0)) dMap.set(d.id, d);
+            });
+            state.drafts = Array.from(dMap.values());
+          }
           if (incomingDailyTimes && incomingDailyTimes.length) {
             state.dailyTimes = normalizeDailyTimes(incomingDailyTimes);
           }
         } else {
           state.posts = clone(incomingPosts);
           state.topics = clone(incomingTopics);
+          if (incomingDrafts) {
+            state.drafts = incomingDrafts.map((d) => (typeof v25NormalizeDraft === 'function' ? v25NormalizeDraft(clone(d)) : clone(d))).filter(Boolean);
+          }
           if (incomingCustomTimes) state.customTimes = clone(incomingCustomTimes);
           if (incomingDailyTimes && incomingDailyTimes.length) {
             state.dailyTimes = normalizeDailyTimes(clone(incomingDailyTimes));
@@ -16452,6 +17122,20 @@ send();
         }
         if (typeof data.inboxUrl === 'string' && (mode === 'replace' || data.inboxUrl.trim()) && typeof v24SetInboxUrl === 'function') {
           v24SetInboxUrl(data.inboxUrl, false);
+        }
+        if (data.deletedIds && typeof data.deletedIds === 'object' && typeof v19State !== 'undefined' && v19State.tombstones) {
+          ['posts', 'topics', 'drafts', 'creators'].forEach((bucket) => {
+            const incomingBag = data.deletedIds[bucket] && typeof data.deletedIds[bucket] === 'object' ? data.deletedIds[bucket] : {};
+            if (mode === 'replace') {
+              v19State.tombstones[bucket] = clone(incomingBag);
+            } else {
+              if (!v19State.tombstones[bucket]) v19State.tombstones[bucket] = {};
+              Object.keys(incomingBag).forEach((k) => {
+                v19State.tombstones[bucket][k] = Math.max(Number(v19State.tombstones[bucket][k]) || 0, Number(incomingBag[k]) || 0);
+              });
+            }
+          });
+          if (typeof v19SaveTombstones === 'function') v19SaveTombstones();
         }
         writeLocalCache();
         if (typeof v19ReindexItemHashes === 'function') v19ReindexItemHashes();
@@ -16492,15 +17176,16 @@ send();
         try {
           const text = await file.text();
           const data = JSON.parse(text);
-          if (!data || (!Array.isArray(data.posts) && !Array.isArray(data.topics))) {
-            showToast('备份文件格式不正确，未找到排期或选题数据', 'warn', 3200);
+          if (!data || (!Array.isArray(data.posts) && !Array.isArray(data.topics) && !Array.isArray(data.drafts))) {
+            showToast('备份文件格式不正确，未找到排期、选题或草稿数据', 'warn', 3200);
             return;
           }
           const pCount = Array.isArray(data.posts) ? data.posts.length : 0;
           const tCount = Array.isArray(data.topics) ? data.topics.length : 0;
+          const dCount = Array.isArray(data.drafts) ? data.drafts.length : 0;
           openModal({
             title: '导入 JSON 备份',
-            desc: `检测到 ${pCount} 条排期、${tCount} 条选题。请选择导入方式：`,
+            desc: `检测到 ${pCount} 条排期、${tCount} 条选题、${dCount} 条草稿。请选择导入方式：`,
             actions: [
               { label: '取消', className: 'btn-secondary' },
               {
@@ -16509,7 +17194,7 @@ send();
                 onClick: () => {
                   saveImportRollback();
                   applyBackupData(data, 'merge');
-                  showToast(`已合并导入（当前共 ${state.posts.length} 条排期 · ${state.topics.length} 条选题）`, 'success', 3000);
+                  showToast(`已合并导入（当前共 ${state.posts.length} 条排期 · ${state.topics.length} 条选题 · ${(state.drafts || []).length} 条草稿）`, 'success', 3000);
                 }
               },
               {
@@ -16518,7 +17203,7 @@ send();
                 onClick: () => {
                   saveImportRollback();
                   applyBackupData(data, 'replace');
-                  showToast(`已覆盖导入 ${pCount} 条排期 · ${tCount} 条选题`, 'success', 3000);
+                  showToast(`已覆盖导入 ${pCount} 条排期 · ${tCount} 条选题 · ${dCount} 条草稿`, 'success', 3000);
                 }
               }
             ]
@@ -16532,12 +17217,14 @@ send();
       $('btn-export-json').addEventListener('click', () => {
         const data = {
           exportedAt: new Date().toISOString(),
-          version: 3,
+          version: 4,
           posts: state.posts,
           topics: state.topics,
+          drafts: state.drafts || [],
           customTimes: state.customTimes,
           dailyTimes: normalizeDailyTimes(state.dailyTimes),
-          trash: state.trash
+          trash: state.trash,
+          deletedIds: typeof v19State !== 'undefined' ? v19State.tombstones : undefined
         };
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -16548,7 +17235,7 @@ send();
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`已导出 ${state.posts.length} 条排期 + ${state.topics.length} 条选题`, 'success');
+        showToast(`已导出 ${state.posts.length} 条排期 + ${state.topics.length} 条选题 + ${(state.drafts || []).length} 条草稿`, 'success');
       });
 
       // ---- Import rollback snapshot (导入前快照，一键回滚) ----
@@ -16566,10 +17253,12 @@ send();
             state: {
               posts: state.posts,
               topics: state.topics,
+              drafts: state.drafts || [],
               customTimes: state.customTimes,
               dailyTimes: normalizeDailyTimes(state.dailyTimes),
               trash: state.trash,
-              prefs: state.prefs
+              prefs: state.prefs,
+              tombstones: typeof v19State !== 'undefined' ? v19State.tombstones : undefined
             }
           }));
         } catch (e) {}
@@ -16602,15 +17291,20 @@ send();
                 const s = r.state || {};
                 state.posts = Array.isArray(s.posts) ? s.posts : [];
                 state.topics = Array.isArray(s.topics) ? s.topics : [];
+                state.drafts = Array.isArray(s.drafts) ? s.drafts : [];
                 state.customTimes = Array.isArray(s.customTimes) ? s.customTimes : [];
                 state.dailyTimes = normalizeDailyTimes(s.dailyTimes);
                 state.trash = Array.isArray(s.trash) ? s.trash : [];
+                if (s.tombstones && typeof s.tombstones === 'object' && typeof v19State !== 'undefined') {
+                  v19State.tombstones = clone(s.tombstones);
+                  if (typeof v19SaveTombstones === 'function') v19SaveTombstones();
+                }
                 if (s.prefs && typeof s.prefs === 'object') {
                   state.prefs = { ...state.prefs, ...s.prefs };
                   normalizeThemePrefs();
                 }
                 try { localStorage.removeItem(IMPORT_ROLLBACK_KEY); } catch (e) {}
-                savePosts(); saveTopics(); saveCustomTimes(); saveDailyTimes(); savePrefs(); saveTrash();
+                savePosts(); saveTopics(); saveDrafts(); saveCustomTimes(); saveDailyTimes(); savePrefs(); saveTrash();
                 updateImportRollbackUI();
                 renderAll();
                 showToast('已撤销上次导入，恢复到导入前的数据', 'success', 3000);
@@ -18265,6 +18959,7 @@ send();
           exportedAt: new Date(updatedAt).toISOString(),
           posts: state.posts,
           topics: state.topics,
+          drafts: state.drafts || [],
           customTimes: state.customTimes,
           dailyTimes: normalizeDailyTimes(state.dailyTimes),
           trash: state.trash,
@@ -18935,6 +19630,7 @@ send();
         if (calLegend) {
           calLegend.innerHTML = POST_COLORS.map((c) => `<span><i style="background:${c.hex}"></i>${escapeHtml(c.label)}</span>`).join('');
         }
+        if (typeof renderDrafts === 'function') renderDrafts();
       }
 
       function renderTopicQuickTags() {
@@ -19499,7 +20195,7 @@ send();
 
       // ---- Persist Active View & Sub-Filters Across Page Refresh ----
       const NAV_STATE_KEY = 'x_scheduler_nav_state_v1';
-      const VALID_VIEWS = ['queue', 'calendar', 'topics', 'replies', 'analytics'];
+      const VALID_VIEWS = ['queue', 'calendar', 'topics', 'drafts', 'replies', 'analytics'];
       const VALID_Q_STATUS = ['all', 'today', 'today-published', 'due', 'pending', 'published'];
       const VALID_T_STATUS = ['all', 'todo', 'drafted', 'discarded'];
 
@@ -21618,6 +22314,13 @@ ${topic.snippet}` : ''
       var V19_PROXY_KEY = 'x_scheduler_proxy_cfg_v1';
       var V19_WEBHOOK_KEY = 'x_scheduler_webhook_cfg_v1';
       var V24_INBOX_URL_KEY = 'x_scheduler_inbox_url_v1';
+      var V25_TRANS_CACHE_KEY = 'x_scheduler_trans_cache_v1';
+      var V25_TRANS_CFG_KEY = 'x_scheduler_trans_cfg_v1';
+      var v25TransCfg = { enabled: false, mode: 'auto', url: '', apiKey: '', model: '' };
+      var v25TransCache = {};
+      var v25TransOpen = new Set();
+      var v25TransLoading = new Set();
+      var v25TransErrors = new Map();
       var v24InboxPulling = false;
       var V24_APPS_SCRIPT_TEMPLATE = "/**\n * X 发帖排期工作台 · Google 表格中转收件箱（只读 Web App）\n *\n * 部署步骤（5 步即可完成）：\n * 1. 打开存放新稿的 Google 表格（默认读取名为 Inbox 或 Posts 的工作表，不存在则读取第 1 个工作表）。\n *    第 1 行为表头，推荐列名：\n *    id | title | tag | format | part1 | part2 | note | scheduledAt | createdAt\n *    （也兼容 memo 作为 note 别名，不区分大小写；可按需省略可选列。）\n * 2. 点击顶部菜单：扩展程序 → Apps Script，清空默认代码并粘贴本文件全部内容，保存。\n * 3. 点击右上角：部署 → 新建部署 → 类型选择「Web 应用」。\n * 4. 「执行身份」选「我」，「谁可以访问」选「所有人」，点击「部署」并完成授权。\n * 5. 复制生成的 Web App URL（以 /exec 结尾），粘贴到工作台：\n *    「设置 → 云同步 & 快照 → 中转收件箱 JSON 地址」，保存后点击顶部「拉取新稿」即可。\n *\n * 可选参数：在 URL 后追加 ?sheet=工作表名 可指定读取的工作表。\n */\n\nfunction doGet(e) {\n  try {\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var reqSheet = e && e.parameter && e.parameter.sheet ? String(e.parameter.sheet).trim() : '';\n    var sheet = null;\n    if (reqSheet) {\n      sheet = ss.getSheetByName(reqSheet);\n    } else {\n      sheet = ss.getSheetByName('Inbox') || ss.getSheetByName('Posts') || ss.getSheets()[0];\n    }\n\n    if (!sheet || sheet.getLastRow() < 2) {\n      return jsonOutput_({ posts: [] });\n    }\n\n    var values = sheet.getDataRange().getValues();\n    var headers = values[0].map(function (h) {\n      return String(h == null ? '' : h).trim().toLowerCase();\n    });\n\n    function colIndex_(names) {\n      for (var i = 0; i < names.length; i++) {\n        var idx = headers.indexOf(names[i].toLowerCase());\n        if (idx !== -1) return idx;\n      }\n      return -1;\n    }\n\n    function cellStr_(row, idx) {\n      if (idx === -1 || idx >= row.length) return '';\n      var val = row[idx];\n      if (val === null || val === undefined) return '';\n      if (Object.prototype.toString.call(val) === '[object Date]') {\n        return isNaN(val.getTime()) ? '' : val.toISOString();\n      }\n      return String(val);\n    }\n\n    var idxId = colIndex_(['id']);\n    var idxTitle = colIndex_(['title']);\n    var idxTag = colIndex_(['tag']);\n    var idxFormat = colIndex_(['format']);\n    var idxPart1 = colIndex_(['part1']);\n    var idxPart2 = colIndex_(['part2']);\n    var idxNote = colIndex_(['note', 'memo']);\n    var idxScheduledAt = colIndex_(['scheduledAt', 'scheduled_at']);\n    var idxCreatedAt = colIndex_(['createdAt', 'created_at']);\n\n    var posts = [];\n    for (var r = 1; r < values.length; r++) {\n      var row = values[r];\n      var part1 = cellStr_(row, idxPart1);\n      var part2 = cellStr_(row, idxPart2);\n      var title = cellStr_(row, idxTitle).trim();\n      if (!part1.trim() && !part2.trim() && !title) {\n        continue;\n      }\n      var formatRaw = cellStr_(row, idxFormat).trim();\n      posts.push({\n        id: cellStr_(row, idxId).trim(),\n        title: title,\n        tag: cellStr_(row, idxTag).trim(),\n        format: formatRaw || 'thread',\n        part1: part1,\n        part2: part2,\n        note: cellStr_(row, idxNote).trim(),\n        scheduledAt: cellStr_(row, idxScheduledAt).trim(),\n        createdAt: cellStr_(row, idxCreatedAt).trim()\n      });\n    }\n\n    return jsonOutput_({ posts: posts });\n  } catch (err) {\n    return jsonOutput_({ error: String(err), posts: [] });\n  }\n}\n\nfunction jsonOutput_(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}";
       var V19_TOMBSTONE_TTL_MS = 30 * 24 * 3600 * 1000;
@@ -21626,9 +22329,10 @@ ${topic.snippet}` : ''
       var V19_MAX_UNDO = 20;
 
       var v19State = {
-        tombstones: { posts: {}, topics: {}, creators: {} },
+        tombstones: { posts: {}, topics: {}, drafts: {}, creators: {} },
         postHashes: new Map(),
         topicHashes: new Map(),
+        draftHashes: new Map(),
         undoStack: [],
         webhookNotifiedIds: new Set(),
         lastAutoSnapAt: 0,
@@ -21692,6 +22396,7 @@ function withCors(res) {
             v19State.tombstones = {
               posts: tb.posts && typeof tb.posts === 'object' ? tb.posts : {},
               topics: tb.topics && typeof tb.topics === 'object' ? tb.topics : {},
+              drafts: tb.drafts && typeof tb.drafts === 'object' ? tb.drafts : {},
               creators: tb.creators && typeof tb.creators === 'object' ? tb.creators : {}
             };
           }
@@ -21723,6 +22428,8 @@ function withCors(res) {
             v19State.inboxUrl = state.prefs.inboxUrl.trim();
           }
         } catch (e) {}
+        if (typeof v25LoadTransCfg === 'function') v25LoadTransCfg();
+        if (typeof v25LoadTransCache === 'function') v25LoadTransCache();
       }
 
       function v19SaveTombstones() {
@@ -21731,7 +22438,7 @@ function withCors(res) {
 
       function v19PruneTombstones() {
         const cutoff = Date.now() - V19_TOMBSTONE_TTL_MS;
-        ['posts', 'topics', 'creators'].forEach((k) => {
+        ['posts', 'topics', 'drafts', 'creators'].forEach((k) => {
           const bag = v19State.tombstones[k] || {};
           Object.keys(bag).forEach((id) => {
             if ((Number(bag[id]) || 0) < cutoff) delete bag[id];
@@ -21742,7 +22449,7 @@ function withCors(res) {
       function v19RecordDeleteTombstone(kind, id) {
         if (!id || !v19State) return;
         if (!id) return;
-        const bucket = kind === 'post' ? 'posts' : (kind === 'topic' ? 'topics' : (kind === 'creator' ? 'creators' : ''));
+        const bucket = kind === 'post' ? 'posts' : (kind === 'topic' ? 'topics' : (kind === 'draft' ? 'drafts' : (kind === 'creator' ? 'creators' : '')));
         if (!bucket) return;
         const key = bucket === 'creators' ? String(id).replace(/^@/, '').trim().toLowerCase() : String(id);
         v19State.tombstones[bucket][key] = Date.now();
@@ -21751,7 +22458,7 @@ function withCors(res) {
 
       function v19ClearDeleteTombstone(kind, id) {
         if (!id) return;
-        const bucket = kind === 'post' ? 'posts' : (kind === 'topic' ? 'topics' : (kind === 'creator' ? 'creators' : ''));
+        const bucket = kind === 'post' ? 'posts' : (kind === 'topic' ? 'topics' : (kind === 'draft' ? 'drafts' : (kind === 'creator' ? 'creators' : '')));
         if (!bucket) return;
         const key = bucket === 'creators' ? String(id).replace(/^@/, '').trim().toLowerCase() : String(id);
         if (v19State.tombstones[bucket][key]) {
@@ -21779,6 +22486,10 @@ function withCors(res) {
         v19State.topicHashes = new Map();
         (state.topics || []).forEach((t) => {
           if (t && t.id) v19State.topicHashes.set(t.id, v19StableHash(t));
+        });
+        v19State.draftHashes = new Map();
+        (state.drafts || []).forEach((d) => {
+          if (d && d.id) v19State.draftHashes.set(d.id, v19StableHash(d));
         });
       }
 
@@ -21843,6 +22554,37 @@ function withCors(res) {
         v19SaveAutoSnapshot('自动定时快照', false);
       }
 
+      function v19SyncOnSaveDrafts() {
+        if (!v19State || v19State.suppressHashTrack || !v19State.draftHashes) return;
+        const now = Date.now();
+        const curIds = new Set();
+        if (!v19State.tombstones.drafts) v19State.tombstones.drafts = {};
+        (state.drafts || []).forEach((d) => {
+          if (!d || !d.id) return;
+          curIds.add(d.id);
+          const h = v19StableHash(d);
+          const prevH = v19State.draftHashes.get(d.id);
+          if (prevH === undefined) {
+            if (!d.updatedAt) d.updatedAt = d.createdAt || now;
+            delete v19State.tombstones.drafts[d.id];
+            v19State.draftHashes.set(d.id, h);
+          } else if (prevH !== h) {
+            d.updatedAt = now;
+            v19State.draftHashes.set(d.id, h);
+          }
+        });
+        let tbChanged = false;
+        v19State.draftHashes.forEach((_, oldId) => {
+          if (!curIds.has(oldId)) {
+            v19State.tombstones.drafts[oldId] = now;
+            v19State.draftHashes.delete(oldId);
+            tbChanged = true;
+          }
+        });
+        if (tbChanged) v19SaveTombstones();
+        v19SaveAutoSnapshot('自动定时快照', false);
+      }
+
       function v19ApplyPerfLite() {
         if (!state || !state.prefs) return;
         if (state.prefs.perfLite === undefined) {
@@ -21877,6 +22619,8 @@ function withCors(res) {
             exportedAt: new Date(now).toISOString(),
             posts: clone(state.posts || []),
             topics: clone(state.topics || []),
+            drafts: clone(state.drafts || []),
+            deletedIds: clone(v19State.tombstones),
             customTimes: clone(state.customTimes || []),
             dailyTimes: normalizeDailyTimes(state.dailyTimes || []),
             trash: clone(state.trash || []),
@@ -21893,6 +22637,7 @@ function withCors(res) {
             createdAt: now,
             postCount: payload.posts.length,
             topicCount: payload.topics.length,
+            draftCount: payload.drafts.length,
             payload
           });
           localStorage.setItem(V19_SNAPSHOTS_KEY, JSON.stringify(list.slice(0, V19_MAX_SNAPSHOTS)));
@@ -21939,6 +22684,7 @@ function withCors(res) {
             ts: Date.now(),
             posts: clone(state.posts || []),
             topics: clone(state.topics || []),
+            drafts: clone(state.drafts || []),
             customTimes: clone(state.customTimes || []),
             dailyTimes: clone(state.dailyTimes || []),
             tombstones: clone(v19State.tombstones),
@@ -21963,9 +22709,11 @@ function withCors(res) {
         try {
           state.posts = entry.posts;
           state.topics = entry.topics;
+          if (Array.isArray(entry.drafts)) state.drafts = entry.drafts;
           state.customTimes = entry.customTimes;
           state.dailyTimes = entry.dailyTimes;
-          v19State.tombstones = entry.tombstones || { posts: {}, topics: {}, creators: {} };
+          v19State.tombstones = entry.tombstones || { posts: {}, topics: {}, drafts: {}, creators: {} };
+          if (!v19State.tombstones.drafts) v19State.tombstones.drafts = {};
           v19SaveTombstones();
           if (entry.label === '替换开头钩子' || entry.label === '应用 AI 润色') {
             if ($('input-part1')) { $('input-part1').value = entry.formPart1; $('input-part1').dispatchEvent(new Event('input', { bubbles: true })); }
@@ -22064,8 +22812,8 @@ function withCors(res) {
 
         // Merge tombstones
         const rTb = (remote.deletedIds && typeof remote.deletedIds === 'object') ? remote.deletedIds : {};
-        const mergedTb = { posts: {}, topics: {}, creators: {} };
-        ['posts', 'topics', 'creators'].forEach((bucket) => {
+        const mergedTb = { posts: {}, topics: {}, drafts: {}, creators: {} };
+        ['posts', 'topics', 'drafts', 'creators'].forEach((bucket) => {
           const lb = v19State.tombstones[bucket] || {};
           const rb = rTb[bucket] && typeof rTb[bucket] === 'object' ? rTb[bucket] : {};
           const keys = new Set([...Object.keys(lb), ...Object.keys(rb)]);
@@ -22076,6 +22824,7 @@ function withCors(res) {
 
         const mergedPosts = v19MergeById(state.posts, Array.isArray(remote.posts) ? remote.posts : [], mergedTb.posts, true);
         const mergedTopics = v19MergeById(state.topics, Array.isArray(remote.topics) ? remote.topics : [], mergedTb.topics, false);
+        const mergedDrafts = v19MergeById(state.drafts || [], Array.isArray(remote.drafts) ? remote.drafts : [], mergedTb.drafts, false);
 
         // Merge trackedCreators by lowercase handle
         const localCreators = typeof radarState !== 'undefined' ? (radarState.creators || []) : [];
@@ -22134,6 +22883,7 @@ function withCors(res) {
         const changedLocal =
           normArr(mergedPosts) !== normArr(state.posts) ||
           normArr(mergedTopics) !== normArr(state.topics) ||
+          normArr(mergedDrafts) !== normArr(state.drafts || []) ||
           normArr(mergedCreators) !== normArr(localCreators) ||
           normArr(mergedCustomTimes) !== normArr(state.customTimes) ||
           (remoteTs > localTs && Array.isArray(remote.dailyTimes) && remote.dailyTimes.length > 0 &&
@@ -22148,6 +22898,7 @@ function withCors(res) {
         const needsPushBack =
           normArr(mergedPosts) !== normArr(Array.isArray(remote.posts) ? remote.posts : []) ||
           normArr(mergedTopics) !== normArr(Array.isArray(remote.topics) ? remote.topics : []) ||
+          normArr(mergedDrafts) !== normArr(Array.isArray(remote.drafts) ? remote.drafts : []) ||
           normArr(mergedCreators) !== normArr(remoteCreators) ||
           (localTs > remoteTs);
 
@@ -22161,6 +22912,7 @@ function withCors(res) {
           try {
             state.posts = mergedPosts;
             state.topics = mergedTopics;
+            state.drafts = mergedDrafts;
             state.customTimes = mergedCustomTimes;
             if (remoteTs > localTs && Array.isArray(remote.dailyTimes) && remote.dailyTimes.length) {
               state.dailyTimes = normalizeDailyTimes(clone(remote.dailyTimes));
@@ -22535,12 +23287,14 @@ function withCors(res) {
         v24InboxPulling = true;
         const btn = $('btn-pull-inbox');
         const lbl = $('pull-inbox-label');
+        const btn2 = $('btn-drafts-pull-inbox');
+        const lbl2 = $('drafts-pull-label');
         const origText = lbl ? lbl.textContent : '拉取新稿';
-        if (btn) {
-          btn.classList.add('is-loading');
-          btn.disabled = true;
-        }
+        const origText2 = lbl2 ? lbl2.textContent : '拉取新稿';
+        if (btn) { btn.classList.add('is-loading'); btn.disabled = true; }
         if (lbl) lbl.textContent = '拉取中…';
+        if (btn2) { btn2.classList.add('is-loading'); btn2.disabled = true; }
+        if (lbl2) lbl2.textContent = '拉取中…';
 
         try {
           const ctrl = new AbortController();
@@ -22590,21 +23344,25 @@ function withCors(res) {
           }
 
           const existingIds = new Set();
-          const pendingMsList = [];
-          const occupiedMsList = [];
+          (state.drafts || []).forEach((d) => {
+            if (!d) return;
+            if (d.id) existingIds.add(String(d.id));
+            if (d.externalId) existingIds.add(String(d.externalId));
+          });
           (state.posts || []).forEach((p) => {
             if (!p) return;
             if (p.id) existingIds.add(String(p.id));
             if (p.externalId) existingIds.add(String(p.externalId));
-            const ms = Number(p.scheduledAt);
-            if (Number.isFinite(ms)) {
-              occupiedMsList.push(ms);
-              if (p.status !== 'published') pendingMsList.push(ms);
-            }
+          });
+          const tb = (v19State && v19State.tombstones) || {};
+          [tb.drafts || {}, tb.posts || {}].forEach((bag) => {
+            Object.keys(bag).forEach((k) => {
+              if (Number(bag[k]) > 0) existingIds.add(String(k));
+            });
           });
 
           const seenBatch = new Set();
-          const addedPosts = [];
+          const addedDrafts = [];
           let skippedCount = 0;
           const now = Date.now();
 
@@ -22630,55 +23388,795 @@ function withCors(res) {
             existingIds.add(internalId);
 
             const color = v24MatchMoodColor(raw.tag);
-            let schedMs = v24ParseTimestamp(raw.scheduledAt);
-            if (!Number.isFinite(schedMs)) {
-              schedMs = v24PickNextFreeSlot(pendingMsList, occupiedMsList, now);
-            }
-            pendingMsList.push(schedMs);
-            occupiedMsList.push(schedMs);
-
+            const parsedSched = v24ParseTimestamp(raw.scheduledAt);
             const createdMs = v24ParseTimestamp(raw.createdAt);
-            addedPosts.push({
+            addedDrafts.push({
               id: internalId,
               externalId: extId,
               format,
-              tag: title,
+              title,
               color,
               part1,
               part2: format === 'thread' ? part2 : '',
-              scheduledAt: schedMs,
-              memo: note,
-              status: 'pending',
-              isSample: false,
+              note,
+              scheduledAt: Number.isFinite(parsedSched) ? parsedSched : null,
               createdAt: Number.isFinite(createdMs) ? createdMs : now,
               updatedAt: now
             });
           });
 
-          if (addedPosts.length > 0) {
-            if (typeof v19PushUndo === 'function') v19PushUndo('拉取中转收件箱新稿');
-            addedPosts.forEach((np) => state.posts.push(np));
-            savePosts();
+          if (addedDrafts.length > 0) {
+            if (typeof v19PushUndo === 'function') v19PushUndo('拉取新稿到草稿库');
+            if (!Array.isArray(state.drafts)) state.drafts = [];
+            addedDrafts.forEach((nd) => state.drafts.push(nd));
+            saveDrafts();
             if (sync.standalone && typeof isGistSyncConfigured === 'function' && isGistSyncConfigured() && !gistSync.busy && typeof pushToGist === 'function') {
               if (gistSync.pushTimer) { clearTimeout(gistSync.pushTimer); gistSync.pushTimer = null; }
               pushToGist(true);
             }
-            if (typeof keepSavedPostVisible === 'function') keepSavedPostVisible(addedPosts[0]);
             renderAll();
-            if (state.view === 'analytics' && typeof renderAnalytics === 'function') renderAnalytics();
-            if (typeof v19DecorateQueueCardsForBatch === 'function') v19DecorateQueueCardsForBatch();
           }
 
-          showToast(`新增 ${addedPosts.length} 条新稿，跳过 ${skippedCount} 条已导入`, addedPosts.length > 0 ? 'success' : 'default', 3400);
-          return { ok: true, added: addedPosts.length, skipped: skippedCount };
+          const toastMsg = `新增 ${addedDrafts.length} 条新稿至草稿库，跳过 ${skippedCount} 条已存在/已删除`;
+          const toastAct = (addedDrafts.length > 0 && state.view !== 'drafts')
+            ? { label: '去草稿库', onClick: () => switchView('drafts') }
+            : null;
+          showToast(toastMsg, addedDrafts.length > 0 ? 'success' : 'default', 3800, toastAct);
+          return { ok: true, added: addedDrafts.length, skipped: skippedCount };
         } finally {
           v24InboxPulling = false;
-          if (btn) {
-            btn.classList.remove('is-loading');
-            btn.disabled = false;
-          }
+          if (btn) { btn.classList.remove('is-loading'); btn.disabled = false; }
           if (lbl) lbl.textContent = origText;
+          if (btn2) { btn2.classList.remove('is-loading'); btn2.disabled = false; }
+          if (lbl2) lbl2.textContent = origText2;
         }
+      }
+
+
+      // =====================================================================
+      // V25: Drafts Library (草稿库) & JA->ZH Reference Translation
+      // =====================================================================
+      function v25LoadTransCfg() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(V25_TRANS_CFG_KEY) || 'null');
+          if (saved && typeof saved === 'object') {
+            v25TransCfg = {
+              enabled: !!saved.enabled,
+              mode: ['auto', 'deeplx', 'openai', 'get'].includes(saved.mode) ? saved.mode : 'auto',
+              url: String(saved.url || '').trim(),
+              apiKey: String(saved.apiKey || '').trim(),
+              model: String(saved.model || '').trim()
+            };
+          }
+        } catch (e) {}
+      }
+
+      function v25SaveTransCfg() {
+        try { localStorage.setItem(V25_TRANS_CFG_KEY, JSON.stringify(v25TransCfg)); } catch (e) {}
+      }
+
+      function v25LoadTransCache() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(V25_TRANS_CACHE_KEY) || '{}');
+          if (raw && typeof raw === 'object' && !Array.isArray(raw)) v25TransCache = raw;
+        } catch (e) { v25TransCache = {}; }
+      }
+
+      function v25SaveTransCache() {
+        try {
+          const entries = Object.entries(v25TransCache || {});
+          if (entries.length > 200) {
+            entries.sort((a, b) => (Number(b[1] && b[1].ts) || 0) - (Number(a[1] && a[1].ts) || 0));
+            v25TransCache = Object.fromEntries(entries.slice(0, 200));
+          }
+          localStorage.setItem(V25_TRANS_CACHE_KEY, JSON.stringify(v25TransCache));
+        } catch (e) {}
+      }
+
+      function v25GetTransSig(itemId, part1, part2) {
+        const body = String(part1 || '') + '\u0000' + String(part2 || '');
+        return `${String(itemId || '')}::${v24HashString(body)}`;
+      }
+
+      function v25SplitTextChunks(text, maxLen) {
+        const src = String(text || '');
+        if (src.length <= maxLen) return [src];
+        const lines = src.split('\n');
+        const chunks = [];
+        let buf = '';
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const cand = buf ? (buf + '\n' + line) : line;
+          if (cand.length <= maxLen) {
+            buf = cand;
+          } else {
+            if (buf) { chunks.push(buf); buf = ''; }
+            if (line.length <= maxLen) {
+              buf = line;
+            } else {
+              for (let pos = 0; pos < line.length; pos += maxLen) {
+                chunks.push(line.slice(pos, pos + maxLen));
+              }
+            }
+          }
+        }
+        if (buf) chunks.push(buf);
+        return chunks.length ? chunks : [src];
+      }
+
+      async function v25FetchWithTimeout(url, init, timeoutMs) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs || 12000);
+        try {
+          return await fetch(url, Object.assign({}, init || {}, { signal: ctrl.signal }));
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function v25ExtractTranslatedString(data) {
+        if (typeof data === 'string') return data.trim();
+        if (!data || typeof data !== 'object') return '';
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          return data[0].map((seg) => (Array.isArray(seg) ? String(seg[0] || '') : '')).join('').trim();
+        }
+        if (data.responseData && typeof data.responseData.translatedText === 'string') {
+          return data.responseData.translatedText.trim();
+        }
+        if (typeof data.translatedText === 'string') return data.translatedText.trim();
+        if (typeof data.translation === 'string') return data.translation.trim();
+        if (typeof data.result === 'string') return data.result.trim();
+        if (typeof data.data === 'string') return data.data.trim();
+        if (data.choices && data.choices[0] && data.choices[0].message && typeof data.choices[0].message.content === 'string') {
+          return data.choices[0].message.content.trim();
+        }
+        if (Array.isArray(data.translations) && data.translations[0] && typeof data.translations[0].text === 'string') {
+          return data.translations[0].text.trim();
+        }
+        if (typeof data.text === 'string') return data.text.trim();
+        return '';
+      }
+
+      async function v25CallCustomTranslateApi(text, cfgOverride) {
+        const cfg = cfgOverride || v25TransCfg;
+        const url = String(cfg.url || '').trim();
+        if (!url) throw new Error('自定义翻译接口地址为空');
+        const mode = cfg.mode || 'auto';
+        const headers = { 'Content-Type': 'application/json' };
+        if (cfg.apiKey) headers['Authorization'] = 'Bearer ' + cfg.apiKey;
+
+        let res;
+        if (mode === 'get') {
+          const targetUrl = url.includes('{text}')
+            ? url.replace(/\{text\}/g, encodeURIComponent(text))
+            : `${url}${url.includes('?') ? '&' : '?'}q=${encodeURIComponent(text)}`;
+          res = await v25FetchWithTimeout(targetUrl, { method: 'GET', redirect: 'follow' }, 14000);
+        } else if (mode === 'deeplx') {
+          res = await v25FetchWithTimeout(url, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ text, source_lang: 'JA', target_lang: 'ZH' })
+          }, 14000);
+        } else if (mode === 'openai') {
+          res = await v25FetchWithTimeout(url, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              model: cfg.model || 'gpt-4o-mini',
+              temperature: 0.2,
+              messages: [
+                { role: 'system', content: '你是专业的日语翻译助手。把用户输入翻译成自然流畅的简体中文，严格保留原有换行与序号（如1/2、2/2），只输出译文，不要加任何解释。' },
+                { role: 'user', content: text }
+              ]
+            })
+          }, 18000);
+        } else {
+          res = await v25FetchWithTimeout(url, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ q: text, source: 'ja', target: 'zh-CN', format: 'text' })
+          }, 14000);
+        }
+
+        if (!res.ok) throw new Error(`自定义翻译接口返回 HTTP ${res.status}`);
+        const ct = String(res.headers.get('content-type') || '').toLowerCase();
+        const raw = await res.text();
+        if (ct.includes('json') || raw.trim().startsWith('{') || raw.trim().startsWith('[')) {
+          const json = JSON.parse(raw);
+          const out = v25ExtractTranslatedString(json);
+          if (!out) throw new Error('自定义翻译接口返回格式无法识别');
+          return out;
+        }
+        return raw.trim();
+      }
+
+      async function v25TranslateTextJaToZh(text) {
+        const src = String(text || '');
+        if (!src.trim()) return { text: '', provider: '' };
+
+        if (v25TransCfg && v25TransCfg.enabled && v25TransCfg.url) {
+          const out = await v25CallCustomTranslateApi(src, v25TransCfg);
+          return { text: out, provider: '自定义接口' };
+        }
+
+        // 1. Primary keyless endpoint: Google Translate lightweight gtx
+        try {
+          const chunks = v25SplitTextChunks(src, 1200);
+          const parts = [];
+          for (let i = 0; i < chunks.length; i++) {
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=zh-CN&dt=t&q=${encodeURIComponent(chunks[i])}`;
+            const res = await v25FetchWithTimeout(url, { method: 'GET' }, 12000);
+            if (!res.ok) throw new Error('GTX HTTP ' + res.status);
+            const data = await res.json();
+            const translated = v25ExtractTranslatedString(data);
+            if (!translated && chunks[i].trim()) throw new Error('GTX empty');
+            parts.push(translated);
+          }
+          return { text: parts.join('\n'), provider: 'Google 翻译' };
+        } catch (err1) {
+          // 2. Fallback keyless endpoint: MyMemory
+          try {
+            const chunks = v25SplitTextChunks(src, 450);
+            const parts = [];
+            for (let i = 0; i < chunks.length; i++) {
+              const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunks[i])}&langpair=ja|zh-CN`;
+              const res = await v25FetchWithTimeout(url, { method: 'GET' }, 12000);
+              if (!res.ok) throw new Error('MyMemory HTTP ' + res.status);
+              const data = await res.json();
+              if (data && Number(data.responseStatus) >= 400) throw new Error('MyMemory ' + data.responseStatus);
+              const translated = v25ExtractTranslatedString(data);
+              if (!translated && chunks[i].trim()) throw new Error('MyMemory empty');
+              parts.push(translated);
+            }
+            return { text: parts.join('\n'), provider: 'MyMemory' };
+          } catch (err2) {
+            throw new Error('翻译接口请求失败，请检查网络或稍后重试（也可在设置中配置自定义翻译接口）');
+          }
+        }
+      }
+
+      function v25RenderTransBoxHtml(kind, item, partIdx) {
+        if (!item || !item.id) return '';
+        const domKey = `${kind}:${item.id}`;
+        if (!v25TransOpen.has(domKey)) return '';
+        const retryAttr = kind === 'draft'
+          ? `data-draft-action="translate-retry" data-id="${escapeHtml(item.id)}"`
+          : `data-action="translate-retry" data-id="${escapeHtml(item.id)}"`;
+
+        if (v25TransLoading.has(domKey)) {
+          return `
+            <div class="v25-trans-box">
+              <div class="v25-trans-head"><span>中文参考译文 · 仅辅助阅读</span><span class="v25-trans-src">翻译中…</span></div>
+              <div class="v25-trans-text" style="color:var(--text-muted);">正在翻译此段日文，请稍候…</div>
+            </div>
+          `;
+        }
+        const errMsg = v25TransErrors.get(domKey);
+        if (errMsg) {
+          if (partIdx !== 1) return '';
+          return `
+            <div class="v25-trans-box is-error">
+              <div class="v25-trans-head"><span>翻译失败</span></div>
+              <div class="v25-trans-err-row">
+                <span>${escapeHtml(errMsg)}</span>
+                <button type="button" class="v25-trans-retry" ${retryAttr}>重试</button>
+              </div>
+            </div>
+          `;
+        }
+        const sig = v25GetTransSig(item.id, item.part1, item.format === 'thread' ? item.part2 : '');
+        const cached = v25TransCache[sig];
+        if (!cached) return '';
+        const txt = partIdx === 2 ? cached.p2 : cached.p1;
+        if (!txt) return '';
+        const srcBadge = cached.provider ? escapeHtml(cached.provider) : '译文';
+        return `
+          <div class="v25-trans-box">
+            <div class="v25-trans-head"><span>中文参考译文 · 仅辅助阅读</span><span class="v25-trans-src">${srcBadge}</span></div>
+            <div class="v25-trans-text">${escapeHtml(txt)}</div>
+          </div>
+        `;
+      }
+
+      async function v25ToggleItemTranslation(kind, item, forceRetry) {
+        if (!item || !item.id) return;
+        const domKey = `${kind}:${item.id}`;
+        const p1Src = String(item.part1 || '');
+        const p2Src = item.format === 'thread' ? String(item.part2 || '') : '';
+        const sig = v25GetTransSig(item.id, p1Src, p2Src);
+
+        const refreshView = () => {
+          if (kind === 'draft' && typeof renderDrafts === 'function') renderDrafts();
+          if (kind === 'post' && typeof renderQueue === 'function') renderQueue();
+        };
+
+        if (!forceRetry && v25TransOpen.has(domKey) && !v25TransLoading.has(domKey)) {
+          v25TransOpen.delete(domKey);
+          v25TransErrors.delete(domKey);
+          refreshView();
+          return;
+        }
+        if (!p1Src.trim() && !p2Src.trim()) {
+          showToast('当前条目没有可翻译的日文正文', 'warn', 2000);
+          return;
+        }
+
+        v25TransOpen.add(domKey);
+        v25TransErrors.delete(domKey);
+        if (!forceRetry && v25TransCache[sig]) {
+          refreshView();
+          return;
+        }
+
+        v25TransLoading.add(domKey);
+        refreshView();
+        try {
+          const r1 = p1Src.trim() ? await v25TranslateTextJaToZh(p1Src) : { text: '', provider: '' };
+          const r2 = p2Src.trim() ? await v25TranslateTextJaToZh(p2Src) : { text: '', provider: r1.provider };
+          v25TransCache[sig] = {
+            p1: r1.text,
+            p2: r2.text,
+            provider: r1.provider || r2.provider || '已缓存',
+            ts: Date.now()
+          };
+          v25SaveTransCache();
+        } catch (err) {
+          const msg = (err && err.message) ? err.message : '翻译请求失败，请稍后重试';
+          v25TransErrors.set(domKey, msg);
+          showToast(msg, 'warn', 3600);
+        } finally {
+          v25TransLoading.delete(domKey);
+          refreshView();
+        }
+      }
+
+      function v25SafeLinkify(text) {
+        const escaped = escapeHtml(String(text || ''));
+        return escaped.replace(/(https?:\/\/[^\s<>"'）)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      }
+
+      function v25NormalizeDraft(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const id = String(raw.id || '').trim();
+        if (!id) return null;
+        const fmtRaw = String(raw.format || '').trim().toLowerCase();
+        const format = (fmtRaw === 'single' || fmtRaw === '单帖') ? 'single' : 'thread';
+        const color = POST_COLORS.some((c) => c.key === raw.color) ? raw.color : '';
+        const sched = raw.scheduledAt !== null && raw.scheduledAt !== undefined && raw.scheduledAt !== '' && Number.isFinite(Number(raw.scheduledAt))
+          ? Number(raw.scheduledAt)
+          : null;
+        const now = Date.now();
+        return {
+          id,
+          externalId: String(raw.externalId || '').trim(),
+          format,
+          title: String(raw.title != null ? raw.title : (raw.tag || '')).trim(),
+          color,
+          part1: String(raw.part1 || ''),
+          part2: format === 'thread' ? String(raw.part2 || '') : '',
+          note: String(raw.note != null ? raw.note : (raw.memo || '')).trim(),
+          scheduledAt: sched,
+          createdAt: Number(raw.createdAt) || now,
+          updatedAt: Number(raw.updatedAt) || Number(raw.createdAt) || now
+        };
+      }
+
+      function renderDrafts() {
+        if (typeof syncCustomTagLabels === 'function') syncCustomTagLabels();
+        const drafts = Array.isArray(state.drafts) ? state.drafts : [];
+        const badge = $('nav-drafts-count');
+        if (badge) badge.textContent = String(drafts.length);
+        const summaryEl = $('drafts-summary');
+        const listEl = $('drafts-list');
+        const filterEl = $('drafts-color-filters');
+        if (!listEl || !filterEl) return;
+
+        const counts = { ALL: drafts.length, UNSET: 0 };
+        POST_COLORS.forEach((c) => { counts[c.key] = 0; });
+        drafts.forEach((d) => {
+          if (d && POST_COLORS.some((c) => c.key === d.color)) counts[d.color]++;
+          else counts.UNSET++;
+        });
+
+        const curColor = (state.draftFilters && state.draftFilters.color) || 'ALL';
+        const pills = [{ key: 'ALL', label: '全部', hex: '#2563eb', count: counts.ALL }]
+          .concat(POST_COLORS.map((c) => ({ key: c.key, label: c.label, hex: c.hex, count: counts[c.key] || 0 })));
+        if (counts.UNSET > 0 || curColor === 'UNSET') {
+          pills.push({ key: 'UNSET', label: '未设标签', hex: '#64748b', count: counts.UNSET });
+        }
+        filterEl.innerHTML = pills.map((p) => `
+          <button type="button" class="drafts-color-pill${curColor === p.key ? ' active' : ''}" data-draft-color="${escapeHtml(p.key)}" style="--mood-color:${p.hex}">
+            <i></i><span>${escapeHtml(p.label)}</span><span class="tab-count">${p.count}</span>
+          </button>
+        `).join('');
+
+        const q = String((state.draftFilters && state.draftFilters.q) || '').trim().toLowerCase();
+        const filtered = drafts
+          .filter((d) => {
+            if (!d) return false;
+            const hasColor = POST_COLORS.some((c) => c.key === d.color);
+            if (curColor === 'UNSET' && hasColor) return false;
+            if (curColor !== 'ALL' && curColor !== 'UNSET' && d.color !== curColor) return false;
+            if (q) {
+              const hay = [d.title, d.part1, d.part2, d.note].map((v) => String(v || '').toLowerCase()).join('\n');
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => (Number(b.updatedAt) || Number(b.createdAt) || 0) - (Number(a.updatedAt) || Number(a.createdAt) || 0));
+
+        if (summaryEl) {
+          summaryEl.textContent = filtered.length === drafts.length
+            ? `共 ${drafts.length} 条草稿 · 拉取的新稿先进入这里审核、翻译与编辑`
+            : `筛选显示 ${filtered.length} / ${drafts.length} 条草稿`;
+        }
+
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto;opacity:0.55;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <h3>${drafts.length ? '当前筛选下没有匹配的草稿' : '草稿库还是空的'}</h3>
+              <p>${drafts.length ? '切换上方 4 色标签或清空搜索关键词试试。' : '点击右上角「拉取新稿」从 Google 表格收件箱导入，或点「+ 新建草稿」。'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((d) => {
+          const did = escapeHtml(d.id);
+          const hasMood = POST_COLORS.some((c) => c.key === d.color);
+          const mood = hasMood ? getMoodColor(d.color) : null;
+          const moodHex = hasMood ? mood.hex : '#64748b';
+          const isThread = d.format === 'thread';
+
+          if (state.draftEditingId === d.id) {
+            return `
+              <article class="draft-card is-editing" data-draft-id="${did}" style="--mood-color:${moodHex}">
+                <form class="draft-edit-form" data-draft-edit-form="${did}">
+                  <div class="draft-card-head">
+                    <strong style="font-size:13.5px;color:var(--brand);">编辑草稿</strong>
+                    <div class="seg-control" style="max-width:190px;">
+                      <button type="button" class="seg-btn${isThread ? ' active' : ''}" data-draft-fmt="thread">1/2+2/2</button>
+                      <button type="button" class="seg-btn${!isThread ? ' active' : ''}" data-draft-fmt="single">单帖</button>
+                    </div>
+                  </div>
+                  <input type="hidden" name="format" value="${escapeHtml(d.format)}" />
+                  <input type="hidden" name="color" value="${escapeHtml(d.color || '')}" />
+                  <input type="text" name="title" class="input" maxlength="80" value="${escapeHtml(d.title || '')}" placeholder="草稿标题（可选）" />
+                  <div class="draft-edit-colors">
+                    ${POST_COLORS.map((c) => `
+                      <button type="button" class="draft-edit-color-btn${d.color === c.key ? ' active' : ''}" data-draft-pick-color="${c.key}" style="--mood-color:${c.hex}"><i></i>${escapeHtml(c.label)}</button>
+                    `).join('')}
+                    <button type="button" class="draft-edit-color-btn${!hasMood ? ' active' : ''}" data-draft-pick-color="" style="--mood-color:#64748b"><i></i>无标签</button>
+                  </div>
+                  <label class="field-label"><span>${isThread ? '1/2 开头正文（日文）' : '单帖正文（日文）'}</span></label>
+                  <textarea name="part1" class="textarea" rows="4" placeholder="保留日文原文与换行…">${escapeHtml(d.part1 || '')}</textarea>
+                  <div class="draft-edit-p2-wrap${isThread ? '' : ' hidden'}">
+                    <label class="field-label"><span>2/2 续帖正文（日文）</span></label>
+                    <textarea name="part2" class="textarea" rows="3" placeholder="2/2 续帖原文…">${escapeHtml(d.part2 || '')}</textarea>
+                  </div>
+                  <label class="field-label"><span>备注（来源链接 / 中文梗概）</span></label>
+                  <textarea name="note" class="textarea compact" rows="2" placeholder="可选：存放来源链接或中文梗概">${escapeHtml(d.note || '')}</textarea>
+                  <div class="draft-card-actions">
+                    <div class="draft-actions-left">
+                      <button type="submit" class="btn-mini-primary">保存修改</button>
+                      <button type="button" class="btn-mini" data-draft-action="cancel-edit" data-id="${did}">取消</button>
+                    </div>
+                  </div>
+                </form>
+              </article>
+            `;
+          }
+
+          const domKey = `draft:${d.id}`;
+          const transOpen = v25TransOpen.has(domKey);
+          const transLoading = v25TransLoading.has(domKey);
+          const timeLbl = d.createdAt ? formatCSTLabel(d.createdAt) : '';
+
+          return `
+            <article class="draft-card" data-draft-id="${did}" style="--mood-color:${moodHex}">
+              <div class="draft-card-head">
+                <div class="draft-card-title-row">
+                  <h3 class="draft-card-title">${escapeHtml(d.title || '（无标题草稿）')}</h3>
+                  ${hasMood
+                    ? `<span class="mood-tag" style="--mood-color:${mood.hex}"><i></i>${escapeHtml(mood.label)}</span>`
+                    : '<span class="draft-mood-unset">未设标签</span>'}
+                  <span class="draft-format-pill">${isThread ? '1/2 + 2/2' : '单帖'}</span>
+                </div>
+                ${timeLbl ? `<span class="draft-card-meta">${escapeHtml(timeLbl)}</span>` : ''}
+              </div>
+
+              <div class="post-body-wrap">
+                <div class="post-part">
+                  <div class="post-part-head"><span>${isThread ? '1/2 开头' : '单帖正文'}</span><span>${(d.part1 || '').length} 字</span></div>
+                  <div class="post-content">${escapeHtml(d.part1 || '')}</div>
+                  ${v25RenderTransBoxHtml('draft', d, 1)}
+                </div>
+                ${isThread ? `
+                  <div class="post-part">
+                    <div class="post-part-head"><span>2/2 续帖</span><span>${(d.part2 || '').length} 字</span></div>
+                    <div class="post-content">${escapeHtml(d.part2 || '')}</div>
+                    ${v25RenderTransBoxHtml('draft', d, 2)}
+                  </div>
+                ` : ''}
+              </div>
+
+              ${d.note ? `<div class="draft-note">${v25SafeLinkify(d.note)}</div>` : ''}
+
+              <div class="draft-card-actions">
+                <div class="draft-actions-left">
+                  <button type="button" class="btn-mini v25-trans-btn${transOpen ? ' is-active' : ''}${transLoading ? ' is-loading' : ''}" data-draft-action="translate" data-id="${did}">${transLoading ? '翻译中…' : (transOpen ? '收起译文' : '翻译')}</button>
+                  <button type="button" class="btn-mini" data-draft-action="edit" data-id="${did}">编辑</button>
+                </div>
+                <div class="draft-actions-right">
+                  <button type="button" class="btn-mini-primary" data-draft-action="schedule" data-id="${did}">移入排期</button>
+                  <button type="button" class="btn-mini" data-draft-action="delete" data-id="${did}" style="color:var(--red);">删除</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function v25OpenMoveDraftToQueueModal(draft) {
+        if (!draft) return;
+        const now = Date.now();
+        const pendingMs = [];
+        const occupiedMs = [];
+        (state.posts || []).forEach((p) => {
+          if (!p) return;
+          const ms = Number(p.scheduledAt);
+          if (Number.isFinite(ms)) {
+            occupiedMs.push(ms);
+            if (p.status !== 'published') pendingMs.push(ms);
+          }
+        });
+        const suggestedMs = (Number.isFinite(draft.scheduledAt) && draft.scheduledAt > now + 5 * 60 * 1000)
+          ? draft.scheduledAt
+          : v24PickNextFreeSlot(pendingMs, occupiedMs, now);
+
+        const quickSlots = [];
+        const simPending = pendingMs.slice();
+        const simOccupied = occupiedMs.slice();
+        for (let i = 0; i < 4; i++) {
+          const slotMs = v24PickNextFreeSlot(simPending, simOccupied, now);
+          quickSlots.push(slotMs);
+          simPending.push(slotMs);
+          simOccupied.push(slotMs);
+        }
+
+        const defaultVal = toCSTDateTimeLocalValue(new Date(suggestedMs));
+        const html = `
+          <div style="text-align:left;display:flex;flex-direction:column;gap:8px;">
+            <div class="v19-hint">将「<strong>${escapeHtml(draft.title || '无标题草稿')}</strong>」移入待发排期队列，并自动从草稿库移除（保留墓碑防止下次拉取重复导入）。</div>
+            <label class="field-label" for="v25-move-dt"><span>计划发布时间（北京时间 UTC+8）</span></label>
+            <input type="datetime-local" id="v25-move-dt" class="input" value="${escapeHtml(defaultVal)}" />
+            <div class="v25-sched-slots">
+              ${quickSlots.map((ms) => {
+                const v = toCSTDateTimeLocalValue(new Date(ms));
+                return `<button type="button" class="v25-slot-chip${v === defaultVal ? ' active' : ''}" data-v25-slot="${escapeHtml(v)}">${escapeHtml(formatCSTLabel(ms))}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        openModal({
+          title: '移入排期队列',
+          html,
+          actions: [
+            { label: '取消', className: 'btn-secondary' },
+            {
+              label: '确认移入排期',
+              className: 'btn-primary',
+              onClick: () => {
+                const rawVal = ($('v25-move-dt')?.value || '').trim();
+                const chosenMs = parseCSTLocal(rawVal);
+                const finalMs = Number.isFinite(chosenMs) ? chosenMs : suggestedMs;
+                const tsNow = Date.now();
+                if (typeof v19PushUndo === 'function') v19PushUndo('草稿移入排期');
+                const reuseId = draft.id && !state.posts.some((p) => p && p.id === draft.id);
+                const postId = reuseId ? draft.id : ('p_' + tsNow + '_' + Math.random().toString(36).slice(2, 6));
+                const newPost = {
+                  id: postId,
+                  externalId: draft.externalId || draft.id,
+                  format: draft.format === 'single' ? 'single' : 'thread',
+                  tag: draft.title || '',
+                  color: POST_COLORS.some((c) => c.key === draft.color) ? draft.color : '',
+                  part1: draft.part1 || '',
+                  part2: draft.format === 'thread' ? (draft.part2 || '') : '',
+                  scheduledAt: finalMs,
+                  memo: draft.note || '',
+                  status: 'pending',
+                  isSample: false,
+                  createdAt: draft.createdAt || tsNow,
+                  updatedAt: tsNow
+                };
+                state.drafts = (state.drafts || []).filter((x) => x && x.id !== draft.id);
+                if (v19State && v19State.tombstones && v19State.tombstones.drafts) {
+                  v19State.tombstones.drafts[draft.id] = tsNow;
+                  if (draft.externalId) v19State.tombstones.drafts[draft.externalId] = tsNow;
+                  v19SaveTombstones();
+                }
+                v25TransOpen.delete('draft:' + draft.id);
+                if (state.draftEditingId === draft.id) state.draftEditingId = null;
+                saveDrafts();
+                state.posts.push(newPost);
+                savePosts();
+                if (sync.standalone && typeof isGistSyncConfigured === 'function' && isGistSyncConfigured() && !gistSync.busy && typeof pushToGist === 'function') {
+                  if (gistSync.pushTimer) { clearTimeout(gistSync.pushTimer); gistSync.pushTimer = null; }
+                  pushToGist(true);
+                }
+                renderAll();
+                showToast(`已移入排期队列（${formatCSTLabel(finalMs)}）`, 'success', 3800, {
+                  label: '去排期队列',
+                  onClick: () => {
+                    if (typeof keepSavedPostVisible === 'function') keepSavedPostVisible(newPost);
+                    switchView('queue');
+                  }
+                });
+              }
+            }
+          ]
+        });
+
+        setTimeout(() => {
+          document.querySelectorAll('[data-v25-slot]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              const inp = $('v25-move-dt');
+              if (inp) inp.value = chip.dataset.v25Slot;
+              document.querySelectorAll('[data-v25-slot]').forEach((c) => c.classList.toggle('active', c === chip));
+            });
+          });
+        }, 0);
+      }
+
+      function v25ConfirmDeleteDraft(draft) {
+        if (!draft) return;
+        openModal({
+          title: '删除草稿',
+          desc: `确定删除「${draft.title || '无标题草稿'}」吗？删除后会记录去重墓碑，下次从 Google 表格拉取新稿时不会重复导入。`,
+          actions: [
+            { label: '取消', className: 'btn-secondary' },
+            {
+              label: '确认删除',
+              className: 'btn-primary',
+              onClick: () => {
+                const now = Date.now();
+                if (typeof v19PushUndo === 'function') v19PushUndo('删除草稿');
+                state.drafts = (state.drafts || []).filter((x) => x && x.id !== draft.id);
+                if (v19State && v19State.tombstones && v19State.tombstones.drafts) {
+                  v19State.tombstones.drafts[draft.id] = now;
+                  if (draft.externalId) v19State.tombstones.drafts[draft.externalId] = now;
+                  v19SaveTombstones();
+                }
+                v25TransOpen.delete('draft:' + draft.id);
+                if (state.draftEditingId === draft.id) state.draftEditingId = null;
+                saveDrafts();
+                if (sync.standalone && typeof isGistSyncConfigured === 'function' && isGistSyncConfigured() && !gistSync.busy && typeof pushToGist === 'function') {
+                  if (gistSync.pushTimer) { clearTimeout(gistSync.pushTimer); gistSync.pushTimer = null; }
+                  pushToGist(true);
+                }
+                renderDrafts();
+                showToast('已删除草稿（已记录去重墓碑，下次拉取不会重复导入）', 'success', 2800);
+              }
+            }
+          ]
+        });
+      }
+
+      function v25WireDraftsUI() {
+        $('btn-drafts-pull-inbox')?.addEventListener('click', () => v24PullInboxPosts());
+        $('btn-draft-new')?.addEventListener('click', () => {
+          const now = Date.now();
+          const newDraft = {
+            id: 'dr_' + now + '_' + Math.random().toString(36).slice(2, 6),
+            externalId: '',
+            format: 'thread',
+            title: '',
+            color: '',
+            part1: '',
+            part2: '',
+            note: '',
+            scheduledAt: null,
+            createdAt: now,
+            updatedAt: now
+          };
+          if (typeof v19PushUndo === 'function') v19PushUndo('新建草稿');
+          if (!Array.isArray(state.drafts)) state.drafts = [];
+          state.drafts.unshift(newDraft);
+          state.draftFilters.color = 'ALL';
+          state.draftFilters.q = '';
+          if ($('drafts-search')) $('drafts-search').value = '';
+          state.draftEditingId = newDraft.id;
+          saveDrafts();
+          renderDrafts();
+        });
+
+        let draftSearchTimer = null;
+        $('drafts-search')?.addEventListener('input', (e) => {
+          const val = e.target.value;
+          clearTimeout(draftSearchTimer);
+          draftSearchTimer = setTimeout(() => {
+            state.draftFilters.q = val;
+            renderDrafts();
+          }, 160);
+        });
+
+        $('drafts-color-filters')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-draft-color]');
+          if (!btn) return;
+          state.draftFilters.color = btn.dataset.draftColor || 'ALL';
+          renderDrafts();
+        });
+
+        $('drafts-list')?.addEventListener('click', (e) => {
+          const fmtBtn = e.target.closest('[data-draft-fmt]');
+          if (fmtBtn) {
+            const form = fmtBtn.closest('form[data-draft-edit-form]');
+            if (!form) return;
+            const fmt = fmtBtn.dataset.draftFmt;
+            form.querySelector('input[name="format"]').value = fmt;
+            form.querySelectorAll('[data-draft-fmt]').forEach((b) => b.classList.toggle('active', b === fmtBtn));
+            form.querySelector('.draft-edit-p2-wrap')?.classList.toggle('hidden', fmt !== 'thread');
+            return;
+          }
+          const colBtn = e.target.closest('[data-draft-pick-color]');
+          if (colBtn) {
+            const form = colBtn.closest('form[data-draft-edit-form]');
+            if (!form) return;
+            form.querySelector('input[name="color"]').value = colBtn.dataset.draftPickColor || '';
+            form.querySelectorAll('[data-draft-pick-color]').forEach((b) => b.classList.toggle('active', b === colBtn));
+            return;
+          }
+          const actBtn = e.target.closest('[data-draft-action]');
+          if (!actBtn) return;
+          const action = actBtn.dataset.draftAction;
+          const id = actBtn.dataset.id;
+          const draft = (state.drafts || []).find((x) => x && x.id === id);
+          if (!draft) return;
+          if (action === 'translate') {
+            v25ToggleItemTranslation('draft', draft, false);
+          } else if (action === 'translate-retry') {
+            v25ToggleItemTranslation('draft', draft, true);
+          } else if (action === 'edit') {
+            state.draftEditingId = draft.id;
+            renderDrafts();
+          } else if (action === 'cancel-edit') {
+            state.draftEditingId = null;
+            renderDrafts();
+          } else if (action === 'schedule') {
+            v25OpenMoveDraftToQueueModal(draft);
+          } else if (action === 'delete') {
+            v25ConfirmDeleteDraft(draft);
+          }
+        });
+
+        $('drafts-list')?.addEventListener('submit', (e) => {
+          const form = e.target.closest('form[data-draft-edit-form]');
+          if (!form) return;
+          e.preventDefault();
+          const id = form.dataset.draftEditForm;
+          const draft = (state.drafts || []).find((x) => x && x.id === id);
+          if (!draft) return;
+          const nextFmt = form.querySelector('input[name="format"]').value === 'single' ? 'single' : 'thread';
+          const nextColor = form.querySelector('input[name="color"]').value || '';
+          const nextTitle = form.querySelector('input[name="title"]').value.trim();
+          const nextP1 = form.querySelector('textarea[name="part1"]').value;
+          const nextP2 = nextFmt === 'thread' ? form.querySelector('textarea[name="part2"]').value : '';
+          const nextNote = form.querySelector('textarea[name="note"]').value.trim();
+          if (typeof v19PushUndo === 'function') v19PushUndo('编辑草稿');
+          draft.format = nextFmt;
+          draft.color = POST_COLORS.some((c) => c.key === nextColor) ? nextColor : '';
+          draft.title = nextTitle;
+          draft.part1 = nextP1;
+          draft.part2 = nextP2;
+          draft.note = nextNote;
+          draft.updatedAt = Date.now();
+          state.draftEditingId = null;
+          saveDrafts();
+          renderDrafts();
+          showToast('草稿已保存', 'success', 1800);
+        });
       }
 
       // ---------- Unified Settings Hub Modal ----------
@@ -22824,6 +24322,33 @@ function withCors(res) {
             <div class="v19-tab-panel${activeTab === 'perf' ? '' : ' hidden'}" data-v19-panel="perf">
               <div class="v19-card">
                 <div class="v19-card-head">
+                  <span class="v19-card-title">日译中翻译接口（可选）</span>
+                  ${v25TransCfg.enabled && v25TransCfg.url ? '<span class="v19-badge-ok">✓ 自定义接口已启用</span>' : ''}
+                </div>
+                <div class="v19-hint">默认使用免密钥轻量翻译（Google 翻译 → MyMemory 自动回退），译文仅用于辅助阅读且按「id + 正文哈希」本地缓存。此处配置仅保存在本机浏览器，不上传 Gist。</div>
+                <label class="v19-switch-label">
+                  <input type="checkbox" id="v25-trans-enable"${v25TransCfg.enabled ? ' checked' : ''} />
+                  <span>启用自定义翻译 API（失败时自动提示重试）</span>
+                </label>
+                <label class="field-label"><span>接口格式</span></label>
+                <select id="v25-trans-mode" class="input">
+                  <option value="auto"${v25TransCfg.mode === 'auto' ? ' selected' : ''}>LibreTranslate / 通用 POST JSON</option>
+                  <option value="deeplx"${v25TransCfg.mode === 'deeplx' ? ' selected' : ''}>DeepLX</option>
+                  <option value="openai"${v25TransCfg.mode === 'openai' ? ' selected' : ''}>OpenAI 兼容 Chat Completions</option>
+                  <option value="get"${v25TransCfg.mode === 'get' ? ' selected' : ''}>GET 接口（支持 {text} 占位符）</option>
+                </select>
+                <input type="url" id="v25-trans-url" class="input" autocomplete="off" spellcheck="false" value="${escapeHtml(v25TransCfg.url || '')}" placeholder="https://your-translator.example.com/translate" />
+                <input type="password" id="v25-trans-key" class="input" autocomplete="off" spellcheck="false" value="${escapeHtml(v25TransCfg.apiKey || '')}" placeholder="可选 API Key / Bearer Token" />
+                <input type="text" id="v25-trans-model" class="input" autocomplete="off" spellcheck="false" value="${escapeHtml(v25TransCfg.model || '')}" placeholder="可选模型名（仅 OpenAI 兼容模式，如 gpt-4o-mini）" />
+                <div class="v19-row">
+                  <button type="button" class="btn-mini-primary" id="v25-trans-save">保存翻译设置</button>
+                  <button type="button" class="btn-mini" id="v25-trans-test">测试翻译</button>
+                  <button type="button" class="btn-mini" id="v25-trans-clear-cache">清空译文缓存</button>
+                </div>
+                <div class="v19-status-line" id="v25-trans-status"></div>
+              </div>
+              <div class="v19-card">
+                <div class="v19-card-head">
                   <span class="v19-card-title">FxTwitter / VxTwitter 自定义代理</span>
                 </div>
                 <label class="v19-switch-label">
@@ -22949,7 +24474,7 @@ function withCors(res) {
           $('v24-inbox-save')?.addEventListener('click', () => {
             const r = saveInboxFromHub();
             if (!r.ok) return;
-            setInboxStatus(r.url ? '✓ 地址已保存，点击顶部「拉取新稿」即可导入' : '已清空中转收件箱地址', 'is-ok');
+            setInboxStatus(r.url ? '✓ 地址已保存，点击「拉取新稿」将导入至草稿库' : '已清空中转收件箱地址', 'is-ok');
             showToast(r.url ? '中转收件箱地址已保存' : '已清空中转收件箱地址', 'success', 2000);
           });
           $('v24-inbox-pull-now')?.addEventListener('click', () => {
@@ -23018,6 +24543,51 @@ function withCors(res) {
             }
           });
 
+          // Tab 4: Custom Translation API + Proxy & Perf
+          const readTransForm = () => ({
+            enabled: !!$('v25-trans-enable')?.checked,
+            mode: $('v25-trans-mode')?.value || 'auto',
+            url: ($('v25-trans-url')?.value || '').trim(),
+            apiKey: ($('v25-trans-key')?.value || '').trim(),
+            model: ($('v25-trans-model')?.value || '').trim()
+          });
+          const setTransStatus = (txt, cls) => {
+            const el = $('v25-trans-status');
+            if (!el) return;
+            el.textContent = txt;
+            el.className = 'v19-status-line' + (cls ? ' ' + cls : '');
+          };
+          $('v25-trans-save')?.addEventListener('click', () => {
+            v25TransCfg = readTransForm();
+            v25SaveTransCfg();
+            setTransStatus(v25TransCfg.enabled && v25TransCfg.url ? '✓ 已保存自定义翻译接口' : '✓ 已保存（当前使用默认免密钥翻译）', 'is-ok');
+            showToast('翻译设置已保存在本地', 'success', 1800);
+          });
+          $('v25-trans-test')?.addEventListener('click', async () => {
+            const prev = Object.assign({}, v25TransCfg);
+            v25TransCfg = readTransForm();
+            v25SaveTransCfg();
+            setTransStatus('正在测试翻译「おはようございます」…', '');
+            try {
+              const r = await v25TranslateTextJaToZh('おはようございます');
+              setTransStatus(`✓ 翻译成功（${r.provider}）：${r.text}`, 'is-ok');
+            } catch (err) {
+              v25TransCfg = prev;
+              v25SaveTransCfg();
+              setTransStatus('⚠ ' + ((err && err.message) || '测试失败'), 'is-err');
+            }
+          });
+          $('v25-trans-clear-cache')?.addEventListener('click', () => {
+            v25TransCache = {};
+            v25TransOpen.clear();
+            v25TransErrors.clear();
+            v25SaveTransCache();
+            if (typeof renderDrafts === 'function') renderDrafts();
+            if (typeof renderQueue === 'function') renderQueue();
+            setTransStatus('✓ 已清空本地译文缓存', 'is-ok');
+            showToast('已清空本地译文缓存', 'success', 1800);
+          });
+
           // Tab 4: Proxy & Perf
           $('v19-px-save')?.addEventListener('click', () => {
             v19State.proxyCfg = {
@@ -23059,6 +24629,8 @@ function withCors(res) {
       v19ReindexItemHashes();
       v19ApplyPerfLite();
       v19SyncSettingsBadge();
+      if (typeof v25WireDraftsUI === 'function') v25WireDraftsUI();
+      if (typeof renderDrafts === 'function') renderDrafts();
       setTimeout(() => v19ReindexItemHashes(), 120);
 
 
